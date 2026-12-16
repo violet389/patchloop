@@ -1,0 +1,157 @@
+[
+  {
+    "case": "shop",
+    "brief": false,
+    "issue": "checkout(100) returned 108. shipping should be free when total equals 100.\n",
+    "single": {
+      "verdict": "solved",
+      "rounds": 2,
+      "visible_passed": 3,
+      "independent_passed": null
+    },
+    "team": {
+      "verdict": "solved",
+      "rounds": 1,
+      "visible_passed": 3,
+      "independent_passed": null,
+      "first_ballot": {
+        "localizer": {
+          "pick": 0,
+          "status": "vote"
+        },
+        "contract": {
+          "pick": 1,
+          "status": "vote"
+        },
+        "review": {
+          "pick": 1,
+          "status": "vote"
+        }
+      }
+    }
+  },
+  {
+    "case": "cart",
+    "brief": false,
+    "issue": "amount must multiply quantity by unit price. Two units at 5 should cost 10.\n",
+    "single": {
+      "verdict": "solved",
+      "rounds": 2,
+      "visible_passed": 2,
+      "independent_passed": null
+    },
+    "team": {
+      "verdict": "solved",
+      "rounds": 1,
+      "visible_passed": 2,
+      "independent_passed": null,
+      "first_ballot": {
+        "localizer": {
+          "pick": 0,
+          "status": "vote"
+        },
+        "contract": {
+          "pick": 1,
+          "status": "vote"
+        },
+        "review": {
+          "pick": 1,
+          "status": "vote"
+        }
+      }
+    }
+  },
+  {
+    "case": "inventory",
+    "brief": false,
+    "issue": "In availability.py, can_reserve rejects a quantity equal to the available stock. When on_hand is 10 and reserved is 6, reserving the final 4 should work. Preserve the positive-quantity check and prevent overselling.\n",
+    "single": {
+      "verdict": "solved",
+      "rounds": 6,
+      "visible_passed": 6,
+      "independent_passed": null
+    },
+    "team": {
+      "verdict": "solved",
+      "rounds": 1,
+      "visible_passed": 6,
+      "independent_passed": null,
+      "first_ballot": {
+        "localizer": {
+          "pick": 0,
+          "status": "vote"
+        },
+        "contract": {
+          "pick": 4,
+          "status": "vote"
+        },
+        "review": {
+          "pick": 4,
+          "status": "vote"
+        }
+      }
+    }
+  },
+  {
+    "case": "billing",
+    "brief": false,
+    "issue": "invoice must add the one-time setup fee to the number of seats multiplied by the unit price.\n",
+    "single": {
+      "verdict": "solved",
+      "rounds": 4,
+      "visible_passed": 1,
+      "independent_passed": 5
+    },
+    "team": {
+      "verdict": "solved",
+      "rounds": 1,
+      "visible_passed": 1,
+      "independent_passed": 5,
+      "first_ballot": {
+        "localizer": {
+          "pick": 0,
+          "status": "vote"
+        },
+        "contract": {
+          "pick": 3,
+          "status": "vote"
+        },
+        "review": {
+          "pick": 3,
+          "status": "vote"
+        }
+      }
+    }
+  },
+  {
+    "case": "billing",
+    "brief": true,
+    "issue": "Fix invoice.",
+    "single": {
+      "verdict": "solved",
+      "rounds": 4,
+      "visible_passed": 1,
+      "independent_passed": 5
+    },
+    "team": {
+      "verdict": "solved",
+      "rounds": 4,
+      "visible_passed": 1,
+      "independent_passed": 5,
+      "first_ballot": {
+        "localizer": {
+          "pick": 0,
+          "status": "vote"
+        },
+        "contract": {
+          "pick": -1,
+          "status": "abstain"
+        },
+        "review": {
+          "pick": 0,
+          "status": "vote"
+        }
+      }
+    }
+  }
+]

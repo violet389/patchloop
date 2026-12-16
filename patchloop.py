@@ -11,6 +11,7 @@ from typing import TypedDict
 import httpx
 from langgraph.graph import END, START, StateGraph
 
+import team as panel
 import validation_gate as gate
 from context_map import locate as locate_functions
 from engine import Span, candidates, patch
@@ -23,7 +24,6 @@ from strategy import (
     assemble,
     encode_size,
     feedback,
-    fingerprint,
     preferences,
     task_id,
     verify_results,
@@ -60,7 +60,7 @@ def snapshot(src, dest):
 
 def edit_key(spans, proposal):
     span = spans[proposal["id"]]
-    return fingerprint(json.dumps([span.path, span.start, proposal["replacement"]]))
+    return panel.action_key(span, proposal)
 
 
 def ordered(spans, hint):
@@ -87,6 +87,7 @@ def repair(
     max_seconds=180,
     memory=None,
     validation_dir=None,
+    team=False,
 ):
     if not docker and (
         llm
@@ -162,7 +163,38 @@ def repair(
                 entry["seconds"] = round(time.perf_counter() - tick, 3)
                 return {"pending": entry, "verdict": verdict}
 
-            if llm:
+            if team:
+                left = budget - sum(
+                    h.get("usage", {}).get("completion_tokens", 0) for h in history
+                )
+                if llm and left < 3:
+                    return {"verdict": "budget_exhausted"}
+                actions, menu = panel.shortlist(
+                    spans, ordered(spans, hint), {h.get("edit") for h in history}
+                )
+                if not menu:
+                    return {"verdict": "exhausted"}
+                cached = edit_key(spans, actions[0]) == hint
+                pick, details = panel.decide(
+                    menu, issue, state, context_bytes, left, llm, cached
+                )
+                entry.update(details)
+                if pick < 0:
+                    status = details["panel"]["review"]["status"]
+                    if status == "abstain":
+                        status = "abstained"
+                    return finish(status, status)
+                proposal = actions[pick]
+                entry["edit"] = edit_key(spans, proposal)
+                entry["from_memory"] = entry["edit"] == hint
+                shutil.copytree(base, trial)
+                try:
+                    diff = patch(trial, spans, proposal)
+                except (SyntaxError, ValueError, IndexError, TypeError, KeyError):
+                    return finish("invalid")
+                if diff in used:
+                    return finish("duplicate")
+            elif llm:
                 left = budget - sum(
                     h.get("usage", {}).get("completion_tokens", 0) for h in history
                 )
@@ -315,6 +347,7 @@ def repair(
         result.update(
             seconds=round(time.perf_counter() - started, 3),
             backend="llm" if llm else "mutation",
+            orchestration="team" if team else "single",
             executor="docker" if docker else "trusted-examples",
             issue=issue,
             memory_hit=bool(hint),
@@ -343,6 +376,11 @@ def main():
         type=Path,
         help="Run an independent pytest suite before exporting any patch",
     )
+    p.add_argument(
+        "--team",
+        action="store_true",
+        help="Parallel proposals and constrained review of operator edits",
+    )
     p.add_argument("--llm", action="store_true")
     p.add_argument("--local-demo", action="store_true")
     p.add_argument("--instance", help="Optional SWE-bench instance id for predictions")
@@ -366,6 +404,7 @@ def main():
         attempts=args.attempts,
         docker=not args.local_demo,
         llm=args.llm,
+        team=args.team,
         budget=args.budget,
         memory=args.memory,
         validation_dir=args.validation_dir,

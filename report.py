@@ -27,6 +27,23 @@ def markdown(result):
             trial["seconds"],
         ]
         lines.append("| " + " | ".join(map(str, cells)) + " |")
+    if result.get("orchestration") == "team":
+        lines.extend(
+            [
+                "",
+                "## 多 Agent 评审",
+                "",
+                "每轮编号从 0 开始，负数表示未选择。候选仅在通过测试后导出。",
+                "",
+                "| 轮次 | 故障定位 | 需求分析 | 评审选择 | 评审状态 |",
+                "| ---: | ---: | ---: | ---: | --- |",
+            ]
+        )
+        for trial in result["history"]:
+            votes = trial["panel"]
+            lines.append(
+                f"| {trial['round']} | {votes['localizer']['pick']} | {votes['contract']['pick']} | {votes['review']['pick']} | {votes['review']['status']} |"
+            )
     if "validation_baseline" in result:
         base = result["validation_baseline"]
         lines.extend(
