@@ -6,6 +6,10 @@ import os
 import httpx
 
 
+def provider_options(name):
+    return {"thinking": {"type": "disabled"}} if name.lower().startswith("glm-") else {}
+
+
 def ask(system, payload, budget=500):
     endpoint = os.environ["AGENT_BASE_URL"].rstrip("/")
     name = os.environ["AGENT_MODEL"]
@@ -14,6 +18,7 @@ def ask(system, payload, budget=500):
         headers={"Authorization": "Bearer " + os.environ["AGENT_API_KEY"]},
         json={
             "model": name,
+            **provider_options(name),
             "temperature": 0,
             "max_tokens": budget,
             "messages": [

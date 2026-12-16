@@ -5,15 +5,16 @@ import json
 import shutil
 import tempfile
 import time
-from dataclasses import asdict
 from pathlib import Path
 from typing import TypedDict
 
 import httpx
 from langgraph.graph import END, START, StateGraph
 
-from engine import Span, candidates, index, patch
+from context_map import locate as locate_functions
+from engine import Span, candidates, patch
 from model import ask
+from report import markdown
 from runner import run_tests
 from strategy import (
     SYSTEM,
@@ -34,6 +35,7 @@ class State(TypedDict, total=False):
     verdict: str
     diff: str
     locations: list
+    links: list
     pending: dict
 
 
@@ -123,11 +125,8 @@ def repair(
             signal = issue + "\n" + state["baseline"]["log"]
             if state["history"]:
                 signal += "\n" + state["history"][-1].get("log", "")
-            spans = index(base, signal)
-            if state["history"] and state["history"][-1].get("symbol"):
-                symbol = state["history"][-1]["symbol"]
-                spans.sort(key=lambda s: s.name != symbol)
-            return {"locations": [asdict(s) for s in spans if len(s.code) < 6000][:5]}
+            symbol = state["history"][-1].get("symbol") if state["history"] else None
+            return locate_functions(base, signal, symbol)
 
         def attempt(state):
             tick = time.perf_counter()
@@ -156,6 +155,7 @@ def repair(
                 if payload is None:
                     return {"verdict": "context_exhausted"}
                 entry["input_bytes"] = encode_size(payload)
+                entry["call_edges"] = payload.get("caller_to_callee", [])
                 entry["prompt_version"] = VERSION
                 try:
                     proposal, usage = ask(SYSTEM, payload, min(1200, left))
@@ -279,6 +279,7 @@ def repair(
         if memory and result["verdict"] == "solved":
             preferences(memory, key, result["history"][-1]["edit"])
         result.pop("locations", None)
+        result.pop("links", None)
         result.pop("pending", None)
         result.update(
             seconds=round(time.perf_counter() - started, 3),
@@ -339,6 +340,7 @@ def main():
     (out / "trace.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    (out / "review.md").write_text(markdown(result), encoding="utf-8")
     if result["diff"]:
         (out / "candidate.patch").write_text(
             result["diff"], encoding="utf-8", newline="\n"

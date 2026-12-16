@@ -6,7 +6,9 @@
 
 [自动化测试](.github/workflows/tests.yml) · [执行引擎](patchloop.py) · [定位与修改](engine.py) · [测试](tests/test_repair.py) · [实验记录](benchmark.json)
 
-**新版演示**　[上下文与反馈策略](strategy.py) · [多文件库存案例](examples/inventory) · [记忆对照实验](memory-results.json) · [策略测试](tests/test_policy.py)
+**先看一次失败如何被发现**　[库存修复的六轮实测](inventory-review.md) · [跨文件定位](context_map.py) · [GLM 真实请求记录](live-results.json)
+
+**工作流细节**　[上下文与反馈策略](strategy.py) · [多文件库存案例](examples/inventory) · [记忆对照实验](memory-results.json) · [策略测试](tests/test_policy.py)
 
 ## 一分钟复现
 
@@ -53,6 +55,18 @@ python evaluate_memory.py
 
 记忆默认关闭。SQLite 只保留任务摘要、成功修改的摘要及时间戳，30 天后在下次访问时清理。问题描述、Python 源码、测试文件或策略版本变更会改变任务摘要。命中只影响候选排序，依然要重新跑基线和补丁测试。这是精确匹配的经验缓存，不能推断新任务的修复率。候选次序可能随运行环境或失败日志变化。
 
+## 为什么要跟踪跨文件调用
+
+库存案例的报错出现在 `Ledger.reserve`，边界判断却写在 `availability.can_reserve`。只按失败日志中的词频取前几个函数，容易漏掉真正要改的函数。定位器保留前两个词法候选，再补充它们直接调用的函数和调用方，最终最多选择五个完整函数。
+
+```text
+ledger.py                              availability.py
+Ledger.reserve(request, quantity)  ──→  can_reserve(on_hand, reserved, quantity)
+    处理重复请求                            校验剩余库存与申请数量
+```
+
+只对唯一匹配的直接函数名建边，跳过同名歧义。别名、动态派发与运行时绑定可能无法识别。提示词中只附上实际进入输入窗口的函数编号对，超出预算先丢弃关系提示。[测试](tests/test_context_map.py)覆盖跨模块调用、同名冲突、干扰函数与裁剪。
+
 ## 执行路径
 
 ```mermaid
@@ -83,6 +97,8 @@ python patchloop.py ./examples/shop --issue "shipping should be free at 100" --a
 
 默认使用容器。镜像仅包含 Python 与 pytest，其他依赖需事先加到镜像。输入应是可直接执行 `python -m pytest` 的小型项目。快照只复制普通 Python 源文件，不包含数据、配置、虚拟环境或 Git 历史。容器禁用网络、只读挂载并限制运行时间、内存和进程。仅使用可信项目，容器不提供对任意恶意代码的安全保证。宿主机的 `--local-demo` 仅用于三个随附样例。
 
+也可用 `docker compose build runner` 构建同名镜像，执行 `docker compose run --rm runner` 检查 pytest 版本。修复仍由宿主机 CLI 调度，每次创建独立的断网测试容器。
+
 ### 接入模型
 
 配置 `AGENT_BASE_URL`（含 API 前缀）、`AGENT_MODEL`、`AGENT_API_KEY` 后执行以下命令。接口应支持 Chat Completions 的 JSON 对象输出和 usage.completion_tokens。请通过进程环境提供密钥，不要写进仓库。开启后会向配置的服务发送问题、候选源代码和测试反馈，请仅使用允许外发的内容。
@@ -90,6 +106,12 @@ python patchloop.py ./examples/shop --issue "shipping should be free at 100" --a
 ```bash
 python patchloop.py examples/shop --llm --attempts 4 --budget 4096
 ```
+
+### 只验证模型提案
+
+在配置好模型环境变量后，执行 `python live_eval.py inventory` 或 `python live_eval.py shop`。每次至多请求一次，生成上限 700 token。脚本校验公开样例文件摘要，使用固定失败用例名和项目的实际提示词，校验函数修改后比较目标模块的完整 AST。它不执行模型输出。
+
+[实测记录](live-results.json)中，GLM-4.7-Flash 的库存请求返回 HTTP 429。GLM-4.5-Flash 分别给出了库存和运费的候选，两份 AST 均与手写参考修复相同。不同实现也可能通过测试，所以此项只衡量与指定参考答案的一致性。下方的离线修复实验独立运行 pytest。
 
 ### 运行预算与诊断
 
@@ -99,6 +121,8 @@ python patchloop.py examples/shop --llm --attempts 4 --budget 4096
 | `--budget` | 4096 | 模型累计生成 token 上限，每轮上限 1200，缺少计量则停止 |
 | `--context-bytes` | 16000 | 限制系统提示词和输入内容的 UTF-8 字节数，保留完整函数，按空间附上最近 3 轮的摘要 |
 | `--max-seconds` | 180 | 动作之间检查的软时限，正在执行的测试或模型请求有独立超时 |
+
+每次运行还生成 `runs/<id>/review.md`，汇总各轮通过、失败、回归与缺失的用例数、耗时和输入大小，不包含源码或原始日志。可直接查看[库存示例](inventory-review.md)。
 
 提示词版本、输入字节、候选目标、工具结果、耗时和诊断记录在 trace.json。输入限制按字节估算，未包含供应商协议封装。无法容纳候选函数时报告 context_exhausted。模型可以请求按函数名重新排序或主动放弃，没有选择路径、执行 Shell 或合并补丁的工具。生成的函数仍属于不可信代码，AST 校验不能替代隔离与人工审查。
 

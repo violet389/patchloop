@@ -1,0 +1,29 @@
+{
+  "scope": "Fixed public fixtures, one request per row, static AST comparison only. No generated code executed.",
+  "requests": [
+    {
+      "case": "inventory",
+      "model": "glm-4.7-flash",
+      "version": "repair-2.1",
+      "http_status": 429,
+      "provider_code": "1305",
+      "ms": 250
+    },
+    {
+      "case": "inventory",
+      "model": "glm-4.5-flash",
+      "version": "repair-2.1",
+      "completion_tokens": 101,
+      "ast_match": true,
+      "ms": 6140
+    },
+    {
+      "case": "shop",
+      "model": "glm-4.5-flash",
+      "version": "repair-2.1",
+      "completion_tokens": 90,
+      "ast_match": true,
+      "ms": 9312
+    }
+  ]
+}
