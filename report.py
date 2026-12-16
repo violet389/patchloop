@@ -27,6 +27,24 @@ def markdown(result):
             trial["seconds"],
         ]
         lines.append("| " + " | ".join(map(str, cells)) + " |")
+    if "validation_baseline" in result:
+        base = result["validation_baseline"]
+        lines.extend(
+            [
+                "",
+                "## 独立验收",
+                "",
+                f"修改前通过 {base['passed']} 项，失败 {base['failed']} 项。仅对通过公开测试的候选执行额外验收。",
+                "",
+            ]
+        )
+        for trial in result["history"]:
+            check = trial.get("validation")
+            if check:
+                outcome = "接受" if check["accepted"] else "拒绝"
+                lines.append(
+                    f"- 第 {trial['round']} 轮通过 {check['passed']}/{check['required']} 项，{outcome}候选。"
+                )
     lines.extend(
         [
             "",

@@ -6,6 +6,8 @@
 
 [自动化测试](.github/workflows/tests.yml) · [执行引擎](patchloop.py) · [定位与修改](engine.py) · [测试](tests/test_repair.py) · [实验记录](benchmark.json)
 
+**测试通过的补丁也会算错账**　[计费案例](examples/billing) · [验收对照](validation-results.json) · [四轮修复报告](billing-review.md)
+
 **先看一次失败如何被发现**　[库存修复的六轮实测](inventory-review.md) · [跨文件定位](context_map.py) · [GLM 真实请求记录](live-results.json)
 
 **工作流细节**　[上下文与反馈策略](strategy.py) · [多文件库存案例](examples/inventory) · [记忆对照实验](memory-results.json) · [策略测试](tests/test_policy.py)
@@ -34,6 +36,31 @@ python -m pytest -q
 ```
 
 在 `runs/<id>/trace.json` 中检查每次尝试的候选差异、回归用例、失败日志和耗时。只有通过测试的候选才写入 `candidate.patch`。补丁路径相对于输入项目根目录，可先用 `git apply --check` 检查。
+
+## 当第一份通过测试的补丁仍然算错账
+
+订阅费用等于一次性开通费加上席位数乘单价。已有用例只有一笔订单，开通费与单价恰好都是 5 元，购买 2 个席位。两种不同的公式都会算出 15 元。换成开通费 10 元、单价 4 元、3 个席位，结果分别是 **34 元和 22 元**。
+
+| 搜索条件 | 首次接受 | 导出的表达式 | 公开测试 | 独立验收 |
+| --- | ---: | --- | ---: | ---: |
+| 仅按原测试选择 | 第 2 轮 | `setup * seats + unit_price` | 1/1 | 1/5 |
+| 加入验收后重试 | 第 4 轮 | `setup + seats * unit_price` | 1/1 | 5/5 |
+
+```bash
+python patchloop.py examples/billing --local-demo --validation-dir validation/billing
+python evaluate_validation.py
+```
+
+[对照脚本](evaluate_validation.py)对同一份源码和同样的离线候选顺序运行两次。第一组在原测试通过时停止。第二组核实它在第 2 轮遇到相同补丁，再用[独立的计费用例](validation/billing/test_contract.py)检查零席位、零单价和费用不等的情况。第一行的独立得分取自这次相同补丁的验收记录。
+
+### 验收如何影响 Agent 的决策
+
+1. 用 `--validation-dir` 指定原项目之外的 pytest 目录。单独冻结 Python 文件，先在原始版本上记录验收用例 ID。空集、收集异常或跳过用例会阻止导出。
+2. 每次先跑原项目的测试。通过后，在临时副本加入验收目录，启动单独的 pytest 进程。即使原项目起初已经全部通过，验收失败也会进入修复流程。
+3. 验收不通过时返回 `validation_failed`，只向模型提供失败信号。验收源码、断言、用例名和原始日志都不进入提示词或运行记录。只有通过两套检查的修改才能写入补丁和成功缓存，缓存键包含验收文件摘要。
+4. 验收结果会影响后续决策，因此这一组是开发验证集。它用于展示如何发现误修，不能据此推断真实仓库修复率。测试和候选共享同一运行进程时，候选能读取测试，隔离边界只覆盖生成上下文。
+
+[验收逻辑](validation_gate.py) · [失败与隔离测试](tests/test_validation.py) · [逐轮报告](billing-review.md)
 
 ### 多文件案例与修复记忆
 
@@ -95,7 +122,7 @@ docker build -t patchloop-test .
 python patchloop.py ./examples/shop --issue "shipping should be free at 100" --attempts 5
 ```
 
-默认使用容器。镜像仅包含 Python 与 pytest，其他依赖需事先加到镜像。输入应是可直接执行 `python -m pytest` 的小型项目。快照只复制普通 Python 源文件，不包含数据、配置、虚拟环境或 Git 历史。容器禁用网络、只读挂载并限制运行时间、内存和进程。仅使用可信项目，容器不提供对任意恶意代码的安全保证。宿主机的 `--local-demo` 仅用于三个随附样例。
+默认使用容器。镜像仅包含 Python 与 pytest，其他依赖需事先加到镜像。输入应是可直接执行 `python -m pytest` 的小型项目。快照只复制普通 Python 源文件，不包含数据、配置、虚拟环境或 Git 历史。容器禁用网络、只读挂载并限制运行时间、内存和进程。仅使用可信项目，容器不提供对任意恶意代码的安全保证。宿主机的 `--local-demo` 仅用于四个随附样例，本地验收仅允许内置计费案例与其配套测试。其他项目请在 Docker 下使用可信的测试目录。
 
 也可用 `docker compose build runner` 构建同名镜像，执行 `docker compose run --rm runner` 检查 pytest 版本。修复仍由宿主机 CLI 调度，每次创建独立的断网测试容器。
 

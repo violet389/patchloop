@@ -1,0 +1,18 @@
+{
+  "visible_only": {
+    "attempts": 2,
+    "verdict": "solved",
+    "candidate": "return setup * seats + unit_price",
+    "visible_passed": 1,
+    "independent_passed": 1,
+    "independent_total": 5
+  },
+  "with_validation": {
+    "attempts": 4,
+    "verdict": "solved",
+    "candidate": "return setup + seats * unit_price",
+    "visible_passed": 1,
+    "independent_passed": 5,
+    "independent_total": 5
+  }
+}

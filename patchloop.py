@@ -11,6 +11,7 @@ from typing import TypedDict
 import httpx
 from langgraph.graph import END, START, StateGraph
 
+import validation_gate as gate
 from context_map import locate as locate_functions
 from engine import Span, candidates, patch
 from model import ask
@@ -85,13 +86,14 @@ def repair(
     context_bytes=16000,
     max_seconds=180,
     memory=None,
+    validation_dir=None,
 ):
     if not docker and (
         llm
         or source.resolve()
         not in {
             (Path(__file__).parent / "examples" / k).resolve()
-            for k in ("shop", "cart", "inventory")
+            for k in ("shop", "cart", "inventory", "billing")
         }
     ):
         raise ValueError("Local execution is limited to bundled offline examples")
@@ -104,21 +106,36 @@ def repair(
         raise ValueError("Invalid limits")
     if llm and memory:
         raise ValueError("Experience ranking only applies to offline mutations")
+    gate.check_paths(source, validation_dir, docker)
     started = time.perf_counter()
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         base = root / "base"
         snapshot(source, base)
         key = task_id(base, issue) if memory else None
+        validation = None
+        reference = None
+        if validation_dir is not None:
+            validation = root / "acceptance"
+            snapshot(validation_dir, validation)
+            if memory:
+                key = task_id(validation, key)
         hint = preferences(memory, key)
 
         def baseline(state):
+            nonlocal reference
             result = run_tests(base, docker)
             if result["passed"] != len(result["passed_ids"]):
                 result["status"] = "error"
             verdict = {"pass": "already_green", "fail": "search"}.get(
                 result["status"], "environment_error"
             )
+            if validation and verdict != "environment_error":
+                reference = gate.run_suite(root, base, validation, docker)
+                if not gate.complete(reference):
+                    verdict = "validation_error"
+                elif reference["status"] == "fail":
+                    verdict = "search"
             return {"baseline": result, "verdict": verdict, "history": [], "diff": ""}
 
         def locate(state):
@@ -236,6 +253,14 @@ def repair(
             entry.update(
                 result, diff=diff, reason=str(proposal.get("reason", ""))[:300]
             )
+            if ok and validation:
+                if time.perf_counter() - started >= max_seconds:
+                    return finish("deadline", "deadline")
+                checked = gate.run_suite(root, trial, validation, docker)
+                summary = gate.assess(reference, checked)
+                entry["validation"] = summary
+                if not summary["accepted"]:
+                    return finish("validation_failed")
             return finish(result["status"], "solved" if ok else "retry")
 
         def reflect(state):
@@ -278,6 +303,12 @@ def repair(
             result["verdict"] = "exhausted"
         if memory and result["verdict"] == "solved":
             preferences(memory, key, result["history"][-1]["edit"])
+        if reference:
+            result["validation_baseline"] = {
+                "status": reference["status"],
+                "passed": reference["passed"],
+                "failed": len(reference["failed"]),
+            }
         result.pop("locations", None)
         result.pop("links", None)
         result.pop("pending", None)
@@ -307,6 +338,11 @@ def main():
     p.add_argument("--issue", help="Default: read issue.txt in project")
     p.add_argument("--attempts", type=int, default=5)
     p.add_argument("--budget", type=int, default=4096, help="Maximum generated tokens")
+    p.add_argument(
+        "--validation-dir",
+        type=Path,
+        help="Run an independent pytest suite before exporting any patch",
+    )
     p.add_argument("--llm", action="store_true")
     p.add_argument("--local-demo", action="store_true")
     p.add_argument("--instance", help="Optional SWE-bench instance id for predictions")
@@ -332,6 +368,7 @@ def main():
         llm=args.llm,
         budget=args.budget,
         memory=args.memory,
+        validation_dir=args.validation_dir,
         context_bytes=args.context_bytes,
         max_seconds=args.max_seconds,
     )

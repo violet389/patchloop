@@ -1,0 +1,1 @@
+invoice must add the one-time setup fee to the number of seats multiplied by the unit price.

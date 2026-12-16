@@ -6,7 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 
-def run_tests(path: Path, docker: bool, timeout=45):
+def run_tests(path: Path, docker: bool, timeout=45, *, suite=None):
     cmd = [
         "python",
         "-m",
@@ -19,6 +19,8 @@ def run_tests(path: Path, docker: bool, timeout=45):
         "-p",
         "no:cacheprovider",
     ]
+    if suite:
+        cmd.append(suite)
     name = "patchloop-" + uuid4().hex
     if docker:
         cmd = [
@@ -112,5 +114,12 @@ def run_tests(path: Path, docker: bool, timeout=45):
         "failed": failed,
         "passed_ids": passed_ids,
         "passed": passed,
+        "skipped": bool(
+            re.search(
+                r"^SKIPPED |^XFAIL |^XPASS |\d+ (?:skipped|xfailed|xpassed)",
+                summary,
+                re.MULTILINE,
+            )
+        ),
         "log": log[-2500:].replace(str(path), "<work>"),
     }

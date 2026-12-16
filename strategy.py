@@ -53,6 +53,8 @@ def preferences(db, key, winner=None):
 
 def feedback(entry):
     status = entry["status"]
+    if status == "validation_failed":
+        return "Visible tests passed but independent validation failed. Recheck the issue and generalize the edit."
     if status == "lookup":
         return (
             "Inspect the requested symbol in the next ranked set, then patch or stop."
