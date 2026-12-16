@@ -1,0 +1,541 @@
+{
+  "source": "https://github.com/jkoppel/QuixBugs/tree/4257f44b0ff1181dedaedee6a447e133219fcebf",
+  "metric": "Reference module AST in first menu, ignoring standalone top-level string literals. No execution.",
+  "tasks": 40,
+  "matches": {
+    "original": {
+      "top_1": 1,
+      "top_5": 2,
+      "top_10": 3,
+      "top_24": 3
+    },
+    "expanded": {
+      "top_1": 1,
+      "top_5": 4,
+      "top_10": 5,
+      "top_24": 5
+    }
+  },
+  "details": [
+    {
+      "task": "bitcount",
+      "original": {
+        "menu": 1,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 8,
+        "invalid": 0,
+        "rank": 2
+      }
+    },
+    {
+      "task": "breadth_first_search",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "bucketsort",
+      "original": {
+        "menu": 2,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 12,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "depth_first_search",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 3,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "detect_cycle",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 3,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "find_first_in_sorted",
+      "original": {
+        "menu": 11,
+        "invalid": 0,
+        "rank": 1
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": 1
+      }
+    },
+    {
+      "task": "find_in_sorted",
+      "original": {
+        "menu": 18,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "flatten",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 1,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "gcd",
+      "original": {
+        "menu": 1,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 10,
+        "invalid": 0,
+        "rank": 5
+      }
+    },
+    {
+      "task": "get_factors",
+      "original": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 13,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "hanoi",
+      "original": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "is_valid_parenthesization",
+      "original": {
+        "menu": 3,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 12,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "kheapsort",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 4,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "knapsack",
+      "original": {
+        "menu": 12,
+        "invalid": 0,
+        "rank": 8
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": 8
+      }
+    },
+    {
+      "task": "kth",
+      "original": {
+        "menu": 8,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 23,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "lcs_length",
+      "original": {
+        "menu": 4,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 12,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "levenshtein",
+      "original": {
+        "menu": 7,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "lis",
+      "original": {
+        "menu": 13,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 21,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "longest_common_subsequence",
+      "original": {
+        "menu": 3,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 21,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "max_sublist_sum",
+      "original": {
+        "menu": 2,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 5,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "mergesort",
+      "original": {
+        "menu": 11,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "minimum_spanning_tree",
+      "original": {
+        "menu": 1,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 1,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "next_palindrome",
+      "original": {
+        "menu": 11,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "next_permutation",
+      "original": {
+        "menu": 15,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "pascal",
+      "original": {
+        "menu": 9,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "possible_change",
+      "original": {
+        "menu": 7,
+        "invalid": 1,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 23,
+        "invalid": 3,
+        "rank": null
+      }
+    },
+    {
+      "task": "powerset",
+      "original": {
+        "menu": 3,
+        "invalid": 1,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 5,
+        "invalid": 3,
+        "rank": null
+      }
+    },
+    {
+      "task": "quicksort",
+      "original": {
+        "menu": 8,
+        "invalid": 0,
+        "rank": 4
+      },
+      "expanded": {
+        "menu": 11,
+        "invalid": 0,
+        "rank": 4
+      }
+    },
+    {
+      "task": "reverse_linked_list",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "rpn_eval",
+      "original": {
+        "menu": 8,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "shortest_path_length",
+      "original": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 24,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "shortest_path_lengths",
+      "original": {
+        "menu": 2,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "shortest_paths",
+      "original": {
+        "menu": 3,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 9,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "shunting_yard",
+      "original": {
+        "menu": 2,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 10,
+        "invalid": 1,
+        "rank": null
+      }
+    },
+    {
+      "task": "sieve",
+      "original": {
+        "menu": 4,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 9,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "sqrt",
+      "original": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 20,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "subsequences",
+      "original": {
+        "menu": 9,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 22,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "to_base",
+      "original": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 17,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "topological_ordering",
+      "original": {
+        "menu": 0,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 1,
+        "invalid": 0,
+        "rank": null
+      }
+    },
+    {
+      "task": "wrap",
+      "original": {
+        "menu": 6,
+        "invalid": 0,
+        "rank": null
+      },
+      "expanded": {
+        "menu": 18,
+        "invalid": 1,
+        "rank": null
+      }
+    }
+  ]
+}

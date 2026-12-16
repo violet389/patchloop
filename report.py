@@ -27,6 +27,8 @@ def markdown(result):
             trial["seconds"],
         ]
         lines.append("| " + " | ".join(map(str, cells)) + " |")
+    if result.get("expanded"):
+        lines.extend(["", "本轮启用了扩展候选集。每次尝试仅修改一个位置。"])
     if result.get("orchestration") == "team":
         lines.extend(
             [

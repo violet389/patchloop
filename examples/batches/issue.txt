@@ -1,0 +1,1 @@
+full_boxes should return the number of complete boxes using integer division, ignoring leftover units.

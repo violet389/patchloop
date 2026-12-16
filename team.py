@@ -76,6 +76,13 @@ def contract_vote(state):
                 ):
                     continue
                 return edit["pick"]
+    for phrase, target in (("integer division", "//"), ("modulo", "%")):
+        if phrase in issue:
+            choices = [
+                r for r in state["menu"] if r["operation"].endswith(" → " + target)
+            ]
+            if len(choices) == 1:
+                return choices[0]["pick"]
     if re.search(r"\b(multiply|multiplied|product)\b", issue):
         choices = [r for r in state["menu"] if r["operation"] == "+ → *"]
 

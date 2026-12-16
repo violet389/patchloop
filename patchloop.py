@@ -29,6 +29,7 @@ from strategy import (
     task_id,
     verify_results,
 )
+from structural import expanded
 
 
 class State(TypedDict, total=False):
@@ -64,14 +65,15 @@ def edit_key(spans, proposal):
     return panel.action_key(span, proposal)
 
 
-def ordered(spans, hint):
+def ordered(spans, hint, expand=False):
+    generate = expanded if expand else candidates
     # Prefer one previously successful mutation, without loading all edits into memory.
     if hint:
-        for proposal in candidates(spans):
+        for proposal in generate(spans):
             if edit_key(spans, proposal) == hint:
                 yield proposal
                 break
-    for proposal in candidates(spans):
+    for proposal in generate(spans):
         if not hint or edit_key(spans, proposal) != hint:
             yield proposal
 
@@ -90,7 +92,10 @@ def repair(
     validation_dir=None,
     team=False,
     probe=False,
+    expand=False,
 ):
+    if llm and expand and not team:
+        raise ValueError("Expanded LLM selection requires --team")
     if probe and not team:
         raise ValueError("Static probing requires --team")
     if not docker and (
@@ -98,7 +103,7 @@ def repair(
         or source.resolve()
         not in {
             (Path(__file__).parent / "examples" / k).resolve()
-            for k in ("shop", "cart", "inventory", "billing")
+            for k in ("shop", "cart", "inventory", "billing", "batches")
         }
     ):
         raise ValueError("Local execution is limited to bundled offline examples")
@@ -175,7 +180,9 @@ def repair(
                 if llm and left < 3:
                     return {"verdict": "budget_exhausted"}
                 actions, menu = panel.shortlist(
-                    spans, ordered(spans, hint), {h.get("edit") for h in history}
+                    spans,
+                    ordered(spans, hint, expand),
+                    {h.get("edit") for h in history},
                 )
                 if not menu:
                     return {"verdict": "exhausted"}
@@ -275,7 +282,7 @@ def repair(
                     return finish("duplicate", diff=diff)
             else:
                 shutil.copytree(base, trial)
-                for proposal in ordered(spans, hint):
+                for proposal in ordered(spans, hint, expand):
                     try:
                         diff = patch(trial, spans, proposal)
                     except (SyntaxError, ValueError):
@@ -364,6 +371,7 @@ def repair(
             backend="llm" if llm else "mutation",
             orchestration="team" if team else "single",
             probe_enabled=probe,
+            expanded=expand,
             executor="docker" if docker else "trusted-examples",
             issue=issue,
             memory_hit=bool(hint),
@@ -402,6 +410,11 @@ def main():
         action="store_true",
         help="With --team, rank arithmetic edits using public integer assertions and report ambiguity",
     )
+    p.add_argument(
+        "--expand",
+        action="store_true",
+        help="Add division, boundary, argument and parameter edits",
+    )
     p.add_argument("--llm", action="store_true")
     p.add_argument("--local-demo", action="store_true")
     p.add_argument("--instance", help="Optional SWE-bench instance id for predictions")
@@ -418,6 +431,8 @@ def main():
         help="Soft deadline checked between actions",
     )
     args = p.parse_args()
+    if args.expand and args.llm and not args.team:
+        p.error("--expand with --llm requires --team")
     if args.probe and not args.team:
         p.error("--probe requires --team")
     issue = args.issue or (args.project / "issue.txt").read_text(encoding="utf-8")
@@ -429,6 +444,7 @@ def main():
         llm=args.llm,
         team=args.team,
         probe=args.probe,
+        expand=args.expand,
         budget=args.budget,
         memory=args.memory,
         validation_dir=args.validation_dir,
