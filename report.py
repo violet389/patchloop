@@ -27,6 +27,24 @@ def markdown(result):
             trial["seconds"],
         ]
         lines.append("| " + " | ".join(map(str, cells)) + " |")
+    if result.get("planning"):
+        lines.extend(
+            [
+                "",
+                "## 每轮搜索策略",
+                "",
+                "| 轮次 | 上轮信号 | 策略 | 决策来源 | 规划生成 token |",
+                "| ---: | --- | --- | --- | ---: |",
+            ]
+        )
+        for trial in result["history"]:
+            plan = trial["plan"]
+            action = plan["action"]
+            if plan.get("recovery"):
+                action += f" → expand（公开断言排除 {plan['ruled_out']} 项）"
+            lines.append(
+                f"| {trial['round']} | {plan['signal']} | {action} | {plan['policy']} | {plan['tokens']} |"
+            )
     if result.get("expanded"):
         lines.extend(["", "本轮启用了扩展候选集。每次尝试仅修改一个位置。"])
     if result.get("orchestration") == "team":
@@ -42,11 +60,13 @@ def markdown(result):
             ]
         )
         for trial in result["history"]:
+            if "panel" not in trial:
+                continue
             votes = trial["panel"]
             lines.append(
                 f"| {trial['round']} | {votes['localizer']['pick']} | {votes['contract']['pick']} | {votes['review']['pick']} | {votes['review']['status']} |"
             )
-    if result.get("probe_enabled"):
+    if any(h.get("probe") for h in result["history"]):
         lines.extend(
             [
                 "",

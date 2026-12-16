@@ -4,7 +4,13 @@ import ast
 import itertools
 import operator
 
-OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul}
+OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+}
 LIMIT = 10**9
 
 
@@ -22,11 +28,14 @@ def expression(node, variables):
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
         return -expression(node.operand, variables)
     if isinstance(node, ast.BinOp) and type(node.op) in OPS:
-        return integer(
-            OPS[type(node.op)](
-                expression(node.left, variables), expression(node.right, variables)
+        try:
+            return integer(
+                OPS[type(node.op)](
+                    expression(node.left, variables), expression(node.right, variables)
+                )
             )
-        )
+        except ZeroDivisionError as exc:
+            raise ValueError("zero divisor") from exc
     raise ValueError("unsupported expression")
 
 

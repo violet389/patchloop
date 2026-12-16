@@ -1,0 +1,197 @@
+[
+  {
+    "example": "duration",
+    "issue": "Count only completed periods in complete_intervals using integer division. Ignore a partial final period.\n",
+    "fixed": {
+      "verdict": "exhausted",
+      "rounds": 1,
+      "steps": [
+        {
+          "status": "fail",
+          "passed": 0,
+          "regressions": 1,
+          "plan": null
+        }
+      ]
+    },
+    "planned": {
+      "verdict": "solved",
+      "rounds": 1,
+      "steps": [
+        {
+          "status": "pass",
+          "passed": 3,
+          "regressions": 0,
+          "plan": {
+            "signal": "initial",
+            "tokens": 0,
+            "bytes": 0,
+            "policy": "local",
+            "action": "probe",
+            "recovery": "expand",
+            "ruled_out": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "example": "shop",
+    "issue": "Fix shipping.",
+    "fixed": {
+      "verdict": "solved",
+      "rounds": 2,
+      "steps": [
+        {
+          "status": "fail",
+          "passed": 0,
+          "regressions": 2,
+          "plan": null
+        },
+        {
+          "status": "pass",
+          "passed": 3,
+          "regressions": 0,
+          "plan": null
+        }
+      ]
+    },
+    "planned": {
+      "verdict": "solved",
+      "rounds": 2,
+      "steps": [
+        {
+          "status": "fail",
+          "passed": 0,
+          "regressions": 2,
+          "plan": {
+            "signal": "initial",
+            "tokens": 0,
+            "bytes": 0,
+            "policy": "local",
+            "action": "operators"
+          }
+        },
+        {
+          "status": "pass",
+          "passed": 3,
+          "regressions": 0,
+          "plan": {
+            "signal": "regression",
+            "tokens": 0,
+            "bytes": 0,
+            "policy": "local",
+            "action": "focus:0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "example": "batches",
+    "issue": "full_boxes should return the number of complete boxes using integer division, ignoring leftover units.\n",
+    "fixed": {
+      "verdict": "exhausted",
+      "rounds": 0,
+      "steps": []
+    },
+    "planned": {
+      "verdict": "solved",
+      "rounds": 1,
+      "steps": [
+        {
+          "status": "pass",
+          "passed": 4,
+          "regressions": 0,
+          "plan": {
+            "signal": "initial",
+            "tokens": 0,
+            "bytes": 0,
+            "policy": "local",
+            "action": "expand"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "example": "cart",
+    "issue": "Fix amount.",
+    "fixed": {
+      "verdict": "solved",
+      "rounds": 2,
+      "steps": [
+        {
+          "status": "fail",
+          "passed": 0,
+          "regressions": 0,
+          "plan": null
+        },
+        {
+          "status": "pass",
+          "passed": 2,
+          "regressions": 0,
+          "plan": null
+        }
+      ]
+    },
+    "planned": {
+      "verdict": "solved",
+      "rounds": 1,
+      "steps": [
+        {
+          "status": "pass",
+          "passed": 2,
+          "regressions": 0,
+          "plan": {
+            "signal": "initial",
+            "tokens": 0,
+            "bytes": 0,
+            "policy": "local",
+            "action": "probe"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "example": "billing",
+    "issue": "Fix invoice.",
+    "fixed": {
+      "verdict": "solved",
+      "rounds": 2,
+      "steps": [
+        {
+          "status": "fail",
+          "passed": 0,
+          "regressions": 0,
+          "plan": null
+        },
+        {
+          "status": "pass",
+          "passed": 1,
+          "regressions": 0,
+          "plan": null
+        }
+      ]
+    },
+    "planned": {
+      "verdict": "needs_clarification",
+      "rounds": 1,
+      "steps": [
+        {
+          "status": "ambiguous",
+          "passed": 1,
+          "regressions": 0,
+          "plan": {
+            "signal": "initial",
+            "tokens": 0,
+            "bytes": 0,
+            "policy": "local",
+            "action": "probe"
+          }
+        }
+      ]
+    }
+  }
+]

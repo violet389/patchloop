@@ -5,12 +5,14 @@ import json
 import shutil
 import tempfile
 import time
+from itertools import chain
 from pathlib import Path
 from typing import TypedDict
 
 import httpx
 from langgraph.graph import END, START, StateGraph
 
+import planner
 import probe as static_probe
 import team as panel
 import validation_gate as gate
@@ -29,7 +31,7 @@ from strategy import (
     task_id,
     verify_results,
 )
-from structural import expanded
+from structural import additional, expanded
 
 
 class State(TypedDict, total=False):
@@ -93,7 +95,10 @@ def repair(
     team=False,
     probe=False,
     expand=False,
+    plan=False,
 ):
+    if plan and (not team or expand or probe):
+        raise ValueError("Use --plan with --team and without fixed --expand or --probe")
     if llm and expand and not team:
         raise ValueError("Expanded LLM selection requires --team")
     if probe and not team:
@@ -103,7 +108,7 @@ def repair(
         or source.resolve()
         not in {
             (Path(__file__).parent / "examples" / k).resolve()
-            for k in ("shop", "cart", "inventory", "billing", "batches")
+            for k in ("shop", "cart", "inventory", "billing", "batches", "duration")
         }
     ):
         raise ValueError("Local execution is limited to bundled offline examples")
@@ -122,7 +127,7 @@ def repair(
         root = Path(td)
         base = root / "base"
         snapshot(source, base)
-        examples = static_probe.public_examples(base) if probe else {}
+        examples = static_probe.public_examples(base) if probe or plan else {}
         key = task_id(base, issue) if memory else None
         validation = None
         reference = None
@@ -179,22 +184,88 @@ def repair(
                 )
                 if llm and left < 3:
                     return {"verdict": "budget_exhausted"}
-                actions, menu = panel.shortlist(
-                    spans,
-                    ordered(spans, hint, expand),
-                    {h.get("edit") for h in history},
-                )
-                if not menu:
-                    return {"verdict": "exhausted"}
-                if probe:
-                    menu, evidence = static_probe.prioritize(
+
+                def shortlist(wide, blocked=()):
+                    stream = ordered(spans, hint, wide)
+                    if plan and wide:
+                        # Reserve room for new operators even when 24 standard edits exist.
+                        stream = chain(additional(spans), ordered(spans, hint))
+                    return panel.shortlist(
+                        spans,
+                        stream,
+                        {h.get("edit") for h in history}.union(blocked),
+                    )
+
+                actions, menu = shortlist(expand)
+                strategy = None
+                if plan:
+                    if not menu:
+                        wide = shortlist(True)
+                        if not wide[1]:
+                            return {"verdict": "exhausted"}
+                    available_probes = static_probe.prioritize(
                         spans, actions, menu, examples
                     )
+                    decision = planner.choose(
+                        spans,
+                        issue,
+                        history,
+                        bool(menu),
+                        bool(available_probes[1]),
+                        llm,
+                        left,
+                        context_bytes,
+                    )
+                    entry["plan"] = decision
+                    entry["usage"] = {"completion_tokens": decision["tokens"]}
+                    entry["input_bytes"] = decision["bytes"]
+                    left -= decision["tokens"]
+                    strategy = decision["action"]
+                    if strategy == "expand":
+                        actions, menu = shortlist(True) if menu else wide
+                    elif strategy.startswith("focus:"):
+                        target = int(strategy.split(":")[1])
+                        spans.insert(0, spans.pop(target))
+                        actions, menu = shortlist(False)
+                    elif strategy not in ("probe", "operators"):
+                        verdict = "abstained" if strategy == "stop" else strategy
+                        return finish(verdict, verdict)
+                    if time.perf_counter() - started >= max_seconds:
+                        return finish("deadline", "deadline")
+                if not menu:
+                    return {"verdict": "exhausted"}
+                if probe or plan:
+                    ranked, evidence = (
+                        available_probes
+                        if strategy == "probe"
+                        else static_probe.prioritize(spans, actions, menu, examples)
+                    )
+                    # If every narrow edit contradicts a public example, widen
+                    # immediately and recompute the evidence on the larger menu.
+                    if (
+                        strategy == "probe"
+                        and sum(record["examined"] for record in evidence) == len(menu)
+                        and not any(record["compatible"] for record in evidence)
+                    ):
+                        decision["recovery"] = "expand"
+                        decision["ruled_out"] = len(menu)
+                        blocked = {edit_key(spans, a) for a in actions}
+                        actions, menu = shortlist(True, blocked)
+                        if not menu:
+                            return finish("exhausted", "exhausted")
+                        ranked, evidence = static_probe.prioritize(
+                            spans, actions, menu, examples
+                        )
+                    if probe or strategy == "probe":
+                        menu = ranked
                     entry["probe"] = evidence
                 cached = edit_key(spans, actions[menu[0]["pick"]]) == hint
                 pick, details = panel.decide(
                     menu, issue, state, context_bytes, left, llm, cached
                 )
+                if plan:
+                    details["usage"]["completion_tokens"] += decision["tokens"]
+                    details["input_bytes"] += decision["bytes"]
                 entry.update(details)
                 if pick < 0:
                     status = details["panel"]["review"]["status"]
@@ -202,6 +273,9 @@ def repair(
                         status = "abstained"
                     return finish(status, status)
                 proposal = actions[pick]
+                entry.update(
+                    target=spans[proposal["id"]].name, operation=proposal["operation"]
+                )
                 entry["edit"] = edit_key(spans, proposal)
                 entry["from_memory"] = entry["edit"] == hint
                 shutil.copytree(base, trial)
@@ -302,7 +376,7 @@ def repair(
             entry.update(
                 result, diff=diff, reason=str(proposal.get("reason", ""))[:300]
             )
-            if ok and probe and not validation:
+            if ok and (probe or plan) and not validation:
                 # One visible example may be consistent with multiple formulas.
                 for record in entry["probe"]:
                     if pick in record["compatible"] and record["witness"]:
@@ -370,8 +444,14 @@ def repair(
             seconds=round(time.perf_counter() - started, 3),
             backend="llm" if llm else "mutation",
             orchestration="team" if team else "single",
-            probe_enabled=probe,
-            expanded=expand,
+            probe_enabled=probe or plan,
+            planning=plan,
+            expanded=expand
+            or any(
+                "expand"
+                in (h.get("plan", {}).get("action"), h.get("plan", {}).get("recovery"))
+                for h in result["history"]
+            ),
             executor="docker" if docker else "trusted-examples",
             issue=issue,
             memory_hit=bool(hint),
@@ -415,6 +495,11 @@ def main():
         action="store_true",
         help="Add division, boundary, argument and parameter edits",
     )
+    p.add_argument(
+        "--plan",
+        action="store_true",
+        help="Choose a search strategy per round with --team",
+    )
     p.add_argument("--llm", action="store_true")
     p.add_argument("--local-demo", action="store_true")
     p.add_argument("--instance", help="Optional SWE-bench instance id for predictions")
@@ -431,6 +516,8 @@ def main():
         help="Soft deadline checked between actions",
     )
     args = p.parse_args()
+    if args.plan and (not args.team or args.probe or args.expand):
+        p.error("--plan requires --team and replaces --probe and --expand")
     if args.expand and args.llm and not args.team:
         p.error("--expand with --llm requires --team")
     if args.probe and not args.team:
@@ -445,6 +532,7 @@ def main():
         team=args.team,
         probe=args.probe,
         expand=args.expand,
+        plan=args.plan,
         budget=args.budget,
         memory=args.memory,
         validation_dir=args.validation_dir,

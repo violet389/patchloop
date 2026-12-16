@@ -1,0 +1,1 @@
+Count only completed periods in complete_intervals using integer division. Ignore a partial final period.

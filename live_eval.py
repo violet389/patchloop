@@ -3,7 +3,6 @@
 import argparse
 import ast
 import json
-import os
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,7 +11,7 @@ import httpx
 
 from context_map import locate
 from engine import Span, patch
-from model import ask
+from model import ask, settings
 from strategy import SYSTEM, VERSION, assemble, fingerprint
 
 MANIFEST = {
@@ -71,7 +70,7 @@ def evaluate(case, root):
 
 
 def check(case):
-    result = {"case": case, "model": os.environ["AGENT_MODEL"], "version": VERSION}
+    result = {"case": case, "model": settings()[1], "version": VERSION}
     start = time.monotonic()
     try:
         with TemporaryDirectory() as folder:

@@ -136,6 +136,10 @@ def edits(span):
 def expanded(spans):
     # Preserve the original menu prefix, even when several functions compete.
     yield from candidates(spans)
+    yield from additional(spans)
+
+
+def additional(spans):
     for i, span in enumerate(spans):
         seen = set()
         lines = span.code.splitlines(keepends=True)
