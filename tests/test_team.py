@@ -29,12 +29,26 @@ def test_conflict_and_test_gate():
 
 
 def test_wrong_vote_never_bypasses_pytest(monkeypatch):
-    monkeypatch.setattr(team, "contract_vote", lambda s: 0)
+    # Candidate order can change when pytest renders a different traceback.
+    # Nominate the specific wrong comparison rather than assuming a menu index.
+    def reverse_threshold(state):
+        return next(
+            row["pick"]
+            for row in state["menu"]
+            if row["function"] == "shipping" and row["operation"] == "> → <"
+        )
+
+    monkeypatch.setattr(team, "contract_vote", reverse_threshold)
     result = patchloop.repair(
         SHOP, "shipping equals 100", docker=False, team=True, attempts=1
     )
     assert not result["diff"] and result["verdict"] == "exhausted"
-    assert result["history"][0]["regressions"]
+    trial = result["history"][0]
+    assert "if total < 100:" in trial["diff"]
+    assert set(trial["regressions"]) == {
+        "test_pricing.py::test_below",
+        "test_pricing.py::test_above",
+    }
 
 
 def simulate(monkeypatch, model, **kwargs):
