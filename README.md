@@ -1,8 +1,10 @@
 # PatchLoop
 
+[![Tests](https://github.com/violet389/patchloop/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/violet389/patchloop/actions/workflows/tests.yml)
+
 **从一条 Python 故障描述到一份可审查的补丁。** 先复现故障，再定位函数。每次候选修改都从同一份干净快照开始，测试不通过就丢弃。输入目录保持不变。
 
-[CI 配置示例](ci.example.yml) · [执行引擎](patchloop.py) · [定位与修改](engine.py) · [测试](tests/test_repair.py) · [实验记录](benchmark.json)
+[自动化测试](.github/workflows/tests.yml) · [执行引擎](patchloop.py) · [定位与修改](engine.py) · [测试](tests/test_repair.py) · [实验记录](benchmark.json)
 
 ## 一分钟复现
 
@@ -78,4 +80,4 @@ python patchloop.py examples/shop --llm --attempts 4 --budget 4096
 
 ## 持续集成
 
-仓库附带未启用的 [GitHub Actions 示例](ci.example.yml)。如需自动测试，可在有工作流写权限的仓库中将该文件放在 .github/workflows/tests.yml 路径。
+每次推送或发起拉取请求时，[GitHub Actions](https://github.com/violet389/patchloop/actions/workflows/tests.yml) 在 Ubuntu 上分别使用 Python 3.10 和 3.12 运行测试。Python 3.12 任务还会构建 Docker 镜像，在断网容器中运行运费案例，并检查是否生成补丁。测试无需模型密钥，工作流只有仓库内容读取权限。
