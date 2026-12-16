@@ -44,6 +44,35 @@ def markdown(result):
             lines.append(
                 f"| {trial['round']} | {votes['localizer']['pick']} | {votes['contract']['pick']} | {votes['review']['pick']} | {votes['review']['status']} |"
             )
+    if result.get("probe_enabled"):
+        lines.extend(
+            [
+                "",
+                "## 公开断言与候选分歧",
+                "",
+                "输入由有限整数网格生成。输出是各候选的预测值，需要独立用例判断哪一个符合需求。",
+                "",
+            ]
+        )
+        for trial in result["history"]:
+            for row in trial.get("probe", []):
+                lines.append(
+                    f"- 第 {trial['round']} 轮，`{row['function']}` 的 {row['checks']} 条公开断言与 {len(row['compatible'])}/{row['examined']} 个候选一致。"
+                )
+                if row["witness"]:
+                    w = row["witness"]
+                    args = ", ".join(f"{k}={v}" for k, v in w["inputs"].items())
+                    outputs = "，".join(
+                        f"候选 {d['pick']} 得到 {d['value']}" for d in w["outputs"]
+                    )
+                    lines.append(f"  输入 `{args}` 时，{outputs}。")
+        if result["verdict"] == "needs_clarification":
+            lines.extend(
+                [
+                    "",
+                    "当前测试无法区分这些候选。请核对期望值并提供额外验收用例，再运行修复。",
+                ]
+            )
     if "validation_baseline" in result:
         base = result["validation_baseline"]
         lines.extend(

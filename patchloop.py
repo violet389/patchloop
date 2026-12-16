@@ -11,6 +11,7 @@ from typing import TypedDict
 import httpx
 from langgraph.graph import END, START, StateGraph
 
+import probe as static_probe
 import team as panel
 import validation_gate as gate
 from context_map import locate as locate_functions
@@ -88,7 +89,10 @@ def repair(
     memory=None,
     validation_dir=None,
     team=False,
+    probe=False,
 ):
+    if probe and not team:
+        raise ValueError("Static probing requires --team")
     if not docker and (
         llm
         or source.resolve()
@@ -113,6 +117,7 @@ def repair(
         root = Path(td)
         base = root / "base"
         snapshot(source, base)
+        examples = static_probe.public_examples(base) if probe else {}
         key = task_id(base, issue) if memory else None
         validation = None
         reference = None
@@ -174,7 +179,12 @@ def repair(
                 )
                 if not menu:
                     return {"verdict": "exhausted"}
-                cached = edit_key(spans, actions[0]) == hint
+                if probe:
+                    menu, evidence = static_probe.prioritize(
+                        spans, actions, menu, examples
+                    )
+                    entry["probe"] = evidence
+                cached = edit_key(spans, actions[menu[0]["pick"]]) == hint
                 pick, details = panel.decide(
                     menu, issue, state, context_bytes, left, llm, cached
                 )
@@ -285,6 +295,11 @@ def repair(
             entry.update(
                 result, diff=diff, reason=str(proposal.get("reason", ""))[:300]
             )
+            if ok and probe and not validation:
+                # One visible example may be consistent with multiple formulas.
+                for record in entry["probe"]:
+                    if pick in record["compatible"] and record["witness"]:
+                        return finish("ambiguous", "needs_clarification")
             if ok and validation:
                 if time.perf_counter() - started >= max_seconds:
                     return finish("deadline", "deadline")
@@ -348,6 +363,7 @@ def repair(
             seconds=round(time.perf_counter() - started, 3),
             backend="llm" if llm else "mutation",
             orchestration="team" if team else "single",
+            probe_enabled=probe,
             executor="docker" if docker else "trusted-examples",
             issue=issue,
             memory_hit=bool(hint),
@@ -381,6 +397,11 @@ def main():
         action="store_true",
         help="Parallel proposals and constrained review of operator edits",
     )
+    p.add_argument(
+        "--probe",
+        action="store_true",
+        help="With --team, rank arithmetic edits using public integer assertions and report ambiguity",
+    )
     p.add_argument("--llm", action="store_true")
     p.add_argument("--local-demo", action="store_true")
     p.add_argument("--instance", help="Optional SWE-bench instance id for predictions")
@@ -397,6 +418,8 @@ def main():
         help="Soft deadline checked between actions",
     )
     args = p.parse_args()
+    if args.probe and not args.team:
+        p.error("--probe requires --team")
     issue = args.issue or (args.project / "issue.txt").read_text(encoding="utf-8")
     result = repair(
         args.project,
@@ -405,6 +428,7 @@ def main():
         docker=not args.local_demo,
         llm=args.llm,
         team=args.team,
+        probe=args.probe,
         budget=args.budget,
         memory=args.memory,
         validation_dir=args.validation_dir,
@@ -433,7 +457,12 @@ def main():
     for i, trial in enumerate(result["history"], 1):
         print(i, trial["status"], trial.get("reason", ""), trial.get("regressions", []))
     print(result["verdict"], out, result["seconds"], "s")
-    print(result["diff"] or result["baseline"]["log"])
+    if result["verdict"] == "needs_clarification":
+        print(
+            "Conflicting formulas. Inspect review.md and supply independent checks with --validation-dir."
+        )
+    else:
+        print(result["diff"] or result["baseline"]["log"])
     return 0 if result["verdict"] in ("solved", "already_green") else 1
 
 

@@ -1,0 +1,138 @@
+[
+  {
+    "case": "billing",
+    "issue": "Fix invoice.",
+    "probe": false,
+    "validation": true,
+    "rounds": 4,
+    "outcome": "solved",
+    "independent_passed": 5,
+    "exportable": true,
+    "candidate": "return setup + seats * unit_price",
+    "first_probe": null
+  },
+  {
+    "case": "billing",
+    "issue": "Fix invoice.",
+    "probe": true,
+    "validation": true,
+    "rounds": 2,
+    "outcome": "solved",
+    "independent_passed": 5,
+    "exportable": true,
+    "candidate": "return setup + seats * unit_price",
+    "first_probe": [
+      {
+        "function": "invoice",
+        "checks": 1,
+        "examined": 4,
+        "compatible": [
+          1,
+          3
+        ],
+        "witness": {
+          "inputs": {
+            "setup": 1,
+            "seats": 2,
+            "unit_price": 2
+          },
+          "outputs": [
+            {
+              "pick": 1,
+              "value": 4
+            },
+            {
+              "pick": 3,
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "billing",
+    "issue": "Fix invoice.",
+    "probe": false,
+    "validation": false,
+    "rounds": 2,
+    "outcome": "solved",
+    "independent_passed": null,
+    "exportable": true,
+    "candidate": "return setup * seats + unit_price",
+    "first_probe": null
+  },
+  {
+    "case": "billing",
+    "issue": "Fix invoice.",
+    "probe": true,
+    "validation": false,
+    "rounds": 1,
+    "outcome": "needs_clarification",
+    "independent_passed": null,
+    "exportable": false,
+    "candidate": null,
+    "first_probe": [
+      {
+        "function": "invoice",
+        "checks": 1,
+        "examined": 4,
+        "compatible": [
+          1,
+          3
+        ],
+        "witness": {
+          "inputs": {
+            "setup": 1,
+            "seats": 2,
+            "unit_price": 2
+          },
+          "outputs": [
+            {
+              "pick": 1,
+              "value": 4
+            },
+            {
+              "pick": 3,
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "cart",
+    "issue": "Fix amount.",
+    "probe": false,
+    "validation": false,
+    "rounds": 2,
+    "outcome": "solved",
+    "independent_passed": null,
+    "exportable": true,
+    "candidate": "return count * price",
+    "first_probe": null
+  },
+  {
+    "case": "cart",
+    "issue": "Fix amount.",
+    "probe": true,
+    "validation": false,
+    "rounds": 1,
+    "outcome": "solved",
+    "independent_passed": null,
+    "exportable": true,
+    "candidate": "return count * price",
+    "first_probe": [
+      {
+        "function": "amount",
+        "checks": 2,
+        "examined": 2,
+        "compatible": [
+          1
+        ],
+        "witness": null
+      }
+    ]
+  }
+]
