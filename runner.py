@@ -12,6 +12,8 @@ def run_tests(path: Path, docker: bool, timeout=45):
         "-m",
         "pytest",
         "-q",
+        "-rA",
+        "--color=no",
         "--disable-warnings",
         "--tb=short",
         "-p",
@@ -84,10 +86,19 @@ def run_tests(path: Path, docker: bool, timeout=45):
                 capture_output=True,
                 check=False,
             )
-        return {"status": "timeout", "failed": [], "passed": 0, "log": "timeout"}
-    log = p.stdout + p.stderr
-    failed = re.findall(r"^FAILED (.+?)(?: - |$)", log, re.MULTILINE)
-    count = re.search(r"(\d+) passed", log)
+        return {
+            "status": "timeout",
+            "failed": [],
+            "passed_ids": [],
+            "passed": 0,
+            "log": "timeout",
+        }
+    log = p.stdout + "\n" + p.stderr
+    # Only consider pytest's final report, not a traceback or captured print output.
+    summary = p.stdout.rsplit("short test summary info", 1)[-1]
+    passed_ids = re.findall(r"^PASSED (.+)$", summary, re.MULTILINE)
+    failed = re.findall(r"^FAILED (.+?)(?: - |$)", summary, re.MULTILINE)
+    count = re.search(r"(\d+) passed", summary)
     passed = int(count[1]) if count else 0
     status = (
         "pass"
@@ -99,6 +110,7 @@ def run_tests(path: Path, docker: bool, timeout=45):
     return {
         "status": status,
         "failed": failed,
+        "passed_ids": passed_ids,
         "passed": passed,
         "log": log[-2500:].replace(str(path), "<work>"),
     }

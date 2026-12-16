@@ -4,6 +4,7 @@ import ast
 import difflib
 import io
 import re
+import textwrap
 import tokenize
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,7 +26,7 @@ def index(root: Path, signal: str):
         if (
             path.name.startswith("test")
             or path.name.endswith("_test.py")
-            or "tests" in path.parts
+            or "tests" in path.relative_to(root).parts
             or path.name == "conftest.py"
         ):
             continue
@@ -87,6 +88,7 @@ def candidates(spans):
                 lines[row - 1] = line[:col] + op + line[tok.end[1] :]
                 yield {
                     "id": i,
+                    "operation": tok.string + " → " + op,
                     "replacement": "".join(lines),
                     "reason": f"Try {tok.string} → {op} at line {span.start + row}",
                 }
@@ -106,6 +108,21 @@ def patch(root, spans, proposal):
     lines[span.start : span.stop] = [new.rstrip() + "\n"]
     after = "".join(lines)
     ast.parse(after)
+    old_fn = ast.parse(textwrap.dedent(span.code)).body[0]
+    nodes = ast.parse(textwrap.dedent(new)).body
+    if len(nodes) != 1 or type(nodes[0]) is not type(old_fn):
+        raise ValueError("Expected one function of the original kind")
+    fn = nodes[0]
+    if (
+        fn.name != old_fn.name
+        or fn.decorator_list
+        or ast.dump(fn.returns or ast.Constant(None))
+        != ast.dump(old_fn.returns or ast.Constant(None))
+        or ast.dump(fn.args) != ast.dump(old_fn.args)
+    ):
+        raise ValueError("Function name, decorators and parameters must be preserved")
+    if len(new) - len(new.lstrip(" ")) != len(span.code) - len(span.code.lstrip(" ")):
+        raise ValueError("Preserve original indentation")
     if before == after:
         raise ValueError("No change")
     path.write_text(after, encoding="utf-8", newline="\n")

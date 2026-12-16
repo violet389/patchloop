@@ -1,0 +1,78 @@
+[
+  {
+    "case": "shop",
+    "phase": "cold",
+    "memory_hit": false,
+    "rounds": 2,
+    "outcome": "solved",
+    "passed_ids": [
+      "test_pricing.py::test_below",
+      "test_pricing.py::test_threshold",
+      "test_pricing.py::test_above"
+    ]
+  },
+  {
+    "case": "shop",
+    "phase": "warm",
+    "memory_hit": true,
+    "rounds": 1,
+    "outcome": "solved",
+    "passed_ids": [
+      "test_pricing.py::test_below",
+      "test_pricing.py::test_threshold",
+      "test_pricing.py::test_above"
+    ]
+  },
+  {
+    "case": "cart",
+    "phase": "cold",
+    "memory_hit": false,
+    "rounds": 2,
+    "outcome": "solved",
+    "passed_ids": [
+      "test_cart.py::test_total",
+      "test_cart.py::test_empty"
+    ]
+  },
+  {
+    "case": "cart",
+    "phase": "warm",
+    "memory_hit": true,
+    "rounds": 1,
+    "outcome": "solved",
+    "passed_ids": [
+      "test_cart.py::test_total",
+      "test_cart.py::test_empty"
+    ]
+  },
+  {
+    "case": "inventory",
+    "phase": "cold",
+    "memory_hit": false,
+    "rounds": 6,
+    "outcome": "solved",
+    "passed_ids": [
+      "test_reservations.py::test_sell_last_units",
+      "test_reservations.py::test_oversell",
+      "test_reservations.py::test_invalid_amount[0]",
+      "test_reservations.py::test_invalid_amount[-1]",
+      "test_reservations.py::test_release",
+      "test_reservations.py::test_replay"
+    ]
+  },
+  {
+    "case": "inventory",
+    "phase": "warm",
+    "memory_hit": true,
+    "rounds": 1,
+    "outcome": "solved",
+    "passed_ids": [
+      "test_reservations.py::test_sell_last_units",
+      "test_reservations.py::test_oversell",
+      "test_reservations.py::test_invalid_amount[0]",
+      "test_reservations.py::test_invalid_amount[-1]",
+      "test_reservations.py::test_release",
+      "test_reservations.py::test_replay"
+    ]
+  }
+]

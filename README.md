@@ -6,6 +6,8 @@
 
 [自动化测试](.github/workflows/tests.yml) · [执行引擎](patchloop.py) · [定位与修改](engine.py) · [测试](tests/test_repair.py) · [实验记录](benchmark.json)
 
+**新版演示**　[上下文与反馈策略](strategy.py) · [多文件库存案例](examples/inventory) · [记忆对照实验](memory-results.json) · [策略测试](tests/test_policy.py)
+
 ## 一分钟复现
 
 Python 3.10+，建议使用独立虚拟环境。内置演示无需模型、密钥或 Docker。
@@ -14,6 +16,7 @@ Python 3.10+，建议使用独立虚拟环境。内置演示无需模型、密�
 python -m pip install -r requirements.txt
 python patchloop.py examples/shop --local-demo
 python patchloop.py examples/cart --local-demo
+python patchloop.py examples/inventory --local-demo --attempts 10
 python -m pytest -q
 ```
 
@@ -30,6 +33,26 @@ python -m pytest -q
 
 在 `runs/<id>/trace.json` 中检查每次尝试的候选差异、回归用例、失败日志和耗时。只有通过测试的候选才写入 `candidate.patch`。补丁路径相对于输入项目根目录，可先用 `git apply --check` 检查。
 
+### 多文件案例与修复记忆
+
+仓库有 10 件商品，已预留 6 件。向订单系统申请剩余 4 件时，等量预留被错误拒绝。库存台账调用独立的可用量函数，必须同时防止超卖、拒绝非正数的预留请求，并保留撤销和幂等重试行为。尝试修改比较运算符时，有些候选修好了原问题，却引入了其他回归。
+
+```bash
+python patchloop.py examples/inventory --local-demo --attempts 10 --memory repairs.sqlite
+python patchloop.py examples/inventory --local-demo --attempts 1 --memory repairs.sqlite
+python evaluate_memory.py
+```
+
+实验脚本每次创建空数据库。下面是 [一次本地运行的记录](memory-results.json)，首次与复用阶段使用相同的离线运算符枚举和测试。
+
+| 样例 | 首次候选次数 | 再次执行候选次数 | 每次验收所需用例 |
+| --- | ---: | ---: | ---: |
+| 运费边界 | 2 | 1 | 3 |
+| 购物车 | 2 | 1 | 2 |
+| 库存预留 | 6 | 1 | 6 |
+
+记忆默认关闭。SQLite 只保留任务摘要、成功修改的摘要及时间戳，30 天后在下次访问时清理。问题描述、Python 源码、测试文件或策略版本变更会改变任务摘要。命中只影响候选排序，依然要重新跑基线和补丁测试。这是精确匹配的经验缓存，不能推断新任务的修复率。候选次序可能随运行环境或失败日志变化。
+
 ## 执行路径
 
 ```mermaid
@@ -37,16 +60,19 @@ flowchart LR
     A[Issue + Python files] --> B[Baseline pytest]
     B -->|Fail| C[Rank AST spans]
     C --> D[Propose function edit]
-    D --> E[Retest fresh snapshot]
-    E -->|Regression or failure| C
+    D -->|Patch| E[Retest fresh snapshot]
+    D -->|Lookup symbol| C
+    D -->|Stop| G[Report only]
+    E -->|Regression or failure| H[Classify failure]
+    H -->|Retry with observation| C
     E -->|Green| F[Patch + trace]
     B -->|Green or environment error| G[Report only]
     E -->|Budget exhausted| G
 ```
 
 - **定位**　根据问题文本、pytest 错误和最近一次失败日志给函数排序，优先考虑名称、文件名和调用点。最多向模型提交 5 个候选函数。
-- **生成**　离线后端枚举单个运算符替换。模型后端返回函数编号和完整替换内容。文件路径由程序选取，先检查语法，再跑测试。
-- **验收**　要求 pytest 正常退出、通过数不少于基线通过与失败数之和。保留新增失败的测试名。测试无法证明语义正确，补丁仍需人工审查。
+- **生成**　离线后端枚举单个运算符替换。模型后端支持查询函数、生成补丁和主动停止三种 JSON 动作。程序负责选择文件并校验函数编号、参数、函数名、语法和缩进。重复补丁不再次执行。
+- **验收**　要求 pytest 正常退出，且基线中通过和失败的每个用例 ID 都必须在修改后通过。仅看数量会漏掉原用例消失的情况。保留新增失败的测试名。测试无法证明语义正确，补丁仍需人工审查。
 
 ## 在其他小型 Python 项目上使用
 
@@ -55,7 +81,7 @@ docker build -t patchloop-test .
 python patchloop.py ./examples/shop --issue "shipping should be free at 100" --attempts 5
 ```
 
-默认使用容器。镜像仅包含 Python 与 pytest，其他依赖需事先加到镜像。输入应是可直接执行 `python -m pytest` 的小型项目。快照只复制普通 Python 源文件，不包含数据、配置、虚拟环境或 Git 历史。容器禁用网络、只读挂载并限制运行时间、内存和进程。仅使用可信项目，容器不提供对任意恶意代码的安全保证。宿主机的 `--local-demo` 仅用于两个随附样例。
+默认使用容器。镜像仅包含 Python 与 pytest，其他依赖需事先加到镜像。输入应是可直接执行 `python -m pytest` 的小型项目。快照只复制普通 Python 源文件，不包含数据、配置、虚拟环境或 Git 历史。容器禁用网络、只读挂载并限制运行时间、内存和进程。仅使用可信项目，容器不提供对任意恶意代码的安全保证。宿主机的 `--local-demo` 仅用于三个随附样例。
 
 ### 接入模型
 
@@ -65,7 +91,18 @@ python patchloop.py ./examples/shop --issue "shipping should be free at 100" --a
 python patchloop.py examples/shop --llm --attempts 4 --budget 4096
 ```
 
-预算按生成 token 统计，不含输入。缺少计量信息时终止。模型接口的单元测试使用替身，不依赖外部服务。
+### 运行预算与诊断
+
+| 参数 | 默认值 | 行为 |
+| --- | ---: | --- |
+| `--attempts` | 5 | 最多 12 轮，模型查找符号、无效动作与重复修改也计入轮次 |
+| `--budget` | 4096 | 模型累计生成 token 上限，每轮上限 1200，缺少计量则停止 |
+| `--context-bytes` | 16000 | 限制系统提示词和输入内容的 UTF-8 字节数，保留完整函数，按空间附上最近 3 轮的摘要 |
+| `--max-seconds` | 180 | 动作之间检查的软时限，正在执行的测试或模型请求有独立超时 |
+
+提示词版本、输入字节、候选目标、工具结果、耗时和诊断记录在 trace.json。输入限制按字节估算，未包含供应商协议封装。无法容纳候选函数时报告 context_exhausted。模型可以请求按函数名重新排序或主动放弃，没有选择路径、执行 Shell 或合并补丁的工具。生成的函数仍属于不可信代码，AST 校验不能替代隔离与人工审查。
+
+反馈由程序根据测试结果生成，例如区分原错误仍存在、新回归、测试缺失、语法错误和执行超时。模型分支以模拟响应测试，离线演示不依赖模型服务。运行目录包含代码差异和日志，仅保存在本地，分享前需检查内容。
 
 ## 对照实验与范围
 
@@ -77,6 +114,10 @@ python patchloop.py examples/shop --llm --attempts 4 --budget 4096
 | 购物车金额 | 未解决 | 解决 | 2 | 2/2 |
 
 这两个教学样例只验证候选回退和重试。结果受候选顺序影响，不能代表真实仓库修复率。可通过 `--instance ID` 为通过的候选额外生成 prediction.jsonl，供后续独立评测。未在 SWE-bench Lite 跑分。
+
+## 工程参考
+
+参考 [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) 的步数限制和轨迹记录，以及 [Deep Agents](https://github.com/langchain-ai/deepagents) 的上下文管理思路。这里限定为 Python 函数级修复，使用可复查的结构化动作和失败分类。
 
 ## 持续集成
 

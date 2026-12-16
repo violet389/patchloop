@@ -1,0 +1,1 @@
+In availability.py, can_reserve rejects a quantity equal to the available stock. When on_hand is 10 and reserved is 6, reserving the final 4 should work. Preserve the positive-quantity check and prevent overselling.
