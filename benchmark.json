@@ -1,0 +1,34 @@
+[
+  {
+    "case": "shop",
+    "limit": 1,
+    "verdict": "exhausted",
+    "calls": 1,
+    "seconds": 1.663,
+    "tests_passed": 0
+  },
+  {
+    "case": "shop",
+    "limit": 5,
+    "verdict": "solved",
+    "calls": 2,
+    "seconds": 2.838,
+    "tests_passed": 3
+  },
+  {
+    "case": "cart",
+    "limit": 1,
+    "verdict": "exhausted",
+    "calls": 1,
+    "seconds": 2.163,
+    "tests_passed": 0
+  },
+  {
+    "case": "cart",
+    "limit": 5,
+    "verdict": "solved",
+    "calls": 2,
+    "seconds": 2.745,
+    "tests_passed": 2
+  }
+]

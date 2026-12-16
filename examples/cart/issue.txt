@@ -1,0 +1,1 @@
+amount must multiply quantity by unit price. Two units at 5 should cost 10.

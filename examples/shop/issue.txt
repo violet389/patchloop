@@ -1,0 +1,1 @@
+checkout(100) returned 108. shipping should be free when total equals 100.
