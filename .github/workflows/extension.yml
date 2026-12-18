@@ -1,0 +1,84 @@
+name: Grade fixed Lite extension
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: patchloop-induction-all
+  cancel-in-progress: false
+jobs:
+  combine:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Recover only pre-grade prediction artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50281745612 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/prior
+          gh run download 50288582456 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/extra
+      - name: Check base revisions and preserve every prior submission
+        run: |
+          python -m pip install -q -r requirements.txt duckdb==1.5.6
+          python merge_predictions.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed-lite
+          path: runs/combined
+          retention-days: 14
+  grade:
+    needs: combine
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    timeout-minutes: 50
+    env:
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: fixed-lite
+          path: runs/combined
+      - name: Verify frozen input
+        run: |
+          cp -r "runs/combined/frozen-predictions-$SHARD" runs/batch
+          sha256sum runs/batch/repo.jsonl
+      - name: Grade portfolio with official harness
+        run: |
+          python -m venv .venv-eval
+          .venv-eval/bin/python -m pip install -q swebench==5.0.2
+          run="agent-${{ github.run_id }}-$SHARD-${{ github.run_attempt }}"
+          if ! .venv-eval/bin/python official.py --folder runs/batch --workers 2 --timeout 1200 --run "$run"; then
+            test -s runs/batch/official.json
+            cp runs/batch/official.json runs/batch/prior.json
+            .venv-eval/bin/python official.py --folder runs/batch --retry-missing runs/batch/prior.json --run "$run-replay"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-evidence-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/official.json
+            runs/batch/prior.json
+            patchloop-repo.*.json
