@@ -1,0 +1,13 @@
+{
+  "id": "sympy__sympy-20154",
+  "repo": "sympy/sympy",
+  "base": "bdb49c4abfb35554a3c8ce761696ffff3bb837fe",
+  "script": "from sympy.utilities.iterables import partitions\n\nassert [p for p in partitions(6, k=2)] == [{2: 3}, {1: 2, 2: 2}, {1: 4, 2: 1}, {1: 6}]\n",
+  "script_sha256": "f18fccc4b2959a3aa404bbbebc8eeed60ea288463713a500d1291b26ea3bb782",
+  "patch": "--- a/sympy/utilities/iterables.py\n+++ b/sympy/utilities/iterables.py\n@@ -1802,9 +1802,9 @@\n         keys.append(r)\n     room = m - q - bool(r)\n     if size:\n-        yield sum(ms.values()), ms\n+        yield sum(ms.values()), ms.copy()\n     else:\n-        yield ms\n+        yield ms.copy()\n \n     while keys != [1]:\n         # Reuse any 1's.\n@@ -1842,9 +1842,9 @@\n             break\n         room -= need\n         if size:\n-            yield sum(ms.values()), ms\n+            yield sum(ms.values()), ms.copy()\n         else:\n-            yield ms\n+            yield ms.copy()\n \n \n def ordered_partitions(n, m=None, sort=True):\n",
+  "patch_sha256": "d9309b959c800925873202604f91377b41693c3ed9b84bf1c85f43eadf645055",
+  "test_run": 50288582456,
+  "generation_run": 50295712937,
+  "grading_run": 50298056389,
+  "grading_shard": 6
+}
