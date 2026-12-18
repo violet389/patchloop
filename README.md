@@ -2,7 +2,20 @@
 
 [从定位到回滚的复现指南](REPRODUCE.md) · [Tree-sitter / AST 索引](code_index.py) · [失败反思](reflection.py) · [六例配对实验](paired-results.json) · [SWE-bench Lite 生成数据](lite-generation.json)
 
-新路径用 Tree-sitter 与 AST 交叉检查 Python 定义，结合堆栈、调用图和 BGE 向量，在给定 Token 预算内挑选完整函数。每轮根据观察结果选择策略。计费案例展示了公开回归通过但独立验收失败后的还原、重规划和复测。六个真实 Requests 案例已生成候选，尚无官方修复率。
+新路径用 Tree-sitter 与 AST 交叉检查 Python 定义，结合堆栈、调用图和 BGE 向量，在给定 Token 预算内挑选完整函数。每轮根据观察结果选择策略。计费案例展示了公开回归通过但独立验收失败后的还原、重规划和复测。仓库模式支持多文件编辑、失败回退与独立的 Docker 回归检查。
+
+## 真实仓库实验
+
+[定位与补丁复现](REPOSITORY.md) · [跨仓库文件定位](transfer-results.json) · [只读评分工作流](.github/workflows/lite.yml)
+
+使用 SWE-bench 官方 Harness 5.0.2 在 GitHub Actions 上运行了两个开发子集，共 9 题。题面参与离线规则设计，未调用在线大模型。以下统计仅覆盖所列任务，不能当作 Lite 全量成绩或盲测结果。
+
+| 子集 | 已评分 | 已解决 | 证据 |
+| --- | --- | --- | --- |
+| Requests | 6 | 1 | [官方运行](https://github.com/violet389/patchloop/actions/runs/50216374892) · [汇总](official-requests.json) · [逐题](cases-requests.json) |
+| Flask | 3 | 2 | [官方运行](https://github.com/violet389/patchloop/actions/runs/50218270142) · [汇总](official-flask.json) · [逐题](cases-flask.json) |
+
+Flask 的二进制配置加载和路由域名列通过，构造参数校验未通过。Requests 6 题的候选均涉及至少一个参考修改文件，但只有增量解码案例通过。跨文件异常映射候选修改了两个模块的四处代码，仍未通过。现有规则适合可识别的局部模式，对陌生缺陷和复杂行为的覆盖仍有限。
 
 [![Tests](https://github.com/violet389/patchloop/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/violet389/patchloop/actions/workflows/tests.yml)
 

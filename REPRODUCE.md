@@ -55,4 +55,4 @@ python -m pip install -r requirements.txt swebench
 python swe_lite.py --grade trial01
 ```
 
-四组预测分别交由官方工具评分，仅在所有组结果完整且配对时写出 runs/lite/graded.json。缺失、运行错误或基础设施错误不会计成修复失败。正式评分尚未运行，因此当前 resolution_rate 和成功案例平均轮次为 null。
+四组预测分别交由官方工具评分，仅在所有组结果完整且配对时写出 runs/lite/graded.json。缺失、运行错误或基础设施错误不会计成修复失败。上述四组旧版消融尚未执行正式评分，当前 resolution_rate 和成功案例平均轮次仍为 null。新版仓库修复器的官方工具子集评测和独立复现命令见[仓库实验](REPOSITORY.md)。

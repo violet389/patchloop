@@ -1,0 +1,73 @@
+{
+  "prediction_sha256": "0f88622a23ac22b9a4ed03d541717e5df8c825a6f0e3b746f41db7faa29846c9",
+  "run": "lite-50216374892-1",
+  "cases": [
+    {
+      "instance_id": "psf__requests-1963",
+      "base": "110048f9837f8441ea536804115e80b69f400277",
+      "operation": "carry-forward-copy",
+      "edited_files": [
+        "requests/sessions.py"
+      ],
+      "edit_count": 1,
+      "selected_code_tokens_bge": 3279,
+      "outcome": "unresolved"
+    },
+    {
+      "instance_id": "psf__requests-2148",
+      "base": "fe693c492242ae532211e0c173324f09ca8cf227",
+      "operation": "wrap-stream-failure",
+      "edited_files": [
+        "requests/models.py"
+      ],
+      "edit_count": 2,
+      "selected_code_tokens_bge": 1135,
+      "outcome": "unresolved"
+    },
+    {
+      "instance_id": "psf__requests-2317",
+      "base": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+      "operation": "normalize-text",
+      "edited_files": [
+        "requests/sessions.py"
+      ],
+      "edit_count": 1,
+      "selected_code_tokens_bge": 3100,
+      "outcome": "unresolved"
+    },
+    {
+      "instance_id": "psf__requests-2674",
+      "base": "0be38a0c37c59c4b66ce908731da15b401655113",
+      "operation": "translate-transport-errors",
+      "edited_files": [
+        "requests/adapters.py",
+        "requests/models.py"
+      ],
+      "edit_count": 4,
+      "selected_code_tokens_bge": 1145,
+      "outcome": "unresolved"
+    },
+    {
+      "instance_id": "psf__requests-3362",
+      "base": "36453b95b13079296776d11b09cab2567ea3e703",
+      "operation": "incremental-text-fallback",
+      "edited_files": [
+        "requests/utils.py"
+      ],
+      "edit_count": 1,
+      "selected_code_tokens_bge": 1394,
+      "outcome": "resolved"
+    },
+    {
+      "instance_id": "psf__requests-863",
+      "base": "a0df2cbb10419037d11d04352b3175405ab52941",
+      "operation": "normalize-callbacks",
+      "edited_files": [
+        "requests/models.py"
+      ],
+      "edit_count": 1,
+      "selected_code_tokens_bge": 3539,
+      "outcome": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "SWE-bench/SWE-bench_Lite",
+  "harness": "swebench==5.0.2",
+  "subset": "flask",
+  "scope": "development subset; public issues used to design offline operators; not blind or a leaderboard result",
+  "hosted_llm_requests": 0,
+  "workflow": "https://github.com/violet389/patchloop/actions/runs/50218270142",
+  "commit": "c87d4bd191232ab0d91ba3026c520d2399765c82",
+  "requested": 3,
+  "scored": 3,
+  "resolved": [
+    "pallets__flask-4992",
+    "pallets__flask-5063"
+  ],
+  "unresolved": [
+    "pallets__flask-4045"
+  ],
+  "unscored": [],
+  "rate": 0.6666666666666666,
+  "sha256": "391970036980efb5f04b7ef9dbc0dfa306948496d1d658fff7d05f989afe0d8a",
+  "run": "lite-50218270142-1"
+}

@@ -1,0 +1,39 @@
+{
+  "prediction_sha256": "391970036980efb5f04b7ef9dbc0dfa306948496d1d658fff7d05f989afe0d8a",
+  "run": "lite-50218270142-1",
+  "cases": [
+    {
+      "instance_id": "pallets__flask-4045",
+      "base": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+      "operation": "validate-identifier",
+      "edited_files": [
+        "src/flask/blueprints.py"
+      ],
+      "edit_count": 1,
+      "selected_code_tokens_bge": 1116,
+      "outcome": "unresolved"
+    },
+    {
+      "instance_id": "pallets__flask-4992",
+      "base": "4c288bc97ea371817199908d0d9b12de9dae327e",
+      "operation": "binary-reader",
+      "edited_files": [
+        "src/flask/config.py"
+      ],
+      "edit_count": 3,
+      "selected_code_tokens_bge": 1209,
+      "outcome": "resolved"
+    },
+    {
+      "instance_id": "pallets__flask-5063",
+      "base": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+      "operation": "conditional-route-column",
+      "edited_files": [
+        "src/flask/cli.py"
+      ],
+      "edit_count": 1,
+      "selected_code_tokens_bge": 2717,
+      "outcome": "resolved"
+    }
+  ]
+}
