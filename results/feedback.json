@@ -1,0 +1,3089 @@
+{
+  "lite": {
+    "workflow": "https://github.com/violet389/patchloop/actions/runs/50281745612",
+    "policy": "Fixed staged-first on equal static risk. Both 7B candidate sets precomputed. No grades used during selection. Official harness 5.0.2 on nonempty predictions.",
+    "overall": {
+      "tasks": 300,
+      "submitted": 220,
+      "scored": 220,
+      "unresolved": 203,
+      "unscored_predictions": 0,
+      "abstained": 80,
+      "resolved": 17,
+      "resolution_rate_including_abstentions": 0.056667,
+      "multi_file": 6
+    },
+    "multiple_candidates": 91,
+    "wins_by_source": {
+      "staged-full": 15,
+      "guided-full": 2
+    },
+    "multi_file_wins": 0,
+    "gained": [
+      "django__django-15814",
+      "django__django-16139"
+    ],
+    "lost": [],
+    "shards": [
+      {
+        "shard": 0,
+        "sha256": "1db8f1f8c01f4385f05e8177d181340dcc16979542837ad773417cd505c6a014",
+        "grading_run": "agent-50281745612-0-1"
+      },
+      {
+        "shard": 1,
+        "sha256": "7f3b677d7cd4509522034e2954d4db0ba88831803d27770ecee31504c7b08e2e",
+        "grading_run": "agent-50281745612-1-1"
+      },
+      {
+        "shard": 2,
+        "sha256": "bcc8735122fcf4b4c71dde23a97172086bd694ef6f229e6c058fb705bc3b1a40",
+        "grading_run": "agent-50281745612-2-1"
+      },
+      {
+        "shard": 3,
+        "sha256": "7e27bee5bcfd1e7e7e1d210e44fc325c0c17c7c368dcfbe3a4e2a33778bbce3b",
+        "grading_run": "agent-50281745612-3-1"
+      },
+      {
+        "shard": 4,
+        "sha256": "99293fb16374b660fb5b13a399103cd8d2aa16306ed70e992377e737e0a05138",
+        "grading_run": "agent-50281745612-4-replay-50283965666-1"
+      },
+      {
+        "shard": 5,
+        "sha256": "e8ca4e24a7d5efc75ccc4817c0e83808d3c7e9292d901a57c7c94af7b8e95d38",
+        "grading_run": "agent-50281745612-5-1"
+      },
+      {
+        "shard": 6,
+        "sha256": "8fc3cddb0d29be23c55045b12646a85e55f88a915deac1f27ea02b4c988fef14",
+        "grading_run": "agent-50281745612-6-1"
+      },
+      {
+        "shard": 7,
+        "sha256": "4d14d715e7dbda4076082e1497be51cd4bcbf9ecb7794c0fe4c915a42730304e",
+        "grading_run": "agent-50281745612-7-1"
+      },
+      {
+        "shard": 8,
+        "sha256": "0f3b1318f53f15fe1b3a6a6924d0ea316d5e293cd1272ec38beceba1dbe126ac",
+        "grading_run": "agent-50281745612-8-1"
+      },
+      {
+        "shard": 9,
+        "sha256": "26807316c3686dd62b0ac535153c9e6e437472e200ff8a4076f50dce8e3060c6",
+        "grading_run": "agent-50281745612-9-1"
+      },
+      {
+        "shard": 10,
+        "sha256": "bc368a4be73bb34bc2506a9c08466e6a9c6100058a96c73dbd4eb1f57f35749d",
+        "grading_run": "agent-50281745612-10-1"
+      },
+      {
+        "shard": 11,
+        "sha256": "15849b101e4f4c81ad2c134f952932b2aa6cce725c24bc1e2b0b2069acc0515e",
+        "grading_run": "agent-50281745612-11-1"
+      },
+      {
+        "shard": 12,
+        "sha256": "5e7c276f018a11ed41a436e4a1e5e1cbed839c4be1441aba81bec44c15c559b3",
+        "grading_run": "agent-50281745612-12-1"
+      },
+      {
+        "shard": 13,
+        "sha256": "045b683a8659cec8f8a158a736c5d943ab9f796e89df429182fc34ebe41414c1",
+        "grading_run": "agent-50281745612-13-replay-50283957532-1"
+      },
+      {
+        "shard": 14,
+        "sha256": "bf29418eb97fc8fa1ced118b06dba79fdd5ddded81ae6c0d44298143f3be8567",
+        "grading_run": "agent-50281745612-14-replay-50284335985-1"
+      }
+    ],
+    "cases": [
+      {
+        "id": "astropy__astropy-12907",
+        "base": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "e815ea5eb3bf383c7634f8ff233e9cdb3b21c78e1b825e7bbc40ddd8f6c0fb82",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "astropy__astropy-14182",
+        "base": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "23d9c13e12a1945219bf98b01fe5f56aef10e56b5e9f99193fe82010f221fe98",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "astropy__astropy-14365",
+        "base": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+        "status": "abstained"
+      },
+      {
+        "id": "astropy__astropy-14995",
+        "base": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c7e0bf91f653dc8eb4564a21a72bd210988d685ec4d713cdace7f22ed57a564e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "astropy__astropy-6938",
+        "base": "c76af9ed6bb89bfba45b9f5bc1e635188278e2fa",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "f3d75d7586305e3b2be8d4c9e65c58a05ebf67385f507d565542fd866ea0a8e1",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "astropy__astropy-7746",
+        "base": "d5bd3f68bb6d5ce3a61bdce9883ee750d1afade5",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-10914",
+        "base": "e7fd69d051eaa67cb17f172a39b57253e9cb831a",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "b5fdd22138877a597983b9d4f4262550bdc391356eb85e5b7e9f025e2622fcb9",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-10924",
+        "base": "bceadd2788dc2dad53eba0caae172bd8522fd483",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-11001",
+        "base": "ef082ebb84f00e38af4e8880d04e8365c2766d34",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-11019",
+        "base": "93e892bb645b16ebaf287beb5fe7f3ffe8d10408",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "0aeb690497fb18d1be7573a28a200f8e8aedea3f283654873161eb66bbf400e9",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11039",
+        "base": "d5276398046ce4a102776a1e67dcac2884d80dfe",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "65851d5fc7e6b184cb4025643cc0305e8d96a2713491976f16aed6bec6a0e8fa",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-11049",
+        "base": "17455e924e243e7a55e8a38f45966d8cbb27c273",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7738c0bc40312ea93ddbec1e3a72a5462550062db4431b6a2eaeda6def22e0e3",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11099",
+        "base": "d26b2424437dabeeca94d7900b37d2df4410da0c",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-11133",
+        "base": "879cc3da6249e920b8d54518a0ae06de835d7373",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b6d1b9c2f88d6f2fe5cd7711d9340f6d7867fb34cfaca3afa7e577ef80e1e9da",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11179",
+        "base": "19fc6376ce67d01ca37a91ef2f55ef769f50513a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "146c4464d6871bd1de436d866b89b19a14a6f92707b347b86a78c920df41ff54",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-11283",
+        "base": "08a4ee06510ae45562c228eefbdcaac84bd38c7a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ff48c6c5bd7171ad81d043d1958d7f09d458676fe20d560b240b774d429f2177",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11422",
+        "base": "df46b329e0900e9e4dc1d60816c1dce6dfc1094e",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "8eb512eb8443f2a6a6d414cb45844dde1cfccaa3bc66fe717f1d9511c669ac94",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11564",
+        "base": "580e644f24f1c5ae5b94784fb73a9953a178fd26",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "cb58b284f6f62e622ca325bba11c13854c1fc304fe69a053e9632a559aa853e0",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11583",
+        "base": "60dc957a825232fdda9138e2f8878b2ca407a7c9",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c66c8c45fef029b84f37e7fbc79f911960fa218fe5b162ee51575912e4f8b180",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11620",
+        "base": "514efa3129792ec2abb2444f3e7aeb3f21a38386",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "a13baae794c686a62b27ef3ca7d0cee564a5decd51d6a0b0864feafd98d13d65",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11630",
+        "base": "65e86948b80262574058a94ccaae3a9b59c3faea",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "cb2c254c58d41faaba8228d374465a9bca3de0d47641b6678d83c8234be801c9",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11742",
+        "base": "fee75d2aed4e58ada6567c464cfd22e89dc65f4a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "6972f1b18439486b86a01d21c9e2ede82842859a37a9e0c71a381ab2178d48c5",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11797",
+        "base": "3346b78a8a872286a245d1e77ef4718fc5e6be1a",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "f9890fdbdab25623836e44f18f3fe02e6a9b60b0a7a93241402262b37dce7b28",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11815",
+        "base": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-11848",
+        "base": "f0adf3b9b7a19cdee05368ff0c0c2d087f011180",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-11905",
+        "base": "2f72480fbd27896c986c45193e1603e35c0b19a7",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c8b5a34ae96ec0af75dec9a72367b089576a43197cc1297dc38c76531b73cb9c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11910",
+        "base": "d232fd76a85870daf345fd8f8d617fe7802ae194",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "84589ad228e4df4a78e548b6e82594f9da01f70e55905051f0f0e808bb8f8e1c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11964",
+        "base": "fc2b1cc926e34041953738e58fa6ad3053059b22",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "da5a5f5aa1bf64ddbdf92ae2aeb112fcb06f342c71e192d14ba56f14c6c0c9e1",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-11999",
+        "base": "84633905273fc916e3d17883810d9969c03f73c2",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c1f2d6dbed5e4330361e67f8de84a2b17905905bcfc928c07581a258e6377c86",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12113",
+        "base": "62254c5202e80a68f4fe6572a2be46a3d953de1a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ac64263858c78c88d4dce3de35fd45baa98462d330bdddc384887d1d41906af1",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12125",
+        "base": "89d41cba392b759732ba9f1db4ff29ed47da6a56",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "29f9b7681fec76a5bdaae84ec8c24405086fbc5881edf46b3d3cfea7fc8519f6",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12184",
+        "base": "5d674eac871a306405b0fbbaeb17bbeba9c68bf3",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fb2ef292f8657667fa0eecfffd60c6a5191a9ec7056e5d7e2a2c33c33e5a09ad",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12284",
+        "base": "c5e373d48cbdd923575956fed477b63d66d9603f",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "61f181487079603f084cdacd56f251033d3200d7ecf44b328f3402107480b9a3",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12286",
+        "base": "979f61abd322507aafced9627702362e541ec34e",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "2d1f8dd77ccd9483f4d22a972eb0d87dd5f5c6930eb2f1626bb7a64b5c4c87b5",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12308",
+        "base": "2e0f04507b17362239ba49830d26fec504d46978",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-12453",
+        "base": "b330b918e979ea39a21d47b61172d112caf432c3",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "c08fa1a653f7fd20602b150fab3fc1bc37e3ac8fc8365e99d2ce9ab54c2f0771",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12470",
+        "base": "142ab6846ac09d6d401e26fc8b6b988a583ac0f5",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-12497",
+        "base": "a4881f5e5d7ee38b7e83301331a0b4962845ef8a",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-12589",
+        "base": "895f28f9cbed817c00ab68770433170d83132d90",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9701ce3c1ec5d0d38d0abeeaff492f1a289ea93d7f14842c7db8c687ad72ae8b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12700",
+        "base": "d51c50d836c5cf8db5566da17963f871be554615",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "119660ce5df8d0528cc55d3f0e65a2d9ac4d70d465f19a4ba492e5b9402c34a7",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12708",
+        "base": "447980e72ac01da1594dd3373a03ba40b7ee6f80",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "eb4235bb2c4b04119ff1e79d0ef637863e75ba3f7cacca954292c071ec571a6c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12747",
+        "base": "c86201b6ed4f8256b0a0520c08aa674f623d4127",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7c6b1b1057e63ccddb4ad25d63da138faac776c17481e4c496557254f8adbcd0",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12856",
+        "base": "8328811f048fed0dd22573224def8c65410c9f2e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "bac94521667f91ce84e2d85994f8643663302002636bd61b036a3eed0a7431dc",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12908",
+        "base": "49ae7ce50a874f8a04cd910882fb9571ff3a0d7a",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "a0d73787fca123e1f516af6e9073b76f0cb64510a17b9b047c738a33d841b3f4",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-12915",
+        "base": "4652f1f0aa459a7b980441d629648707c32e36bf",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-12983",
+        "base": "3bc4240d979812bd11365ede04c028ea13fdc8c6",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "6aed82fe4c8f26dea2d8aa73e10b8eb602225287ee167a432a7347a604cb168f",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-13028",
+        "base": "78ad4b4b0201003792bfdbf1a7781cbc9ee03539",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "cd9ba64571c75774641e231a386115f8761c785d25e0f3bd846f3cddfbabc2ef",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13033",
+        "base": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "1f1b5b66ea7288f393b3ce97a417df2d848ea556d9042cd495c64c4aa589739e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13158",
+        "base": "7af8f4127397279d19ef7c7899e93018274e2f9b",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b421b3a6ff65bd58347de902009403475afeb43b40784e880586228617093823",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13220",
+        "base": "16218c20606d8cd89c5393970c83da04598a3e04",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-13230",
+        "base": "184a6eebb0ef56d5f1b1315a8e666830e37f3f81",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d9f6d04c8942a70b89c1a6a3761f6017cb369db035f061db72a40c2570b41862",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-13265",
+        "base": "b2b0711b555fa292751763c2df4fe577c396f265",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "5345e925e1ea1e0d7c5ea4dc9ce99df3dc648c2f89785b67a09d5019b9b0e736",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13315",
+        "base": "36bc47069ce071e80c8129500de3b8664d2058a7",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "a4047adce96964fafc27810a11fae089b6e2d6b66c8ac9e9dc9f6582f47ef020",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13321",
+        "base": "35b03788b0607c1f8d2b64e4fa9e1669b0907ea4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "608ec8121041c4800c63892369e9985673cdef94ba79efcba9cdd9a6cf891a3b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13401",
+        "base": "453967477e3ddae704cd739eac2449c0e13d464c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "e1e92bac42f42c3c0b0f7c57eb07300a3da0ca6ff48880ead3f480ec87a66894",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13447",
+        "base": "0456d3e42795481a186db05719300691fe2a1029",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "dddefe98f348e470c50bb2bb3d94dea98758b6894a0f983dd23a0b350762a5c8",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13448",
+        "base": "7b9596b974fb0ad1868b10c8c2174e10b72be403",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d300441af97112c1a79dd5c328c95e0f7b53a5102a026c03288bfe9c0221e85a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13551",
+        "base": "7f9e4524d6b23424cf44fbe1bf1f4e70f6bb066e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "dec782ed60f02ad2be657c139a3b128196e45578a1ff80a4ea7c2f1533cb9677",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13590",
+        "base": "755dbf39fcdc491fe9b588358303e259c7750be4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9313e9ceba376ae508d8ac02ff349413b4cf1dc20deada92d42b24d3802ab65a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13658",
+        "base": "0773837e15bb632afffb6848a58c59a791008fa1",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "e46fdb489c4d58f0b385ef39dab0f4fb087fb9ae11604037035379746b504602",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-13660",
+        "base": "50c3ac6fa9b7c8a94a6d1dc87edf775e3bc4d575",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fff6ead99d692fc8da57724460c1a8a97657b202dbefba9d2b5499d98a5fa6d4",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13710",
+        "base": "1bd6a7a0acc11e249fca11c017505ad39f15ebf6",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "283b91f9c333177112f04e28e8d34b55326979339b3eb0c78d97833caa37a90b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-13757",
+        "base": "3f140dde51c0fe6c350acb7727bbe489a99f0632",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-13768",
+        "base": "965d2d95c630939b53eb60d9c169f5dfc77ee0c6",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-13925",
+        "base": "0c42cdf0d2422f4c080e93594d5d15381d6e955e",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-13933",
+        "base": "42e8cf47c7ee2db238bf91197ea398126c546741",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-13964",
+        "base": "f39634ff229887bf7790c069d0c411b38494ca38",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "92a865d42a8ad1657a315864d8e3a6ce129bc9f2287c829e1c7af7c2fa5ea852",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14016",
+        "base": "1710cdbe79c90665046034fe1700933d038d90ad",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-14017",
+        "base": "466920f6d726eee90d5566e0a9948e92b33a122e",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-14155",
+        "base": "2f13c476abe4ba787b6cb71131818341911f43cc",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "be007d4a4d740923bbf098437dcf9ec1c1948001378149fecdb8578603a7083b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14238",
+        "base": "30e123ed351317b7527f632b3b7dc4e81e850449",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-14382",
+        "base": "29345aecf6e8d53ccb3577a3762bb0c263f7558d",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c8c23c3c1bb7e40b5f84e0bcb95eb26d08086991d7390fb622810aa422668d3b",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-14411",
+        "base": "fa4e963ee7e6876581b5432363603571839ba00c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "2028e1c21d8b4cec42baafb76eb7362dcde170bed19dbe116b1ae714b8759504",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14534",
+        "base": "910ecd1b8df7678f45c3d507dde6bcb1faafa243",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "cf1f2d014cafd0e5ef16010621ed58cbb80863e6bf2e603ce271e91bcfa9f065",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14580",
+        "base": "36fa071d6ebd18a61c4d7f1b5c9d17106134bd44",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "66abd83da864b8f0d886b0f5966d00a456a2cbdf30e5f48be3ff8a5e59dbf084",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14608",
+        "base": "7f33c1e22dbc34a7afae7967783725b10f1f13b1",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "330b3cc74c7361e9c379d65cbe3a6630b5d0e1ad06d0a84bf03132cff05a3dfc",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14667",
+        "base": "6a970a8b4600eb91be25f38caed0a52269d6303d",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "15f26a39e03b832246847e581d30020b787ea1a71918c5c57deceb80ce8fc445",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14672",
+        "base": "00ea883ef56fb5e092cbe4a6f7ff2e7470886ac4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "6199db740d9b50ad83118af55dbadd592f4c9886fec49cebba1456e0cbb6c172",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14730",
+        "base": "4fe3774c729f3fd5105b3001fe69a70bdca95ac3",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "9f139d33ccf96b689937055f9d5f04d581e83295cd20c0aa0d4c19b01e17ca35",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14752",
+        "base": "b64db05b9cedd96905d637a2d824cbbf428e40e7",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "bf0feed00558ae9cd78f1be0f30f5167d867d62e78cf47262a417a200117c844",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14787",
+        "base": "004b4620f6f4ad87261e149898940f2dcd5757ef",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-14855",
+        "base": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "242808dbed892cfc59e386e9cb08d3417d41b797e5acf51c87a0c813150747b1",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-14915",
+        "base": "903aaa35e5ceaa33bfc9b19b7f6da65ce5a91dd4",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "8f7bd7045b47006ac424b8091308c1969e137d1d2651edb0cdcea0157d9def6b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14997",
+        "base": "0d4e575c96d408e0efb4dfd0cbfc864219776950",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "bd1f1a0f876afa3cd80ef379517484ed27fb463c3f202e31a387a70d747b8ad9",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-14999",
+        "base": "a754b82dac511475b6276039471ccd17cc64aeb8",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "7002ae165a192e653bd271ecae0db10c1a3e5c2b1287cfc21470a2b5026dd12c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15061",
+        "base": "2c01ebb4be5d53cbf6450f356c10e436025d6d07",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "f082f20b01264453b7a6fe91185ba519a7ee5e12982f96d13fd9a7bb404b680f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15202",
+        "base": "4fd3044ca0135da903a70dfb66992293f529ecf1",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ffa8565ca719160bf2dd7048fceef995b3a8d3d396d08617b6621a0411f2d5da",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15213",
+        "base": "03cadb912c78b769d6bf4a943a2a35fc1d952960",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c7ac3e6915a362b396c30b88ffeb3be2edc6a2c753ef091d6f106ed5d7d25611",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15252",
+        "base": "361bb8f786f112ee275be136795c0b1ecefff928",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "560f1f2cfcb1fe265cf70db30541f483771fbec99102185b4c344a952b318d56",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15320",
+        "base": "b55ebe32417e0884b6b8b3e1bc0379033aa221af",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "cf05725c05b656fa5e6211ad8699094414adc1da107b0816f39481c7e434f4b2",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15347",
+        "base": "7c4f3965098baad2396e24501e09237425a7bd6f",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "3f869fb9f87d1dbf03f0af8787b0051f4ec0e0e854a7a819ef939b11ff5990b6",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15388",
+        "base": "c5cd8783825b5f6384417dac5f3889b4210b7d08",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "3b7ebe9078fff64d71fc4a53ef39f0a6991e8a72a72c902c539431b418d2bf46",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15400",
+        "base": "4c76ffc2d6c77c850b4bef8d9acc197d11c47937",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "1922209d1b2f844ed731d0ca4545a852f169bf8706b14a01d679d3001ffdc68b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15498",
+        "base": "d90e34c61b27fba2527834806639eebbcfab9631",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "728d35788941065756eeed265b1ec5eaca425f4ee2f8c1d5905e5578b2f2fe86",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-15695",
+        "base": "647480166bfe7532e8c471fef0146e3a17e6c0c9",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c6180a7f934f770d98953c43206244033082e262e5a0751511e31e73471f9f08",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15738",
+        "base": "6f73eb9d90cfec684529aab48d517e3d6449ba8c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "479a72ec0fb0ad6e7ae8afcb07579ab9c2908c52abbe6543aa3efd90d1a7e8a6",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15781",
+        "base": "8d160f154f0240a423e83ffe0690e472f837373c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "31d21dd16ea9f8dadfb7955fc6def74f85b8ed98a0a010b0f55fe94e14919d65",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15789",
+        "base": "d4d5427571b4bf3a21c902276c2a00215c2a37cc",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-15790",
+        "base": "c627226d05dd52aef59447dcfb29cec2c2b11b8a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d964c7676a9cd6c4c17d2320dcd0c7c0f590c1684f1bfff170dc9877cf9bac10",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15814",
+        "base": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "b4710175e7b4143666ba9f896dd3f71df7855b257ab6de294c05a60d09032e59",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-15819",
+        "base": "877c800f255ccaa7abde1fb944de45d1616f5cc9",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "7eb5f7cefd3c3f9dc90312ae46b6910a15355e90e80b916a5f524ad02a7a42dd",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-15851",
+        "base": "b4817d20b9e55df30be0b1b2ca8c8bb6d61aab07",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-15902",
+        "base": "44c24bf02835323d5418512ebe8e76166739ebf8",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-15996",
+        "base": "b30c0081d4d8a31ab7dc7f72a4c7099af606ef29",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9665eb26802adca4fbab71239285a44e6da1108269c7422cbb0cb0748a7a2978",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16041",
+        "base": "6df9398cce063874ae4d59db126d4adacb0fa8d3",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ffac98b0168da4595ba86f30fbfcafa18a94d977f77e8d2bda9e402f75343f1e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16046",
+        "base": "ec13e801b820614ff374cb0046092caab8d67249",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "824fbcddd663a63a8261196c884b2fbd2079273a3be95ad85b196f8fdfef5b95",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16139",
+        "base": "d559cb02da30f74debbb1fc3a46de0df134d2d80",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "29d6ec3194793ae92f12d5622eeb7fe5f0d300c3a0f42eec86df17c252bfcd6a",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-16229",
+        "base": "04b15022e8d1f49af69d8a1e6cd678f31f1280ff",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-16255",
+        "base": "444b6da7cc229a58a2c476a52e45233001dc7073",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "3ab9df6fa24fca3c5353efe5558d48b23a408904e52e82b99c4f50ca1e6b0886",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-16379",
+        "base": "1d0fa848e084cad62d0bb6bde3b51e4862558e57",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "783b92e789eb915286cd3f5d607e2af5341ab2c60a08bf08bca99305cb4bf935",
+        "verdict": "resolved"
+      },
+      {
+        "id": "django__django-16400",
+        "base": "0bd2c0c9015b53c41394a1c0989afbfd94dc2830",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "2c9fb5e8f5e3f3ee135766dc5895f7f27180bee4921150d189759d32507113ec",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16408",
+        "base": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "04154854252af701d787980204f7e1e54cedba2c9747b2e91809b5d746a0db1c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16527",
+        "base": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-16595",
+        "base": "f9fe062de5fc0896d6bbbf3f260b5c44473b3c77",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-16816",
+        "base": "191f6a9a4586b5e5f79f4f42f190e7ad4bbacc84",
+        "status": "abstained"
+      },
+      {
+        "id": "django__django-16820",
+        "base": "c61219a7ae051d2baab53f041e00592011fc550c",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "5346d8656c2aa235625208677052ac4f4f5fec4d95ce3b1ae3471e18ed4151fb",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16873",
+        "base": "fce90950bef348803fa7cc3e6bc65f4bce429b82",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fdf6f53da3632f11af0ada2eec4ce95f8e8fa16d58e800db1c0374ce3ca76ffb",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-16910",
+        "base": "4142739af1cda53581af4169dbe16d6cd5e26948",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c60fec69ca366dced0defd31d5abc0d4e70a1b0788fc41a240de303c6102dfa4",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-17051",
+        "base": "b7a17b0ea0a2061bae752a3a2292007d41825814",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "288f7d018506cc547aac55d8a5152fdfc6e5593a11f9a12d91575d0575ffd7a3",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "django__django-17087",
+        "base": "4a72da71001f154ea60906a2f74898d32b7322a7",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-18869",
+        "base": "b7d05919865fc0c37a0164cf467d5d5513bd0ede",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7d85813cf11bc5a11b6e097ba43308f3d53212cc4eb7b96b3fc7477ad76baeef",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-22711",
+        "base": "f670fe78795b18eb1118707721852209cd77ad51",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-22835",
+        "base": "c33557d120eefe3148ebfcf2e758ff2357966000",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-23299",
+        "base": "3eadeacc06c9f2ddcdac6ae39819faa9fbee9e39",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-23314",
+        "base": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7c14e02c75b1d88510e2c93ae27f3b5cd2667f5131ac1f65edda9f876a54b7e5",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-23476",
+        "base": "33a0599711d26dc2b79f851c6daed4947df7c167",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "a9d6de42ae6a6639a366a481cfd56cc3a20259effb514e3be1f927f45b36c469",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-23562",
+        "base": "29a86636a9c45ab5ac4d80ac76eaee497f460dce",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9743ce21541a783f0536aad50a90d2d916e82cce21be8b510b6847e3dfc37a60",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-23563",
+        "base": "149a0398b391cfc4eddb5e659f50b3c66f32ea65",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "38d79f1d949f4e89573dc11642ae925b5ae1a3b18f3e6b4b8350a0805dedd226",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-23913",
+        "base": "5c4595267ccd3daf78f5fd05693b7ecbcd575c1e",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-23964",
+        "base": "269c0b94b4fcf8b1135011c1556eac29dc09de15",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "dea0fb194cca4b4d3b63b29a0d354250bdac27b1f9b62eaec9faa466bc33d42a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-23987",
+        "base": "e98d8d085e8f53ec0467422b326f7738a2dd695e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "90afb603669ea1d606797732c404afd5c74647381b01d2134f5f940d51cd34cb",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-24149",
+        "base": "af39f1edffcd828f05cfdd04f2e59506bb4a27bc",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "c308344161d0c277d96d9b19b1aa5dfba20ae0ca48977b2e25da9f6d68bfc020",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-24265",
+        "base": "e148998d9bed9d1b53a91587ad48f9bb43c7737f",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b7bdd80a57bab3b816e4f378d706f966cc88f2a7403a1fa202b386cfe30278ac",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-24334",
+        "base": "332937997d03e0c173be6d9fc1841e9186e857df",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "e31d908bf3031110d68b516803d8b2af3eb25ad709fb896778fcc2e7df37f5ce",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-24970",
+        "base": "a3011dfd1aaa2487cce8aa7369475533133ef777",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "bd8cf8eba9c842fdb8b604fb022ef6cf4c3efb4be8d7fcd3443ef652bb1ade38",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-25079",
+        "base": "66f7956984cbfc3647e867c6e5fde889a89c64ef",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-25311",
+        "base": "430fb1db88843300fb4baae3edc499bbfe073b0c",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-25332",
+        "base": "66ba515e671638971bd11a34cff12c107a437e0b",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "e77c6aa9473aa392362feabc139fecb6d3fa3be6f33215c1be97f56c42d1ff62",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-25433",
+        "base": "7eafdd8af3c523c1c77b027d378fb337dd489f18",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "b9ffb5060dc7ed31b3285a7369cd3d8ca81f7a8db4a846ee85a2d68804d1ad54",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-25442",
+        "base": "73394f2b11321e03a5df199ec0196f27a728b0b0",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "278ca5974916e0d3e4b4ac539d3180862c07bbdaa81b3e030c007dd325c77335",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "matplotlib__matplotlib-25498",
+        "base": "78bf53caacbb5ce0dc7aa73f07a74c99f1ed919b",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-26011",
+        "base": "00afcc0c6d4d2e4390338127f05b8f4fdb4e7087",
+        "status": "abstained"
+      },
+      {
+        "id": "matplotlib__matplotlib-26020",
+        "base": "f6a781f77f5ddf1204c60ca7c544809407d4a807",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "69f2a44278011d7a35f7054f9f355134c27cc4effa451f8fa4cfd93478fe600b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "mwaskom__seaborn-2848",
+        "base": "94621cef29f80282436d73e8d2c0aa76dab81273",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ebd8b99874a4ae2863924e23f21cfbacb1323ab945a45b0db8fc883cb153222e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "mwaskom__seaborn-3010",
+        "base": "0f5a013e2cf43562deec3b879458e59a73853813",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "817129565cb0cd9c285ac8547ac639461285391cda66d1053564474b6cb7c401",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "mwaskom__seaborn-3190",
+        "base": "4a9e54962a29c12a8b103d75f838e0e795a6974d",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "5349e7eecc23e491ea5a475bb747338a42419274073d51f2bec7f457398b4951",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "mwaskom__seaborn-3407",
+        "base": "515286e02be3e4c0ff2ef4addb34a53c4a676ee4",
+        "status": "abstained"
+      },
+      {
+        "id": "pallets__flask-4045",
+        "base": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+        "status": "abstained"
+      },
+      {
+        "id": "pallets__flask-4992",
+        "base": "4c288bc97ea371817199908d0d9b12de9dae327e",
+        "status": "abstained"
+      },
+      {
+        "id": "pallets__flask-5063",
+        "base": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+        "status": "abstained"
+      },
+      {
+        "id": "psf__requests-1963",
+        "base": "110048f9837f8441ea536804115e80b69f400277",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "cee8970cf9d38c19b1dee512e5853e7267b414c290f3580c44b419884caf1612",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "psf__requests-2148",
+        "base": "fe693c492242ae532211e0c173324f09ca8cf227",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "82490786d6ded4782b7b69306e50464efebbeab2e2e603b490c6ac345a841571",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "psf__requests-2317",
+        "base": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "2a0d536d4bb7080d3e599ee65edc7bae08b4b61234b3b56481d539b2b8ac5e12",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "psf__requests-2674",
+        "base": "0be38a0c37c59c4b66ce908731da15b401655113",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "e4f2d6fd3e258af8ba529ce90415e091dff598540368fe5b1e1d445d353e93c9",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "psf__requests-3362",
+        "base": "36453b95b13079296776d11b09cab2567ea3e703",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "dd5c8918a91a147d69d9d199e97f5b27f914e8d251ebba33dd577854b1544d44",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "psf__requests-863",
+        "base": "a0df2cbb10419037d11d04352b3175405ab52941",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d84cbaa3f75f3f2cecea8af07a987bec175f113df268d6bed2cd8f1ca4f7ef25",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pydata__xarray-3364",
+        "base": "863e49066ca4d61c9adfe62aca3bf21b90e1af8c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "634718e69d7fe1c1fef315714d24ca657ead058e775dfde02a04c48d3d50fc9f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pydata__xarray-4094",
+        "base": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "94a7f92a46741ff22f5ed55768c94ab722cb0074b83553e3e825224ba78aeed5",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pydata__xarray-4248",
+        "base": "98dc1f4ea18738492e074e9e51ddfed5cd30ab94",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "6a7db5b3d83fb85c704673c60db5c4f8515fb89680d9177d2b3edb7519531b0b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pydata__xarray-4493",
+        "base": "a5f53e203c52a7605d5db799864046471115d04f",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c2595e715e00ed56ccf5d9379544f79c16805d43a88da372ce9a10781ddbb726",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pydata__xarray-5131",
+        "base": "e56905889c836c736152b11a7e6117a229715975",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "12eb876fced17cad50e0caff5e441f51df2ff10a7330fa463cf9d2652c2dba47",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pylint-dev__pylint-5859",
+        "base": "182cc539b8154c0710fcea7e522267e42eba8899",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "600196df47d1c6e19f7420a7ee422f692e4ef435c4f565f9ebff40eef1e62472",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pylint-dev__pylint-6506",
+        "base": "0a4204fd7555cfedd43f43017c94d24ef48244a5",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "a26b3c22e5de71046c4465924675d59da88c2ecb4e5d4e86349a55eeded1db3f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pylint-dev__pylint-7080",
+        "base": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+        "status": "abstained"
+      },
+      {
+        "id": "pylint-dev__pylint-7114",
+        "base": "397c1703e8ae6349d33f7b99f45b2ccaf581e666",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "66e717d057c044895926e6732c5604c126b05dba4fc983510534753d2f035da4",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pylint-dev__pylint-7228",
+        "base": "d597f252915ddcaaa15ccdfcb35670152cb83587",
+        "status": "abstained"
+      },
+      {
+        "id": "pylint-dev__pylint-7993",
+        "base": "e90702074e68e20dc8e5df5013ee3ecf22139c3e",
+        "status": "abstained"
+      },
+      {
+        "id": "pytest-dev__pytest-11143",
+        "base": "6995257cf470d2143ad1683824962de4071c0eb7",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "776d28eb75c90084177fc7c07c6b7d58d2721e8630bbc3d79c13a0457f382953",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-11148",
+        "base": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+        "status": "abstained"
+      },
+      {
+        "id": "pytest-dev__pytest-5103",
+        "base": "10ca84ffc56c2dd2d9dc4bd71b7b898e083500cd",
+        "status": "abstained"
+      },
+      {
+        "id": "pytest-dev__pytest-5221",
+        "base": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+        "status": "abstained"
+      },
+      {
+        "id": "pytest-dev__pytest-5227",
+        "base": "2051e30b9b596e944524ccb787ed20f9f5be93e3",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7ec0b2907e68ba165e3ae44647562275b26da9c953d096f5cabadf25f5fc28a6",
+        "verdict": "resolved"
+      },
+      {
+        "id": "pytest-dev__pytest-5413",
+        "base": "450d2646233c670654744d3d24330b69895bb9d2",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fd3076b96ecbb176319eae2e750bf3c05aecab27fbba139a8d5606fe11032655",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-5495",
+        "base": "1aefb24b37c30fba8fd79a744829ca16e252f340",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "cbf6b0c97117505e08d5b94d37a06a20c6e175c932190d45d61dd89a43741e3c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-5692",
+        "base": "29e336bd9bf87eaef8e2683196ee1975f1ad4088",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7c65fa5d116170777d6b9f2d795af84308c8f0b5f7e85822c3b82b65ab97a908",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-6116",
+        "base": "e670ff76cbad80108bde9bab616b66771b8653cf",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "c73b137b7012873a0efb05042e1eb972e246d0665ebaefb047c49743cf88fffe",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-7168",
+        "base": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "3e0b1fde1318dfb0108478ea82d1a4d94252b0f70cc64539899f17059a4a9eb7",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-7220",
+        "base": "56bf819c2f4eaf8b36bd8c42c06bb59d5a3bfc0f",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "d2cb5262e1ac7ae19b08a8de76370f57b53e9422a77108121871efd813495b0c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-7373",
+        "base": "7b77fc086aab8b3a8ebc890200371884555eea1e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ea35f624755c9c11976f0de7a43532d171ee94bb8bef0635607e05760ba66e42",
+        "verdict": "resolved"
+      },
+      {
+        "id": "pytest-dev__pytest-7432",
+        "base": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "98094f42e08193fd96ad620de0bd4abeb87b6171caea71351f598743469e51ea",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-7490",
+        "base": "7f7a36478abe7dd1fa993b115d22606aa0e35e88",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "1b98e27fd81646c0181eb269dfba66ab0f31fbfa4c5cf6ae137cbf39e2402865",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-8365",
+        "base": "4964b468c83c06971eb743fbc57cc404f760c573",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "14a54c56272b93393d050f4e4bb195e2d8555107a24f78151d73e52a85bcbf5f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "pytest-dev__pytest-8906",
+        "base": "69356d20cfee9a81972dcbf93d8caf9eabe113e8",
+        "status": "abstained"
+      },
+      {
+        "id": "pytest-dev__pytest-9359",
+        "base": "e2ee3144ed6e241dea8d96215fcdca18b3892551",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "db9e620535776fc6cdff8c6ef454e7228a6811d1d956c1a334a8959f6e228fe3",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10297",
+        "base": "b90661d6a46aa3619d3eec94d5281f5888add501",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10508",
+        "base": "c753b77ac49e72ebc0fe5e3c2369fe628f975017",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9dee009eb75b7f7ffc5ed39a676e4b6019f59227132f854930dd8f9a36999eab",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-10949",
+        "base": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "6fe0d27004f0f71c47aaa153e04afa084a7c75c878b6017eb635f570de92ec06",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-11040",
+        "base": "96a02f3934952d486589dddd3f00b40d5a5ab5f2",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "54b88b1c41fb2ba4c05349b98aaf96b5cbba85a87784e5c2dc1b4ab775425ce0",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-11281",
+        "base": "4143356c3c51831300789e4fdf795d83716dbab6",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-12471",
+        "base": "02dc9ed680e7f53f1b0d410dcdd37341c7958eb1",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b0b67727e49ab1c36ee10ff3c6bd6c7ac44566af7d9147fb0af8fe6e2b0b29cd",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13142",
+        "base": "1c8668b0a021832386470ddf740d834e02c66f69",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13241",
+        "base": "f8b108d0c6f2f82b2dc4e32a6793f9d9ac9cf2f4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "0b351d705b5b2b400c4823a53b53f038b92932a6acda6ca8a95872fdcc7ce7f8",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13439",
+        "base": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b12a696d7829965cf9036789c1ab9e82a33caa1aa96219f202ba6b58f913a32a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13496",
+        "base": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13497",
+        "base": "26f690961a52946dd2f53bf0fdd4264b2ae5be90",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "672cdb2e6f060da2a8fdcc6d6e2fc9ec711ffb3c91867e5df90457a8ab275c84",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13584",
+        "base": "0e3c1879b06d839171b7d0a607d71bbb19a966a9",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-13779",
+        "base": "b34751b7ed02b2cfcc36037fb729d4360480a299",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "67da27a698b9082f1baa3fd97253b22898dba57a42af317c13538484ae5ba581",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14087",
+        "base": "a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "1360c1a089148bfa2f0430450203628be7cd615318e025ecc92e2329c343029e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14092",
+        "base": "df7dd8391148a873d157328a4f0328528a0c4ed9",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "3f7845ff20d03cd85efa15037ccd0786d5adabfabb7d6887f7ad710aa57014b6",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14894",
+        "base": "fdbaa58acbead5a254f2e6d597dc1ab3b947f4c6",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d635c55fd139f8f72588f590d475443ba277493972c13648b0fa052ef08304e9",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-14983",
+        "base": "06632c0d185128a53c57ccc73b25b6408e90bb89",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-15512",
+        "base": "b8a4da8baa1137f173e7035f104067c7d2ffde22",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9487092855d2407dd9fa627ec219738d190ffd68b9dec94da714f85c5797938c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-15535",
+        "base": "70b0ddea992c01df1a41588fa9e2d130fb6b13f8",
+        "status": "abstained"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25500",
+        "base": "4db04923a754b6a2defa1b172f55d492b85d165e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "79d9ed3ae02df1846d9f3683b02ab87ae1b759d61ce1b57e1d0b18ec5a1b1360",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25570",
+        "base": "cd25abee0ad0ac95225d4a9be8948eff69f49690",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fb3c669c4799cb60354f5ff4eb699277732602aa7082d6436ee59e9909273ac5",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25638",
+        "base": "6adb209acd63825affc884abcd85381f148fb1b0",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "134be01e6c6c620bd836a115052c17ee0230e4bf95dc3f669582bb3f1a4d7c2b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "scikit-learn__scikit-learn-25747",
+        "base": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "05b9003ed7fbe7629740f919eda9d61f0b38858f3b6866dc19e7ee4134aa3a2c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-10325",
+        "base": "7bdc11e87c7d86dcc2a087eccb7a7c129a473415",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c96c295525fda71d733bfe584126542856fa0dff78df06a336a6359247918916",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-10451",
+        "base": "195e911f1dab04b8ddeacbe04b7d214aaf81bb0b",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d2f39c02f1c17282918be340b8dd7ee9f1d9ac4cd06e10e8f0dd4241565b2d8a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-11445",
+        "base": "71db08c05197545944949d5aa76cd340e7143627",
+        "status": "abstained"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7686",
+        "base": "752d3285d250bbaf673cff25e83f03f247502021",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "c6b7bd76873b1fa1d39bde04396b1f80d7ef2fbefac28fd3d4c97705d980808c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7738",
+        "base": "c087d717f6ed183dd422359bf91210dc59689d63",
+        "status": "abstained"
+      },
+      {
+        "id": "sphinx-doc__sphinx-7975",
+        "base": "4ec6cbe341fd84468c448e20082c778043bbea4b",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "93797b1435f330623df7289e7db6a260afe7f6524a5bccc882b4937289c068ba",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8273",
+        "base": "88b81a06eb635a1596617f8971fa97a84c069e93",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "caa1d6ca32c2eb39e92e4089bfbc55df6415f8c502612f7fe165d7e92fcb702b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8282",
+        "base": "2c2335bbb8af99fa132e1573bbf45dc91584d5a2",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "580b7fd3c1c344331da25ead6ec9dcbe62800968e580aa88c5d5460d906dd879",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8435",
+        "base": "5d8d6275a54f2c5fb72b82383b5712c22d337634",
+        "status": "abstained"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8474",
+        "base": "3ea1ec84cc610f7a9f4f6b354e264565254923ff",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "837d332c36482b978dec82fd381bb5da56449bde2a96b466fd83bcc3e882cca6",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8506",
+        "base": "e4bd3bd3ddd42c6642ff779a4f7381f219655c2c",
+        "status": "abstained"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8595",
+        "base": "b19bce971e82f2497d67fdacdeca8db08ae0ba56",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9c5279d242683a3996173284568dca2dede045efd35b865ed2c8fce9cdd0a8aa",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8627",
+        "base": "332d80ba8433aea41c3709fa52737ede4405072b",
+        "status": "abstained"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8713",
+        "base": "3ed7590ed411bd93b26098faab4f23619cdb2267",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b5820bae1b40529b82d4b847693454558e9aa3040e9172a7bdb0350e990ca7c0",
+        "verdict": "resolved"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8721",
+        "base": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+        "status": "abstained"
+      },
+      {
+        "id": "sphinx-doc__sphinx-8801",
+        "base": "7ca279e33aebb60168d35e6be4ed059f4a68f2c1",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-11400",
+        "base": "8dcb12a6cf500e8738d6729ab954a261758f49ca",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "11bd947898a639bcd6e918e520d42a4194225b8b231a21d7bd5ba2d4eb9f2e70",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-11870",
+        "base": "5c2e1f96a7ff562d4a778f4ca9ffc9c81557197e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "1fc141fd1439aa36b544aac92f83264aeefaedf19d710117bb21699b4e618e51",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-11897",
+        "base": "e2918c1205c47345eb73c9be68b14c0f15fdeb17",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "e8913fd69005d42fbb3c0e179fa2f55d787f7940a1049f4bdf3c5df0f8c7c137",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-12171",
+        "base": "ca6ef27272be31c9dc3753ede9232c39df9a75d8",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-12236",
+        "base": "d60497958f6dea7f5e25bc41e9107a6a63694d01",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-12419",
+        "base": "479939f8c65c8c2908bbedc959549a257a7c0b0b",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "4d291000e345ced91274e0f71e9c43fc233ca04456e7679c77eed7a27f771c4b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-12454",
+        "base": "d3fcdb72bfcbb560eb45264ac1c03f359436edef",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-12481",
+        "base": "c807dfe7569692cad24f02a08477b70c1679a4dd",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-13031",
+        "base": "2dfa7457f20ee187fbb09b5b6a1631da4458388c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "f77a74030b3453419e58f2d4cbc9d94adb0478242503476487a6ed8681bb6691",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13043",
+        "base": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "301eb880b0429ad1b286123c335c04b9a186bc5a97cc2cd5a38ac7d93d086b36",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13146",
+        "base": "b678d8103e48fdb1af335dbf0080b3d5366f2d17",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "cfbe5db597101a76223b8fcf8c7382d6c4cfa6bd7da4f647de2e4f490ef17ecc",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13177",
+        "base": "662cfb818e865f580e18b59efbb3540c34232beb",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "22023cad83c8e6806ff9424535d2d5fab8db8f4ea77bee3cf4c1dde05bff4dac",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13437",
+        "base": "674afc619d7f5c519b6a5393a8b0532a131e57e0",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "7c8d9984b3978ddcfcb15625396b4eb97c945cb5b8aad08938ab0f8a37acccf1",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13471",
+        "base": "3546ac7ed78e1780c1a76929864bb33330055740",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d116835fec3d2be894f18ff1c2cff12e9346259e83e464daa2aa3d19d650b8af",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13480",
+        "base": "f57fe3f4b3f2cab225749e1b3b38ae1bf80b62f0",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9ad458246b1952fdb56bf0a21386a564e046ee32cb3f552f5b1e182558f26752",
+        "verdict": "resolved"
+      },
+      {
+        "id": "sympy__sympy-13647",
+        "base": "67e3c956083d0128a621f65ee86a7dacd4f9f19f",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "bd13b105a89dcd631a23b948ad651733dd703b407b4975ecde102006f973e5ee",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13773",
+        "base": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "6cd92f8687f37e6b7bb283dd26b261e320be4515f519c2c22d4798d03b59220a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13895",
+        "base": "4da0b64558e9551a11a99bccc63557ba34f50c58",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "de62fa4f9df4ca65ef357f55b47bdb6e901660c4697ee3107e21ee0cd31c16e0",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13915",
+        "base": "5c1644ff85e15752f9f8721bc142bfbf975e7805",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "b1ee7fee85e006756e0a05ef39928de8332b3067e3f2b29cf0ddf6beeb6edebf",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-13971",
+        "base": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-14024",
+        "base": "b17abcb09cbcee80a90f6750e0f9b53f0247656c",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "2079f9ea1a74eaadee47cd34673631a2ead69e9fb8b088bf4dbecb5d16a673c2",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-14308",
+        "base": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fc8407a418119065dc5e737abe69cce99af423118f501d4c9fcef24db1b06441",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-14317",
+        "base": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "70bd65ad7b96ae3151ac3a82fe94254a1c882ff21ce582fa366f385f29b1306e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-14396",
+        "base": "f35ad6411f86a15dd78db39c29d1e5291f66f9b5",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "9a5d1807045258aebd524d7e42da5029dfe9181a20f555c420da2eb72d139a8e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-14774",
+        "base": "8fc63c2d71752389a44367b8ef4aba8a91af6a45",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-14817",
+        "base": "0dbdc0ea83d339936da175f8c3a97d0d6bafb9f8",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "29cc70a6ce4506899e5767d183922bc203f1b6d4f73aa10a140f402a4bccb360",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-15011",
+        "base": "b7c5ba2bf3ffd5cf453b25af7c8ddd9a639800cb",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "f6604cc6f1e239a99187d85e4991489e2c1f426956e72c413404662099d46ced",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-15308",
+        "base": "fb59d703e6863ed803c98177b59197b5513332e9",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c27ae153a0f95270a45245c0babd6e2cfa0053c36b3b246757634d8271da68cf",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-15345",
+        "base": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "d739892743d62480c3ad22c7cb68279a1a5643eaed1915d5ece56d0c5b8a87e7",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-15346",
+        "base": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7e98e680489cccaee00790bf45be78634ccfc428e90b62baf175d59cc5ad0d7c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-15609",
+        "base": "15f56f3b0006d2ed2c29bde3c43e91618012c849",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-15678",
+        "base": "31c68eef3ffef39e2e792b0ec92cd92b7010eb2a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c4ed80ff471115732c1855b22c24b68a81bf1bcdc8857a1c2d537a881171003f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-16106",
+        "base": "0e987498b00167fdd4a08a41c852a97cb70ce8f2",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-16281",
+        "base": "41490b75f3621408e0468b0e7b6dc409601fc6ff",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "feac57b3f87d1d090d30facbfbe98c99fda1c92d289576465276bdfa26839a47",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-16503",
+        "base": "a7e6f093c98a3c4783848a19fce646e32b6e0161",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-16792",
+        "base": "09786a173e7a0a488f46dd6000177c23e5d24eed",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-16988",
+        "base": "e727339af6dc22321b00f52d971cda39e4ce89fb",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "4ee52da7f94d450e3dfa2244365751dd3bacc893604db288261ffd436adc0482",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-17022",
+        "base": "f91de695585c1fbc7d4f49ee061f64fcb1c2c4d8",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-17139",
+        "base": "1d3327b8e90a186df6972991963a5ae87053259d",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "db664c36de8d643a5b33fba4055488b5579696e8aecf822aae561fc185d262ff",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-17630",
+        "base": "58e78209c8577b9890e957b624466e5beed7eb08",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "c7dfacaf54af19a728c769d1d3936cc5d42577b56101306bf3f45e05a83ff297",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-17655",
+        "base": "f5e965947af2410ded92cfad987aaf45262ea434",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "a5f48f05b7633fc2ae1ec64d3a244910d951ceb94eac63f17ac519543269595b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-18057",
+        "base": "62000f37b8821573ba00280524ffb4ac4a380875",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-18087",
+        "base": "9da013ad0ddc3cd96fe505f2e47c63e372040916",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-18189",
+        "base": "1923822ddf8265199dbd9ef9ce09641d3fd042b9",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "181058b3bf7df7468b904ed630cf16c50988c60506354034436a1d9dd2b3f27a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-18199",
+        "base": "ba80d1e493f21431b4bf729b3e0452cd47eb9566",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "5f29c09dfbbb8d9b2bede6dec3e061aa35db2a527a6cedb28598f7c640609d0d",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-18532",
+        "base": "74227f900b05009d4eed62e34a166228788a32ca",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "b6e4ab768c85c7b171d91c9dac770ce85c2899861c347ae63fabc91d56e6bb1f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-18621",
+        "base": "b17ef6effe278d5b861d65896cc53442a6370d8f",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "2264971a29afcd43d96c5a4cf6b274e0489ff6d7a5dcc8249ce335ecbd944aac",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-18698",
+        "base": "3dff1b98a78f28c953ae2140b69356b8391e399c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "77853c61e4cdc6e460b49b4ed90f0c23cf61c07b859d9284cc1bc97c9175d18a",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-18835",
+        "base": "516fa83e69caf1e68306cfc912a13f36c434d51c",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "e9f9731e757edb5733b31c594cf5a0960a50121ffa44364ec1a80db0ce4497ba",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-19007",
+        "base": "f9e030b57623bebdc2efa7f297c1b5ede08fcebf",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "6e3bb17d00c4da92c79e439921f9d5b347097a605ea8bdb1d890341729846431",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-19254",
+        "base": "e0ef1da13e2ab2a77866c05246f73c871ca9388c",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-19487",
+        "base": "25fbcce5b1a4c7e3956e6062930f4a44ce95a632",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "397a60658694909a0f4b6b0529cd761fdfadfd6a5e012f30e9cec59e1eac8a9e",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-20049",
+        "base": "d57aaf064041fe52c0fa357639b069100f8b28e1",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "55a14899c9f6862ef4fb01c261693cef623e12c559013eeeb4bc053a6ce68b0f",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-20154",
+        "base": "bdb49c4abfb35554a3c8ce761696ffff3bb837fe",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-20212",
+        "base": "a106f4782a9dbe7f8fd16030f15401d977e03ae9",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-20322",
+        "base": "ab864967e71c950a15771bb6c3723636026ba876",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "77c15bfbb0794f5a45634b80998761a8f2bc68450aeb4e93a33e605df62b9deb",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-20442",
+        "base": "1abbc0ac3e552cb184317194e5d5c5b9dd8fb640",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "6add5ec0a30ef16ace9c9a12a3f73293bb0d318b3aae824ed17f1e819a6e833d",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-20590",
+        "base": "cffd4e0f86fefd4802349a9f9b19ed70934ea354",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "370eed20666fcefa9d4c35b458080e648618d8a27c300d003c846426e1eb1a27",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-20639",
+        "base": "eb926a1d0c1158bf43f01eaf673dc84416b5ebb1",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "35eb88b544302699b5755b24cc6741e4b3f4d29507e0a142417fe0872639f543",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-21055",
+        "base": "748ce73479ee2cd5c861431091001cc18943c735",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "152b451ef46428bb5534bdd06bc7561dd3d2359bde2ce9ca3777106de1d2f478",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-21171",
+        "base": "aa22709cb7df2d7503803d4b2c0baa7aa21440b6",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "163c7ee2900016b78d462c55c8e818fb29dac0b82383b41810704ed65394e011",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-21379",
+        "base": "624217179aaf8d094e6ff75b7493ad1ee47599b0",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "1e73fafdd6ad440c84ef5d1776039c6fc29a8f7ecb04aebb86beb62805585862",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-21612",
+        "base": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "7a53a57d27ae39c047f092b2793979886ee2873cbce794662e02f54daf530d9b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-21614",
+        "base": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-21627",
+        "base": "126f80578140e752ad5135aac77b8ff887eede3e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "c957e28c4fdf62e4bbb88753bac7150f3012656f0fdf55bee69934a8decfd9de",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-21847",
+        "base": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-22005",
+        "base": "2c83657ff1c62fc2761b639469fdac7f7561a72a",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "a6508a5d156d7e4385a26d269f183a6ebf4b75a6b2248fe4caf5911759ab03e2",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-22714",
+        "base": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "31895809aa01b20ebe32f46b40786d52207a6b558969af200c1e08004b5ea7c3",
+        "verdict": "resolved"
+      },
+      {
+        "id": "sympy__sympy-22840",
+        "base": "d822fcba181155b85ff2b29fe525adbafb22b448",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "5134ef16a914714e3006aa91a2e5eac5fb425e69c394d5335b8a3c470ea60883",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-23117",
+        "base": "c5cef2499d6eed024b0db5c792d6ec7c53baa470",
+        "status": "applicable",
+        "source": "guided-full",
+        "sha256": "b5df3392e305b3b1a725458cf1795319cfb9bee3093866b38816217b7b6e9506",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-23191",
+        "base": "fa9b4b140ec0eaf75a62c1111131626ef0f6f524",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "82066ff570276a72f24b2984feeee4f0d90ca312ed16e783512671bde6882050",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-23262",
+        "base": "fdc707f73a65a429935c01532cd3970d3355eab6",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "ae56510d77e87a706d81d6a2c5166f67a105db0837a0375c2d5d290f18ae345b",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-24066",
+        "base": "514579c655bf22e2af14f0743376ae1d7befe345",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "469762523db43ee864e01198811d6d9174249b710c77783fa9a4583d957a63b8",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-24102",
+        "base": "58598660a3f6ab3d918781c4988c2e4b2bdd9297",
+        "status": "abstained"
+      },
+      {
+        "id": "sympy__sympy-24152",
+        "base": "b9af885473ad7e34b5b0826cb424dd26d8934670",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "5fe7104837bb039557866ae29e119a84619fcc19b4c433af01887029c940560c",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-24213",
+        "base": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "9b3b4b53d08b89f2f1b23b766a5fd0f6f030c348acbe0229af4c833d01791132",
+        "verdict": "unresolved"
+      },
+      {
+        "id": "sympy__sympy-24909",
+        "base": "d3b4158dea271485e3daa11bf82e69b8dab348ce",
+        "status": "applicable",
+        "source": "staged-full",
+        "sha256": "fab080c8503391ede9c14d88959fc0cbed352862321208e6cdb7ff5d2bfcee21",
+        "verdict": "unresolved"
+      }
+    ]
+  },
+  "verified": {
+    "protocol": "Targeted development cases. Report latest revision per case, not best-of or full Verified. Each side ablated on development checks only.",
+    "latest": {
+      "django__django-14376": "resolved",
+      "django__django-14315": "unresolved",
+      "django__django-15103": "resolved"
+    },
+    "history": [
+      {
+        "id": "django__django-14376",
+        "suite": "aliases",
+        "base": "d06c5b358149c02a62da8a5469264d05f29ac659",
+        "workflow": 50283966073,
+        "batch": "5fd194e99d7a8af6310a9f7448029f6b6e77104e5c906169a3af5e9f49ec9377",
+        "baseline": {
+          "writer uses database": "mismatch",
+          "writer uses password": "mismatch",
+          "client prefers database": "mismatch",
+          "client reads db fallback": "pass",
+          "client uses configured default": "pass",
+          "client preserves password precedence": "pass"
+        },
+        "verdict": "resolved",
+        "calls": [
+          {
+            "path": "django/db/backends/mysql/base.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 114,
+              "prompt_tokens": 1409,
+              "total_tokens": 1523,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/mysql/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 95,
+              "prompt_tokens": 1438,
+              "total_tokens": 1533,
+              "prompt_tokens_details": {
+                "cached_tokens": 434
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "rejected": "unexpected indent (<unknown>, line 200)"
+          },
+          {
+            "origin": "model1",
+            "rejected": "unexpected indent (<unknown>, line 14)"
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/db/backends/mysql/base.py"
+            ],
+            "sha256": "7275537f77ccef3db96149c0f71724f335a4aab3d38a2ce821f4ac154eb38ac2",
+            "fixed": [
+              "writer uses database",
+              "writer uses password"
+            ],
+            "regressions": [],
+            "failing": [
+              "client prefers database"
+            ]
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "577bfd6b80d2ded69e5896d4490f8b162ce0cdb5d346316aa701e1c9eb526c83",
+            "fixed": [
+              "client prefers database"
+            ],
+            "regressions": [
+              "client reads db fallback"
+            ],
+            "failing": [
+              "writer uses database",
+              "writer uses password",
+              "client reads db fallback"
+            ]
+          },
+          {
+            "origin": "ast-compat",
+            "files": [
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "4e72f2a9e8bc32d9942a7044cdd2601a55a8a26992cbf1c5927e7285abb8b154",
+            "fixed": [
+              "client prefers database"
+            ],
+            "regressions": [],
+            "failing": [
+              "writer uses database",
+              "writer uses password"
+            ]
+          },
+          {
+            "origin": "ast+ast-compat",
+            "files": [
+              "django/db/backends/mysql/base.py",
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "f4bd0386e54ae1381c438a218849e58c0391bc950b0eb99394b851d6964667e6",
+            "fixed": [
+              "writer uses database",
+              "writer uses password",
+              "client prefers database"
+            ],
+            "regressions": [],
+            "failing": []
+          }
+        ],
+        "sha256": "f4bd0386e54ae1381c438a218849e58c0391bc950b0eb99394b851d6964667e6",
+        "method": "ast+ast-compat",
+        "failures_if_omitted": {
+          "django/db/backends/mysql/client.py": [
+            "client prefers database"
+          ],
+          "django/db/backends/mysql/base.py": [
+            "writer uses database",
+            "writer uses password"
+          ]
+        },
+        "files": [
+          "django/db/backends/mysql/base.py",
+          "django/db/backends/mysql/client.py"
+        ]
+      },
+      {
+        "id": "django__django-14315",
+        "suite": "environment",
+        "base": "187118203197801c6cb72dc8b06b714b23b6dd3d",
+        "workflow": 50283966073,
+        "batch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline": {
+          "base empty mapping inherits parent": "mismatch",
+          "base None inherits parent": "pass",
+          "base explicit override": "pass",
+          "postgres empty env returns None": "mismatch",
+          "postgres retains password": "pass"
+        },
+        "verdict": "abstained",
+        "calls": [
+          {
+            "path": "django/db/backends/base/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 48,
+              "prompt_tokens": 758,
+              "total_tokens": 806,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/postgresql/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 867,
+              "total_tokens": 917,
+              "prompt_tokens_details": {
+                "cached_tokens": 321
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/base/client.py",
+            "attempt": 2,
+            "usage": {
+              "completion_tokens": 48,
+              "prompt_tokens": 890,
+              "total_tokens": 938,
+              "prompt_tokens_details": {
+                "cached_tokens": 311
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/postgresql/client.py",
+            "attempt": 2,
+            "usage": {
+              "completion_tokens": 51,
+              "prompt_tokens": 885,
+              "total_tokens": 936,
+              "prompt_tokens_details": {
+                "cached_tokens": 319
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "files": [
+              "django/db/backends/base/client.py"
+            ],
+            "sha256": "3e4f9e14d1203fc2986f32bbf60cf3731363cb6e2bf14023e774a995be82719d",
+            "fixed": [],
+            "regressions": [],
+            "failing": [
+              "base empty mapping inherits parent",
+              "postgres empty env returns None"
+            ]
+          },
+          {
+            "origin": "model1",
+            "rejected": "ineffective change or unresolved symbol"
+          },
+          {
+            "origin": "model2",
+            "rejected": "ineffective change or unresolved symbol"
+          }
+        ]
+      },
+      {
+        "id": "django__django-15103",
+        "suite": "markup",
+        "base": "dd528cb2cefc0db8b91a7ff0a2bc87305b976597",
+        "workflow": 50283966073,
+        "batch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline": {
+          "direct omitted id": "TypeError",
+          "direct explicit None": "mismatch",
+          "direct escape attribute": "pass",
+          "direct retain empty string": "pass",
+          "wrapper omitted id": "TypeError",
+          "wrapper explicit None": "mismatch",
+          "wrapper escape attribute": "pass",
+          "wrapper retain empty string": "pass"
+        },
+        "verdict": "abstained",
+        "calls": [
+          {
+            "path": "django/template/defaultfilters.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 93,
+              "prompt_tokens": 437,
+              "total_tokens": 530,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/utils/html.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 112,
+              "prompt_tokens": 455,
+              "total_tokens": 567,
+              "prompt_tokens_details": {
+                "cached_tokens": 244
+              }
+            }
+          },
+          {
+            "path": "django/template/defaultfilters.py",
+            "attempt": 2,
+            "usage": {
+              "completion_tokens": 98,
+              "prompt_tokens": 610,
+              "total_tokens": 708,
+              "prompt_tokens_details": {
+                "cached_tokens": 237
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "rejected": "unterminated string literal (detected at line 100) (<unknown>, line 100)"
+          },
+          {
+            "origin": "model1",
+            "rejected": "'(' was never closed (<unknown>, line 72)"
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/template/defaultfilters.py"
+            ],
+            "sha256": "7b240224ddb8de080140fb51e6916bbd2ea0de487c46782279a0c2ee4c6980b8",
+            "fixed": [],
+            "regressions": [],
+            "failing": [
+              "direct omitted id",
+              "direct explicit None",
+              "wrapper omitted id",
+              "wrapper explicit None"
+            ]
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/utils/html.py"
+            ],
+            "sha256": "cbc2c2153d317bd6860320a1fe70a44ed5aa1a5109b9f0bddbb7b35b6328ce10",
+            "fixed": [
+              "direct omitted id",
+              "direct explicit None",
+              "wrapper explicit None"
+            ],
+            "regressions": [],
+            "failing": [
+              "wrapper omitted id"
+            ]
+          },
+          {
+            "origin": "model2",
+            "rejected": "unterminated string literal (detected at line 100) (<unknown>, line 100)"
+          }
+        ]
+      },
+      {
+        "id": "django__django-14376",
+        "suite": "aliases",
+        "base": "d06c5b358149c02a62da8a5469264d05f29ac659",
+        "workflow": 50284294980,
+        "batch": "5fd194e99d7a8af6310a9f7448029f6b6e77104e5c906169a3af5e9f49ec9377",
+        "baseline": {
+          "writer uses database": "mismatch",
+          "writer uses password": "mismatch",
+          "client prefers database": "mismatch",
+          "client reads db fallback": "pass",
+          "client uses configured default": "pass",
+          "client preserves password precedence": "pass"
+        },
+        "verdict": "resolved",
+        "calls": [
+          {
+            "path": "django/db/backends/mysql/base.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 95,
+              "prompt_tokens": 1409,
+              "total_tokens": 1504,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/mysql/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 95,
+              "prompt_tokens": 1438,
+              "total_tokens": 1533,
+              "prompt_tokens_details": {
+                "cached_tokens": 434
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "files": [
+              "django/db/backends/mysql/base.py"
+            ],
+            "sha256": "36f9c31cc77dfd04a14747f3625b3116ba8fbf84bb1e7f324d9f43a166323460",
+            "fixed": [],
+            "regressions": [],
+            "failing": [
+              "writer uses database",
+              "writer uses password",
+              "client prefers database"
+            ]
+          },
+          {
+            "origin": "model1",
+            "rejected": "unexpected indent (<unknown>, line 14)"
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/db/backends/mysql/base.py"
+            ],
+            "sha256": "7275537f77ccef3db96149c0f71724f335a4aab3d38a2ce821f4ac154eb38ac2",
+            "fixed": [
+              "writer uses database",
+              "writer uses password"
+            ],
+            "regressions": [],
+            "failing": [
+              "client prefers database"
+            ]
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "577bfd6b80d2ded69e5896d4490f8b162ce0cdb5d346316aa701e1c9eb526c83",
+            "fixed": [
+              "client prefers database"
+            ],
+            "regressions": [
+              "client reads db fallback"
+            ],
+            "failing": [
+              "writer uses database",
+              "writer uses password",
+              "client reads db fallback"
+            ]
+          },
+          {
+            "origin": "ast-compat",
+            "files": [
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "4e72f2a9e8bc32d9942a7044cdd2601a55a8a26992cbf1c5927e7285abb8b154",
+            "fixed": [
+              "client prefers database"
+            ],
+            "regressions": [],
+            "failing": [
+              "writer uses database",
+              "writer uses password"
+            ]
+          },
+          {
+            "origin": "model1+ast-compat",
+            "files": [
+              "django/db/backends/mysql/base.py",
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "3bbf45ab528e97f8009e0b52f0a48ef0e36a9157b14bcff3e6e27259ea6b0ca6",
+            "fixed": [
+              "client prefers database"
+            ],
+            "regressions": [],
+            "failing": [
+              "writer uses database",
+              "writer uses password"
+            ]
+          },
+          {
+            "origin": "ast+ast-compat",
+            "files": [
+              "django/db/backends/mysql/base.py",
+              "django/db/backends/mysql/client.py"
+            ],
+            "sha256": "f4bd0386e54ae1381c438a218849e58c0391bc950b0eb99394b851d6964667e6",
+            "fixed": [
+              "writer uses database",
+              "writer uses password",
+              "client prefers database"
+            ],
+            "regressions": [],
+            "failing": []
+          }
+        ],
+        "sha256": "f4bd0386e54ae1381c438a218849e58c0391bc950b0eb99394b851d6964667e6",
+        "method": "ast+ast-compat",
+        "failures_if_omitted": {
+          "django/db/backends/mysql/client.py": [
+            "client prefers database"
+          ],
+          "django/db/backends/mysql/base.py": [
+            "writer uses database",
+            "writer uses password"
+          ]
+        },
+        "files": [
+          "django/db/backends/mysql/base.py",
+          "django/db/backends/mysql/client.py"
+        ]
+      },
+      {
+        "id": "django__django-14315",
+        "suite": "environment",
+        "base": "187118203197801c6cb72dc8b06b714b23b6dd3d",
+        "workflow": 50284294980,
+        "batch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline": {
+          "base empty mapping inherits parent": "mismatch",
+          "base None inherits parent": "pass",
+          "base explicit override": "pass",
+          "postgres empty env returns None": "mismatch",
+          "postgres retains password": "pass"
+        },
+        "verdict": "abstained",
+        "calls": [
+          {
+            "path": "django/db/backends/base/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 48,
+              "prompt_tokens": 758,
+              "total_tokens": 806,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/postgresql/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 867,
+              "total_tokens": 917,
+              "prompt_tokens_details": {
+                "cached_tokens": 321
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/base/client.py",
+            "attempt": 2,
+            "usage": {
+              "completion_tokens": 48,
+              "prompt_tokens": 890,
+              "total_tokens": 938,
+              "prompt_tokens_details": {
+                "cached_tokens": 311
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/postgresql/client.py",
+            "attempt": 2,
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 885,
+              "total_tokens": 935,
+              "prompt_tokens_details": {
+                "cached_tokens": 319
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "files": [
+              "django/db/backends/base/client.py"
+            ],
+            "sha256": "3e4f9e14d1203fc2986f32bbf60cf3731363cb6e2bf14023e774a995be82719d",
+            "fixed": [],
+            "regressions": [],
+            "failing": [
+              "base empty mapping inherits parent",
+              "postgres empty env returns None"
+            ]
+          },
+          {
+            "origin": "model1",
+            "rejected": "ineffective change or unresolved symbol"
+          },
+          {
+            "origin": "model2",
+            "rejected": "ineffective change or unresolved symbol"
+          }
+        ]
+      },
+      {
+        "id": "django__django-15103",
+        "suite": "markup",
+        "base": "dd528cb2cefc0db8b91a7ff0a2bc87305b976597",
+        "workflow": 50284294980,
+        "batch": "e91288d79fced249d68fd81766ec8fdd782b26b8ab6ec0a06b5f76d8f1465235",
+        "baseline": {
+          "direct omitted id": "TypeError",
+          "direct explicit None": "mismatch",
+          "direct escape attribute": "pass",
+          "direct retain empty string": "pass",
+          "wrapper omitted id": "TypeError",
+          "wrapper explicit None": "mismatch",
+          "wrapper escape attribute": "pass",
+          "wrapper retain empty string": "pass"
+        },
+        "verdict": "resolved",
+        "calls": [
+          {
+            "path": "django/template/defaultfilters.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 93,
+              "prompt_tokens": 437,
+              "total_tokens": 530,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/utils/html.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 112,
+              "prompt_tokens": 455,
+              "total_tokens": 567,
+              "prompt_tokens_details": {
+                "cached_tokens": 244
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "rejected": "unterminated string literal (detected at line 100) (<unknown>, line 100)"
+          },
+          {
+            "origin": "model1",
+            "rejected": "'(' was never closed (<unknown>, line 72)"
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/template/defaultfilters.py"
+            ],
+            "sha256": "7b240224ddb8de080140fb51e6916bbd2ea0de487c46782279a0c2ee4c6980b8",
+            "fixed": [],
+            "regressions": [],
+            "failing": [
+              "direct omitted id",
+              "direct explicit None",
+              "wrapper omitted id",
+              "wrapper explicit None"
+            ]
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/utils/html.py"
+            ],
+            "sha256": "cbc2c2153d317bd6860320a1fe70a44ed5aa1a5109b9f0bddbb7b35b6328ce10",
+            "fixed": [
+              "direct omitted id",
+              "direct explicit None",
+              "wrapper explicit None"
+            ],
+            "regressions": [],
+            "failing": [
+              "wrapper omitted id"
+            ]
+          },
+          {
+            "origin": "ast+ast",
+            "files": [
+              "django/template/defaultfilters.py",
+              "django/utils/html.py"
+            ],
+            "sha256": "5bda59e6538481b5603905a37e06857ce7f010f2bedd81c77a25a35e37402771",
+            "fixed": [
+              "direct omitted id",
+              "direct explicit None",
+              "wrapper omitted id",
+              "wrapper explicit None"
+            ],
+            "regressions": [],
+            "failing": []
+          }
+        ],
+        "sha256": "5bda59e6538481b5603905a37e06857ce7f010f2bedd81c77a25a35e37402771",
+        "method": "ast+ast",
+        "failures_if_omitted": {
+          "django/utils/html.py": [
+            "direct omitted id",
+            "direct explicit None",
+            "wrapper omitted id",
+            "wrapper explicit None"
+          ],
+          "django/template/defaultfilters.py": [
+            "wrapper omitted id"
+          ]
+        },
+        "files": [
+          "django/template/defaultfilters.py",
+          "django/utils/html.py"
+        ]
+      },
+      {
+        "id": "django__django-14315",
+        "suite": "environment",
+        "base": "187118203197801c6cb72dc8b06b714b23b6dd3d",
+        "workflow": 50284810558,
+        "batch": "22a72ce797270a069c2b3d93c58a212da7071ca20951603785647822ab8b0af4",
+        "baseline": {
+          "base empty mapping inherits parent": "mismatch",
+          "base None inherits parent": "pass",
+          "base explicit override": "pass",
+          "postgres empty env returns None": "mismatch",
+          "postgres retains password": "pass"
+        },
+        "verdict": "unresolved",
+        "calls": [
+          {
+            "path": "django/db/backends/base/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 48,
+              "prompt_tokens": 758,
+              "total_tokens": 806,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          },
+          {
+            "path": "django/db/backends/postgresql/client.py",
+            "attempt": 1,
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 867,
+              "total_tokens": 917,
+              "prompt_tokens_details": {
+                "cached_tokens": 321
+              }
+            }
+          }
+        ],
+        "trials": [
+          {
+            "origin": "model1",
+            "files": [
+              "django/db/backends/base/client.py"
+            ],
+            "sha256": "3e4f9e14d1203fc2986f32bbf60cf3731363cb6e2bf14023e774a995be82719d",
+            "fixed": [],
+            "regressions": [],
+            "failing": [
+              "base empty mapping inherits parent",
+              "postgres empty env returns None"
+            ]
+          },
+          {
+            "origin": "model1",
+            "rejected": "ineffective change or unresolved symbol"
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/db/backends/base/client.py"
+            ],
+            "sha256": "7de901a77b653685bad90ab76b1a74fbed024a21560c0aa45a00d434f3e86938",
+            "fixed": [
+              "base empty mapping inherits parent"
+            ],
+            "regressions": [],
+            "failing": [
+              "postgres empty env returns None"
+            ]
+          },
+          {
+            "origin": "ast",
+            "files": [
+              "django/db/backends/postgresql/client.py"
+            ],
+            "sha256": "053658e8d30dd577f46b4135380ca21ebba6da73f3875b56b54446ebc3cc4f2e",
+            "fixed": [
+              "postgres empty env returns None"
+            ],
+            "regressions": [],
+            "failing": [
+              "base empty mapping inherits parent"
+            ]
+          },
+          {
+            "origin": "model1+ast",
+            "files": [
+              "django/db/backends/base/client.py",
+              "django/db/backends/postgresql/client.py"
+            ],
+            "sha256": "d546c14475b27616a6abb7b432b6e837468dc54fe46826ac98068a50843a027b",
+            "fixed": [
+              "postgres empty env returns None"
+            ],
+            "regressions": [],
+            "failing": [
+              "base empty mapping inherits parent"
+            ]
+          },
+          {
+            "origin": "ast+ast",
+            "files": [
+              "django/db/backends/base/client.py",
+              "django/db/backends/postgresql/client.py"
+            ],
+            "sha256": "214ff3abab70b735ef2a3f1e8342ca25141029828a9d0e4aade6287d97a905d2",
+            "fixed": [
+              "base empty mapping inherits parent",
+              "postgres empty env returns None"
+            ],
+            "regressions": [],
+            "failing": []
+          }
+        ],
+        "sha256": "214ff3abab70b735ef2a3f1e8342ca25141029828a9d0e4aade6287d97a905d2",
+        "method": "ast+ast",
+        "failures_if_omitted": {
+          "django/db/backends/postgresql/client.py": [
+            "postgres empty env returns None"
+          ],
+          "django/db/backends/base/client.py": [
+            "base empty mapping inherits parent"
+          ]
+        },
+        "files": [
+          "django/db/backends/base/client.py",
+          "django/db/backends/postgresql/client.py"
+        ]
+      }
+    ]
+  }
+}

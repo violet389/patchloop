@@ -1,10 +1,24 @@
 # PatchLoop
 
+## 双文件修复与全量复评
+
+[运行示例](FEEDBACK.md) · [修复入口](repair_pair.py) · [候选组合与回归检查](feedback.py) · [逐题结果与消融记录](results/feedback.json)
+
+在 3 道公开 Django 开发题中，**2 道双文件补丁通过 SWE-bench Verified 官方 Harness**。按每题最后一次运行计数。Qwen2.5-Coder-7B 和 AST 变换分别提供候选。每个入选组合都通过了开发检查，单独撤去任一文件都会出现失败项。下表中的 ast-compat 表示保留旧配置读取行为的 AST 变换。开发检查根据公开问题手写，只有完整补丁提交官方工具。未跑全量 Verified，未提交排行榜。
+
+| 公开任务与运行记录 | 跨文件行为 | 入选候选来源 | 官方工具判定 |
+| --- | --- | --- | --- |
+| [django__django-14376](https://github.com/violet389/patchloop/actions/runs/50284294980) | 连接端改用新配置名，命令行端优先读取新键并保留旧键回退 | ast+ast-compat | 通过 |
+| [django__django-15103](https://github.com/violet389/patchloop/actions/runs/50284294980) | 底层函数和模板过滤器同步支持省略 ID，保留显式值与转义 | ast+ast | 通过 |
+| [django__django-14315](https://github.com/violet389/patchloop/actions/runs/50284810558) | 在基类和 PostgreSQL 客户端区分空映射与未指定环境 | ast+ast | 未通过 |
+
+**SWE-bench Lite 从 15/300 增至 17/300（5.67%）**。另一路实验从两次既有 7B 推理中按静态风险选出 220 份补丁，冻结后重跑官方 Harness。203 份未通过，80 题弃答，所有提交都拿到判定。新增两题来自补齐上轮弃答。Lite 中 6 份多文件补丁仍未通过。[原始分片与 3 条补评说明](FEEDBACK.md#lite-全量组合评测)
+
 [分阶段修复器](staged.py) · [评测协议与复现命令](STAGED.md) · [Lite 逐题报告](results/fourth-pass.json) · [Verified 双文件诊断](results/verified-pairs.json)
 
-## 分阶段修复实测
+## 上一版分阶段修复实测
 
-[本轮 Lite 全量运行](https://github.com/violet389/patchloop/actions/runs/50242779403) 使用 Qwen2.5-Coder-7B-Instruct 和 SWE-bench Harness 5.0.2。模型可以沿调用关系追加读取、重写已读函数，依据主补丁修改另一位置。第二阶段静态检查失败时撤回该步骤。生成阶段不使用官方测试反馈。
+[分阶段 Lite 全量运行](https://github.com/violet389/patchloop/actions/runs/50242779403) 使用 Qwen2.5-Coder-7B-Instruct 和 SWE-bench Harness 5.0.2。模型可以沿调用关系追加读取、重写已读函数，依据主补丁修改另一位置。第二阶段静态检查失败时撤回该步骤。生成阶段不使用官方测试反馈。
 
 | Lite 指标 | 上一轮 7B | 本轮 7B |
 | --- | ---: | ---: |
@@ -17,7 +31,7 @@
 | 解决题数 | 12 | **15** |
 | 全样本解决率 | 4.0% | **5.0%** |
 
-[逐题对照](results/staged-pairs.json)显示新增解决 7 题，同时有 4 题未保留，净增 3 题。实际提交的 4 份双文件补丁均未通过。[Lite 筛选标准](https://www.swebench.com/lite)排除了参考补丁涉及多个文件的实例。另测 Verified 中 48 道参考补丁修改两个已有 Python 文件的任务，两种配置均解决 1 题，均为单文件修复。当前尚无双文件候选通过这两组官方测试。结果为自行运行，未提交排行榜。
+[逐题对照](results/staged-pairs.json)显示新增解决 7 题，同时有 4 题未保留，净增 3 题。实际提交的 4 份双文件补丁均未通过。[Lite 筛选标准](https://www.swebench.com/lite)排除了参考补丁涉及多个文件的实例。另测 Verified 中 48 道参考补丁修改两个已有 Python 文件的任务，两种配置均解决 1 题，均为单文件修复。这两组早期实验均未产生通过验收的双文件补丁。结果为自行运行，未提交排行榜。
 
 ## 早期版本与合成演示
 
