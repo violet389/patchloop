@@ -18,6 +18,10 @@ def render(payload):
     for i, view in payload["windows"].items():
         parts.append(f"File {i} ({payload['files'][i]})")
         parts.append(view)
+    if payload.get("alternatives"):
+        parts.append(
+            "Available choices: " + json.dumps(dict(enumerate(payload["alternatives"])))
+        )
     if payload.get("dependencies"):
         parts.append("Dependency choices: " + json.dumps(payload["dependencies"]))
     if payload.get("staged"):
@@ -28,6 +32,13 @@ def render(payload):
 
 
 def action_schema(payload):
+    if payload.get("alternatives"):
+        return record(
+            choice={
+                "type": "integer",
+                "enum": list(range(len(payload["alternatives"]))),
+            }
+        )
     if payload.get("dependencies"):
         return record(
             inspect={

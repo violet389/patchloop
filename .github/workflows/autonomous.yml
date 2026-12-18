@@ -59,8 +59,8 @@ jobs:
           echo
           if [[ "$SCOPE" = demo ]]; then
             docker build -t patchloop-test .
-            python autonomous.py --verify --plan --root examples/inventory --issue 'Ledger.reserve rejects a request for exactly the remaining stock. Reject nonpositive quantities and avoid overselling.' --output runs/inventory
-            python autonomous.py --validation validation/billing --root examples/billing --issue 'Charge setup once and bill the unit price for every seat.' --output runs/billing
+            python autonomous.py --verify --plan --alternatives --steps 9 --root examples/inventory --issue 'Ledger.reserve rejects a request for exactly the remaining stock. Reject nonpositive quantities and avoid overselling.' --output runs/inventory
+            python autonomous.py --alternatives --steps 9 --validation validation/billing --root examples/billing --issue 'Charge setup once and bill the unit price for every seat.' --output runs/billing
             python -c "import json,pathlib; [print('MODEL_DEMO',p.parent.name,json.dumps(json.loads(p.read_text()))) for p in pathlib.Path('runs').glob('*/trace.json')]"
             exit 0
           fi

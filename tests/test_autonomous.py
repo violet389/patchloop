@@ -121,6 +121,37 @@ def test_public_trace_reopens_original_location(tmp_path):
     assert any(e.get("line") == 49 for e in r["events"])
 
 
+def test_planner_selects_project_symbol_before_edit(tmp_path):
+    (tmp_path / "core.py").write_bytes(b"def compute(x): return x * 4\n")
+    (tmp_path / "entry.py").write_bytes(
+        b"from core import compute as scale\ndef run(x): return scale(x)\n"
+    )
+    model = scripted(
+        {"inspect": "scale"}, patch((1, 1, 1, "def compute(x): return x * 2"))
+    )
+    diff, r = solve(tmp_path, "entry.py:2 run", provider=model, plan=True)
+    assert r["events"][1] == {"tool": "plan", "selected": "scale"}
+    assert model.seen[0]["dependencies"][0]["path"] == "core.py"
+    assert "+++ b/core.py" in diff
+    model = scripted({"inspect": "unknown"}, {"action": "stop"})
+    assert solve(tmp_path, "entry.py:2 run", provider=model, plan=True)[0] == ""
+    assert len(model.seen[1]["windows"]) == 1
+
+
+def test_only_offer_untried_alternatives_after_rejection(tmp_path):
+    (tmp_path / "calc.py").write_bytes(b"def price(x,y):\n    return x + y\n")
+    model = scripted(patch((0, 2, 2, "return x + y")), {"choice": 0}, {"choice": 0})
+    diff, r = solve(
+        tmp_path,
+        "price",
+        provider=model,
+        alternatives=True,
+        validator=lambda c: "x * y" in c["calc.py"],
+    )
+    assert [len(m["alternatives"]) for m in model.seen[1:]] == [2, 1]
+    assert "x * y" in diff and r["status"] == "regression_passed"
+
+
 def test_checkout_rejects_noncommit(tmp_path):
     with pytest.raises(ValueError):
         checkout(tmp_path, "owner/name", "../bad", tmp_path, False)
