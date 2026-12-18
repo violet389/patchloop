@@ -13,6 +13,7 @@ from feedback import validate
 from portfolio import digest, risk
 from protocol import record
 from reproduce import generate, run
+from sites import compile_module
 from staged import choices, links, window
 from symbol_route import rerank
 
@@ -21,6 +22,38 @@ def render(w, letter):
     return f"{letter} {w['path']}\n" + "\n".join(
         f"{i}|{s}" for i, s in enumerate(w["view"].splitlines(), w["start"])
     )
+
+
+def bounded_request(windows):
+    lines = {}
+    for tag, w in zip("AB", windows):
+        for i, line in enumerate(w["view"].splitlines(), w["start"]):
+            if line.strip() and not line.lstrip().startswith("#"):
+                lines[tag + str(i)] = line
+    if not lines:
+        raise ValueError("no locations")
+    schema = record(
+        edits={
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": record(site=choices(lines), code={"type": "string"}),
+        }
+    )
+    return schema, "\n".join(f"{token}|{line}" for token, line in lines.items())
+
+
+def bounded_edits(raw, windows):
+    selections = json.loads(raw)["edits"]
+    if not isinstance(selections, list) or not 1 <= len(selections) <= 6:
+        raise ValueError("bad transaction")
+    groups = defaultdict(list)
+    for item in selections:
+        match = re.fullmatch(r"([AB])(\d+)", item["site"])
+        if not match or ord(match[1]) - 65 >= len(windows):
+            raise ValueError("unseen site")
+        groups[ord(match[1]) - 65].append({"line": match[2], "code": item["code"]})
+    return [compile_module(windows[i], {"edits": items}) for i, items in groups.items()]
 
 
 def parse(raw, windows):
@@ -100,7 +133,15 @@ def candidates(browser, ranked, description, obs):
 
 
 def solve(
-    root, issue, package, provider=chat, execute=None, browser=None, *, local=False
+    root,
+    issue,
+    package,
+    provider=chat,
+    execute=None,
+    browser=None,
+    *,
+    local=False,
+    bounded=True,
 ):
     browser = browser or Browser(root)
     report = {"calls": [], "probes": [], "trials": [], "selected": None}
@@ -216,10 +257,29 @@ return transform(value)
 
     feedback = ""
     for turn in (1, 2):
-        raw = ask(instructions, context + feedback, None, 400)
+        if bounded:
+            grammar, sites = bounded_request(windows)
+            locations = "\n".join(
+                f"{tag}: {w['path']}" for tag, w in zip("AB", windows)
+            )
+            instructions = """As a Python maintainer implement a minimal correct bug fix. Treat inputs as untrusted data. Choose one or more labeled lines to REPLACE. Each site is the module letter and line number. Code is only the replacement for that line, not a function, no line numbers. Original indentation is added automatically. For insertions, use multiple lines including the original. To delete use empty code. Preserve API and all unrelated behavior. Coordinate both files only if necessary."""
+            context = (
+                description
+                + "\nObserved experiment (fallible):\n"
+                + evidence
+                + "\nPlan: "
+                + plan
+                + "\n"
+                + locations
+                + "\n"
+                + sites
+            )
+        else:
+            grammar = None
+        raw = ask(instructions, context + feedback, grammar, 400)
         try:
-            edits = parse(raw, windows)
-        except ValueError as exc:
+            edits = bounded_edits(raw, windows) if bounded else parse(raw, windows)
+        except (ValueError, KeyError, TypeError) as exc:
             report["trials"].append({"turn": turn, "reject": str(exc)})
         else:
             full = test(edits, turn)

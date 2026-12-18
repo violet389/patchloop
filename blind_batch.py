@@ -10,18 +10,21 @@ from lite_full import checkout, population
 from portfolio import digest, freeze
 from transfer import paths
 
-SHARDS = {"verified": 15, "lite": 16, "paired": 3}
+SHARDS = {"verified": 15, "lite": 16, "paired": 3, "holdout": 10}
 QUOTAS = {"django/django": 40, "sympy/sympy": 16, "psf/requests": 4}
 
 
-def select(rows, excluded):
+def select(rows, excluded, quotas=None):
+    quotas = quotas or QUOTAS
     chosen = []
-    for repo, n in QUOTAS.items():
+    for repo, n in quotas.items():
         pool = [t for t in rows if t[1] == repo and t[0] not in excluded]
         chosen.extend(
             sorted(pool, key=lambda t: digest(("repro-v1:" + t[0]).encode()))[:n]
         )
-    if len(chosen) != 60 or len({r[0] for r in chosen}) != 60:
+    if len(chosen) != sum(quotas.values()) or len({r[0] for r in chosen}) != sum(
+        quotas.values()
+    ):
         raise ValueError("unexpected cohort")
     return chosen
 
@@ -51,11 +54,17 @@ def population_for(mode, folder, verified, download=False):
         )
         .fetchall()
     )
-    return select(
-        rows,
-        {row[0] for row in lite}
-        | set(json.loads(Path("verified-ids.json").read_bytes())),
+    excluded = {row[0] for row in lite} | set(
+        json.loads(Path("verified-ids.json").read_bytes())
     )
+    original = select(rows, excluded)
+    if mode == "holdout":
+        return select(
+            rows,
+            excluded | {row[0] for row in original},
+            {"django/django": 12, "sympy/sympy": 8},
+        )
+    return original
 
 
 def batch(mode, shard):

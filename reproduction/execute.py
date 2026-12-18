@@ -1,5 +1,7 @@
 """Container entry point. Never run generated code on the host."""
 
+import collections
+import collections.abc
 import contextlib
 import json
 import os
@@ -11,6 +13,11 @@ def main():
     if os.getuid() != 65534 or not os.path.isfile("/.dockerenv"):
         raise RuntimeError("requires disposable runner")
     payload = json.load(sys.stdin)
+    # Reproduce the old collections imports used by historical source trees.
+    # Apply the identical compatibility layer to every tested revision.
+    for name in collections.abc.__all__:
+        if not hasattr(collections, name):
+            setattr(collections, name, getattr(collections.abc, name))
     sys.path.insert(0, "/work")
     source = payload["script"]
     hits = {}

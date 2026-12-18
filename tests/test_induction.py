@@ -74,7 +74,14 @@ def provider(items):
 
 SCRIPT = "from sympy import compute\nassert compute(2) == 3\n"
 PLAN = '{"primary":"0","partner":"1","plan":"update both"}'
-JOINT = "@@ A:2-2 @@\nreturn x+1\n@@ B:2-2 @@\nreturn x+1\n@@ END @@"
+JOINT = json.dumps(
+    {
+        "edits": [
+            {"site": "A2", "code": "return x+1"},
+            {"site": "B2", "code": "return x+1"},
+        ]
+    }
+)
 RED = {
     "state": "assertion",
     "exception": "AssertionError",
