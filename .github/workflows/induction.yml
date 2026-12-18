@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [verified, lite]
+        options: [verified, lite, paired]
         description: Unseen Verified cohort or prior Lite abstentions
         required: true
 permissions:
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 16
       matrix:
-        shard: ${{ fromJSON(inputs.mode == 'verified' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]' || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]') }}
+        shard: ${{ fromJSON(inputs.mode == 'paired' && '[0,1,2]' || inputs.mode == 'verified' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]' || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 105
     env:
@@ -72,7 +72,7 @@ jobs:
       - name: Grade applicable predictions with the official harness
         run: |
           flags=()
-          if [[ "$MODE" == "verified" ]]; then flags+=(--verified); fi
+          if [[ "$MODE" != "lite" ]]; then flags+=(--verified); fi
           if ! test -s runs/batch/repo.jsonl; then echo 'No applicable candidates'; exit 0; fi
           unlink runs/model.gguf
           python -m venv .venv-eval

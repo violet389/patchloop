@@ -43,6 +43,9 @@ def main():
                     },
                 )
                 import django
+                import pymysql
+
+                pymysql.install_as_MySQLdb()
 
                 django.setup()
             sys.setprofile(observe)

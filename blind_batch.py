@@ -10,7 +10,7 @@ from lite_full import checkout, population
 from portfolio import digest, freeze
 from transfer import paths
 
-SHARDS = {"verified": 15, "lite": 16}
+SHARDS = {"verified": 15, "lite": 16, "paired": 3}
 QUOTAS = {"django/django": 40, "sympy/sympy": 16, "psf/requests": 4}
 
 
@@ -27,6 +27,11 @@ def select(rows, excluded):
 
 
 def population_for(mode, folder, verified, download=False):
+    if mode == "paired":
+        from diagnose import SUITES
+        from verified_pairs import tasks
+
+        return [r for r in tasks(verified, download) if r[0] in SUITES]
     lite = population(folder, download)
     if mode == "lite":
         ids = json.loads(Path("lite-open.json").read_bytes())
@@ -70,7 +75,10 @@ def batch(mode, shard):
                 root = Path(tmp)
                 checkout(folder, repo, sha, root, True)
                 root.chmod(0o755)
-                diff, trace = solve(root, issue, repo.split("/")[-1])
+                engine = solve
+                if mode == "paired":
+                    from cooperative import solve as engine
+                diff, trace = engine(root, issue, repo.split("/")[-1])
                 row["trace"] = trace
                 if diff:
                     predictions.append(
