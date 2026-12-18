@@ -1,0 +1,2197 @@
+{
+  "verified": {
+    "run": 50288564228,
+    "summary": {
+      "tasks": 60,
+      "submitted": 8,
+      "unscored": 0,
+      "generation_errors": 0,
+      "resolved": 3,
+      "wins": [
+        "django__django-16569",
+        "django__django-16612",
+        "django__django-12143"
+      ],
+      "rate": 0.05,
+      "two_files_submitted": 2,
+      "two_files_solved": [
+        "django__django-16569",
+        "django__django-12143"
+      ]
+    },
+    "tests": {
+      "cases_with_scripts": 60,
+      "stable_base_assertion_cases": 7,
+      "candidate_flip_cases": 0,
+      "posthoc_script_counts": {
+        "original_invalid": 24,
+        "exception_to_pass": 4,
+        "still_failing": 19,
+        "assertion_to_pass": 7,
+        "unsupported_reference": 3,
+        "original_pass": 2,
+        "base_pass": 1
+      },
+      "reference_confirmed_cases": [
+        "django__django-14089",
+        "sympy__sympy-24661",
+        "sympy__sympy-15017",
+        "sympy__sympy-19954",
+        "django__django-15863",
+        "sympy__sympy-16597",
+        "sympy__sympy-13757",
+        "sympy__sympy-13372",
+        "sympy__sympy-24562",
+        "sympy__sympy-14711",
+        "sympy__sympy-19346"
+      ]
+    },
+    "inspected_multiple": 60,
+    "valid_pair_generated": 2,
+    "rows": [
+      {
+        "id": "django__django-15280",
+        "base": "973fa566521037ac140dcece73fceae50ee522f1",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "7263a25990cc4cefceac6846e689220f6c9b8ed1a4c39645bc17697502ba8291",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14089",
+        "base": "d01709aae21de9cd2565b9c52f32732ea28a2d98",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "0de95227311f6997b36785ed6c15101c471d8619ce4dc5d50f502d220f42ff2c",
+            "exception_to_pass"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15315",
+        "base": "652c68ffeebd510a6f59e1b56b3e007d07683ad8",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "1596e7895901d5e0c91e844ed60e822dfac09dd2545b4a04b3146fa906765db8",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-15976",
+        "base": "701441853569d370506514083b995d11f9a130bd",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "c98b4a54ad2bf0ab48732567730f2eb7af2301c38f42f2b848a5753b7634508c",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-12965",
+        "base": "437196da9a386bd4cc62b0ce3f2de4aba468613d",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "087d5b222d058b726c1c9ee4baf4bb4ac60fc4ada9e185120056778584eaebad",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13023",
+        "base": "f83b44075dafa429d59e8755aa47e15577cc49f9",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "a40d51b1da3bc0b98453e3c55a918faa14e4266d3fb94729f00bcbf7db7d9562",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-16100",
+        "base": "c6350d594c359151ee17b0c4f354bb44f28ff69e",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "6ba1348182a2b3f3442f94d06666a3b53a6c10b4607166e34023ca8ceae3e296",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-24661",
+        "base": "a36caf5c74fe654cedc488e8a8a05fad388f8406",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "5585bbf83b5b400450ff61ebdac4412f78202a2d0dea5e93ee152784c46cd5a1",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-16819",
+        "base": "0b0998dc151feb77068e2387c34cc50ef6b356ae",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "4d711c84bff848f9d8c5a2900e7c353b5e99ddcf3734aa318e813c3efbf8f783",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15525",
+        "base": "fbacaa58ffc5a62456ee68b90efa13957f761ce4",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "eb009e5beeb68349ad17b8a42cf539e7b12890d13feee3764c441d53f5b269a6",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14765",
+        "base": "4e8121e8e42a24acc3565851c9ef50ca8322b15c",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "4e55024b63827cae2b3354f10a9ef587c36e3457dd91679d8cf3be820dbd4d0a",
+            "unsupported_reference"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-15017",
+        "base": "6810dee426943c1a2fe85b5002dd0d4cf2246a05",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "74fb770d5b183775fc8630d462921791684fdbe71de1c1beb046eece22e48d32",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-16429",
+        "base": "6c86495bcee22eac19d7fb040b2988b830707cbd",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "pass"
+        ],
+        "posthoc": [
+          [
+            "e7d535ea83ffea9b47ddaab93c10c4c00951dfd25265c2b9e3f5b81c0ee16522",
+            "original_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13810",
+        "base": "429d089d0a8fbd400e0c010708df4f0d16218970",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "de98d03058eb477158c62afde7f11511864af84d4ae228e521a6072daf6c6205",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13741",
+        "base": "d746f28949c009251a8741ba03d156964050717f",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "8d35009fc8d70858a4e345dfe84daa497023e865f44735b678b44c3534384ecb",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-19954",
+        "base": "6f54459aa0248bf1467ad12ee6333d8bc924a642",
+        "status": "applicable",
+        "sha256": "03c8e52aeb4082655aff5066fb2bc6141b3a10f00ea006c3740ac40f6a929b05",
+        "files": [
+          "sympy/combinatorics/perm_groups.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "1613dc8d628dad69f556f5af492b2ff48120c66d5c7b6d0310e5e321a1ef386c",
+            "exception_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-10973",
+        "base": "ddb293685235fd09e932805771ae97f72e817181",
+        "status": "applicable",
+        "sha256": "53574aa8a9a3b70d632eab1acd9a8fd272f55e7e4c1c1b6689e93b59ef60f25f",
+        "files": [
+          "django/db/backends/postgresql/client.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "e71c2e5fa77477f146ca315a4556d06e75df76c3b50b22b8deb5f41f0cbad8b1",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-11239",
+        "base": "d87bd29c4f8dfcdf3f4a4eb8340e6770a2416fe3",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "a5d2e4a11bda829665651e7496ffba877428f4228ffeb23416b9641a236b44ec",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15863",
+        "base": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "a190fd53048b238a1e448fff1e76588e55d22784579239e1a08e929e5343e093",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-21596",
+        "base": "110997fe18b9f7d5ba7d22f624d156a29bf40759",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "fe4b9f22160557c29264d1c195ccf0230eb65ddced13ea520e0abbf4c8512600",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15916",
+        "base": "88e67a54b7ed0210c11523a337b498aadb2f5187",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "e8718033f34b303e121b447e08e9563e2d183ccb129e869c6d67565909ea6fc9",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-12050",
+        "base": "b93a0e34d9b9b99d41103782b7e7aeabf47517e3",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "de7385dcf01173c2919fcb92ee6759665f18abe5d95efe036598b8f08cd2d717",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-11299",
+        "base": "6866c91b638de5368c18713fa851bfe56253ea55",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "fc64f1f5f4b32338d60b86424e45c6d436ddaf0cb1dbc50b4e3c7a7a68422de1",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-13974",
+        "base": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+        "status": "applicable",
+        "sha256": "a313b8487efaa62e18c86679050280d438b3fcc46d40079fbc90d7d3b70a1d8e",
+        "files": [
+          "sympy/core/basic.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "b2371091b472fec256f49bc9a764bc11bbdf46710312b25c347d6faf5c5bb88f",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13516",
+        "base": "b7da588e883e12b8ac3bb8a486e654e30fc1c6c8",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "0685a7bba0d246c87e38017ac1a6ae86675dd7d30dcc98de7610bf03735e5832",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14351",
+        "base": "06fd4df41afb5aa1d681b853c3c08d8c688ca3a5",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "bb6c7182271eb8e0e0adf06ef36e335afd4aaf13e46ea7ab8db8c7693d6e679a",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-16569",
+        "base": "278881e37619278789942513916acafaa88d26f3",
+        "status": "applicable",
+        "sha256": "e4eafc0c704f3db33b93f89fc7e547f1642dbae1c5baef4ef8ae5e16c1353eef",
+        "files": [
+          "django/forms/formsets.py",
+          "django/forms/models.py"
+        ],
+        "verdict": "resolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "90fc319ee41a413da33bfb55701488d56be4f6bf45b45fb7d7e722ece8d301fb",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": true,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-16597",
+        "base": "6fd65310fa3167b9626c38a5487e171ca407d988",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "bbfb8c847fac6c1bd01294546e8254e719f3af04b9cab25428345ef674e74a39",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-11951",
+        "base": "312049091288dbba2299de8d07ea3e3311ed7238",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "c432bf0cf7b65fec0c1a8717d94d5a76a7b67b219af4a1e78301aff3286bf494",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14349",
+        "base": "a708f39ce67af174df90c5b5e50ad1976cec7cb8",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "4b090214f3f271537f3bc73da394cdbd141fb6ecf61c2f134257f593afa600c2",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13089",
+        "base": "27c09043da52ca1f02605bf28600bfd5ace95ae4",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "1a8aed7d14b397a3a6821fde7c409eabb0e1bd33005c543a38dff87cc30fb113",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-13757",
+        "base": "a5e6a101869e027e7930e694f8b1cfb082603453",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "32a56dfe8aceb8375b376b1aa2faf4da62c0e36688cee2fe9ce02190a33dca42",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14140",
+        "base": "45814af6197cfd8f4dc72ee43b90ecde305a1d5a",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "97aa12435c3b83a4ccbb36a63e8a64e95c481dad8c614e501bcba2aac6f2531c",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-12858",
+        "base": "f2051eb8a7febdaaa43bd33bf5a6108c5f428e59",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "ee1dfaa205696f91a7857e0b98cd1f51b43011970156c7f64af26a007d4f00f3",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-17084",
+        "base": "f8c43aca467b7b0c4bb0a7fa41362f90b610b8df",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "ac35c67e144f053c38f3460a8785842f77f720cbc4ed879d6f92ca7562782017",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-13852",
+        "base": "c935e1d106743efd5bf0705fbeedbd18fadff4dc",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "f6f1f34a433aeaa186772e12d9619e0f890283ff459a4e3d5d5bed64a8aee30f",
+            "base_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-16642",
+        "base": "fbe850106b2e4b85f838219cb9e1df95fba6c164",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "b3ebf55a03948c9cfcb255171ea6ba98539a42e6772238a116b20d178721dc34",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15973",
+        "base": "2480554dc4ada4ecf3f6a08e318735a2e50783f3",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "a338af8a5ba252a547ee00d52d049470959846a63dc19dba1d813754c742672a",
+            "unsupported_reference"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13807",
+        "base": "89fc144dedc737a79929231438f035b1d4a993c9",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "fe91408a974bbbf87c94c647449a6da2f4dd357903c95b013ae02e91141287ac",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-13372",
+        "base": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "8dfd3bb4d79894ac22acf017966460846f753be654a4f0827e0f70bb9c8603f8",
+            "exception_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14493",
+        "base": "7272e1963ffdf39c1d4fe225d5425a45dd095d11",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "a808f706f5dd432b65d7f19571c78ea10d92daf09e2744d6af517f2e2c2c2b49",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-16612",
+        "base": "55bcbd8d172b689811fae17cde2f09218dd74e9c",
+        "status": "applicable",
+        "sha256": "20e300caffdae27345bc00d91a52af58ab03d0a6c8fb0c53b08865734310472d",
+        "files": [
+          "django/contrib/admin/sites.py"
+        ],
+        "verdict": "resolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "67f48e2d19c2dab14e9be244a2631ab8a4e10682f5f2d723e46b5d755bd094aa",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-14248",
+        "base": "9986b38181cdd556a3f3411e553864f11912244e",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "f39c1dc2db132dbc04c07941d92035d8d61b0955b1ae9e6d252781723168843f",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-24562",
+        "base": "b1cb676cf92dd1a48365b731979833375b188bf2",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "34781df877dcf41b7e8613e202ca7cd6ed8f8a267e718db446bf8a4d78bd78f6",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-16502",
+        "base": "246eb4836a6fb967880f838aa0d22ecfdca8b6f1",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "9340be4c701f3967ca02d11838ba105fba13afd88454acc97b77e494aa36f76b",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15127",
+        "base": "9a6e2df3a8f01ea761529bec48e5a8dc0ea9575b",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "431afd4391ab2c541f760ea41e7524155c22db2d2498a7afca5b9f0b1c04e249",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-13615",
+        "base": "50d8a102f0735da8e165a0369bbb994c7d0592a6",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "b40b03dca5f6aab9b209d41cf6b1da0295fa795e46470f1e5628457004eebfa3",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "psf__requests-1142",
+        "base": "22623bd8c265b78b161542663ee980738441c307",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "bfd1da76c90b46a18de2f205f2051884efc5561fd74b643cdb31a8b410b9e1f9",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14404",
+        "base": "de32fe83a2e4a20887972c69a0693b94eb25a88b",
+        "status": "applicable",
+        "sha256": "ec50f9c41db780f6a42bd2ba97bfb8beb7b64962e260286c30fb8d6ff4911611",
+        "files": [
+          "django/__init__.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "a75500e0017f9fc0505c4785a3e629f945bd386c359635f0907c22906583a4d7",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-16116",
+        "base": "5d36a8266c7d5d1994d7a7eeb4016f80d9cb0401",
+        "status": "applicable",
+        "sha256": "68016005e085affa84f135dae3d289e339726b2a4107a83000268fd309527e96",
+        "files": [
+          "django/db/models/fields/__init__.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "947ed57f8b4a0b630194147fd2fb2c28b3fcbf47115ab35bc3986921ce956202",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-14711",
+        "base": "c6753448b5c34f95e250105d76709fe4d349ca1f",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "5dc58b22ac8e0e53d068756d96a71190b5fe928bd01289ccee1d898ae7b245a6",
+            "exception_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "psf__requests-1724",
+        "base": "1ba83c47ce7b177efe90d5f51f7760680f72eda0",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "b746b67b0010473986186299ceaa25ec0fb1d7464c869eabea04a690d2db93c9",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15268",
+        "base": "0ab58c120939093fea90822f376e1866fc714d1f",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "17bab1ab8f792788122af4303dc093523de0a79a0963a225b6b7c3cb22920bed",
+            "unsupported_reference"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-11551",
+        "base": "7991111af12056ec9a856f35935d273526338c1f",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "60c2f8b78ff309e4380b86cbd2ad4f6dc67882aeebff777a858932a1184a7e5d",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-18211",
+        "base": "b4f1aa3540fe68d078d76e78ba59d022dd6df39f",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "pass"
+        ],
+        "posthoc": [
+          [
+            "83659921a9f67eae7e33e7cb97ef8dfdb4a72ed62f59a09c50f2c2c1bb04206d",
+            "original_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "psf__requests-2931",
+        "base": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "8da154ad6b617d8faa897c9f045d7554ac541e3566f68bde0c24386b72f1e49d",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-11477",
+        "base": "e28671187903e6aca2428374fdd504fca3032aee",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "27d217dbb4b3243253a845ff2f7609e44be2840b5eb12c4e2bdc796bb44a6fa0",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-12143",
+        "base": "5573a54d409bb98b5c5acdb308310bed02d392c2",
+        "status": "applicable",
+        "sha256": "1cc9e621aa86c51f6c2c0556811d4982a848817d3554d56b779ac0581b95e0b8",
+        "files": [
+          "django/contrib/admin/options.py",
+          "django/urls/resolvers.py"
+        ],
+        "verdict": "resolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "c02a2057d233be41c5d19d1d71830f18e27c53e97b1eb23f1489bfd9e2c6a6d7",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": true,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-19346",
+        "base": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "d9128b73621e771b550e5390aef3b095e6352c29b2a64250e48b15452fe36933",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "psf__requests-1921",
+        "base": "3c88e520da24ae6f736929a750876e7654accc3d",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "e17c24e7637ffc040c1097b921a5211ebae25c8ca93f1e7fd4e86fc5eed049d7",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      }
+    ]
+  },
+  "holdout": {
+    "run": 50289996838,
+    "summary": {
+      "tasks": 20,
+      "submitted": 3,
+      "unscored": 0,
+      "generation_errors": 1,
+      "resolved": 0,
+      "wins": [],
+      "rate": 0.0,
+      "two_files_submitted": 0,
+      "two_files_solved": []
+    },
+    "tests": {
+      "cases_with_scripts": 19,
+      "stable_base_assertion_cases": 4,
+      "candidate_flip_cases": 0,
+      "posthoc_script_counts": {
+        "original_invalid": 10,
+        "still_failing": 8,
+        "original_pass": 1
+      },
+      "reference_confirmed_cases": []
+    },
+    "inspected_multiple": 19,
+    "valid_pair_generated": 0,
+    "rows": [
+      {
+        "id": "django__django-13410",
+        "base": "580a4341cb0b4cbfc215a70afc004875a7e815f4",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "676d5d62a48309b147310abf3d3ad697b419ab7ef78036101c0859e1f17607fc",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-11292",
+        "base": "eb16c7260e573ec513d84cb586d96bdf508f3173",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "f9fbd1b7d5da2c4df5e1a0148f0dfa4815fa569b47a413e2ff6798305d219673",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13109",
+        "base": "fbe82f82555bc25dccb476c749ca062f0b522be3",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "c1a5ca0b9b90c83b328014c7098c50eafee73e3a833901db18fd8a1071769e13",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-13786",
+        "base": "bb64b99b78a579cb2f6178011a4cf9366e634438",
+        "status": "inference_error",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [],
+        "posthoc": [],
+        "model_calls": 0,
+        "inspected": 0,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-11820",
+        "base": "c2678e49759e5c4c329bff0eeca2886267005d21",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "46d934e2e3ad35b79c87630dac774934dc351eb87c67a221177f519cccc6aaa9",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-12096",
+        "base": "d7c3045115693e887bcd03599b7ca4650ac5f2cb",
+        "status": "applicable",
+        "sha256": "8111009420e8ca3ebf050f66d7f0e4a0545e67cf4c595a98f5129107cf954b2a",
+        "files": [
+          "sympy/core/function.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "2678e663f887116e39e0c7dadcf66cb6355f17268fdbe197066634bc4fbf0055",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-13821",
+        "base": "e64c1d8055a3e476122633da141f16b50f0c4a2d",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "e1454892b902def3419d92ca474634893f50d082ead3f8c455e504f1d556ac85",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-23824",
+        "base": "39de9a2698ad4bb90681c0fdb70b30a78233145f",
+        "status": "applicable",
+        "sha256": "9e6f53d5038b439228d4c0f7e23468fd604ad68f483733302dd6491d0073b3de",
+        "files": [
+          "sympy/physics/hep/gamma_matrices.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "c00d5372373f81313295d2f56e482cc7e14d7ee58ceff67604cd461990bbf8c8",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-17029",
+        "base": "953f29f700a60fc09b08b2c2270c12c447490c6a",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "pass"
+        ],
+        "posthoc": [
+          [
+            "dd792696ff7c7a5510af14fd6eff8529b2c2f2877d1945329f2e3047daaa5c88",
+            "original_pass"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-19495",
+        "base": "25fbcce5b1a4c7e3956e6062930f4a44ce95a632",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "f2cf7bd7158c163af75e38e9f66ce4a17272902a3e61d6a56d6411eca3a92b73",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-14311",
+        "base": "5a8e8f80bb82a867eab7e4d9d099f21d0a976d22",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "599b1fda48af3aa556fcff48b1888ee08c47f9eaa0bb9661c8d2fa5dc37223c8",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-23413",
+        "base": "10de1a18a0efac0b19b611e40c928250dda688bf",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "86f6565b1da7e71e692e97b5abd725996b6cf3b2816d3c71ce788b74900ea070",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15569",
+        "base": "884b4c27f506b3c29d58509fc83a35c30ea10d94",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "f557797edd8c8290138116828336f8f40999e949019a27c15c9a0ee0e456e025",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-24539",
+        "base": "193e3825645d93c73e31cdceb6d742cc6919624d",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "6b0e235b60a581e53480fedea67f019614f00a01146d159343d0a527427efa8c",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "django__django-16801",
+        "base": "3b62d8c83e3e48d2ed61cfa32a61c56d9e030293",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "6d988539ce88d61afd81e38ac2d7ac010b2e4ef5a2adbbca142a1bd9e9e3d3e6",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-16766",
+        "base": "b8fe457a02cc24b3470ff678d0099c350b7fef43",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error"
+        ],
+        "posthoc": [
+          [
+            "acfd005ae71a8f597b56c826e5662baa8053e5a41a8646fb6a17e925a1939da4",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15731",
+        "base": "93cedc82f29076c824d476354527af1150888e4f",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "4ab9d43dd406d027cfda7ec638b0b2c936dc93b9b4ec50bdd1fd46bd5042dd20",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-13878",
+        "base": "7b127bdf71a36d85216315f80c1b54d22b060818",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "3d7a3f50ec6a92621f78192ccf35e82d0aaf458157bf8603611ac12c2320d33a",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 5,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15572",
+        "base": "0b31e024873681e187b574fe1c4afe5e48aeeecf",
+        "status": "applicable",
+        "sha256": "d7c64d9f54f51a5f69705771159b0ee824d5fb5246dbbd7523d1e91893a3e373",
+        "files": [
+          "django/template/autoreload.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "402ab666ac72421db8af8f6059415e6d31cc28b0b45253d4ddc6b81fd4f78f5d",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "sympy__sympy-15599",
+        "base": "5e17a90c19f7eecfa10c1ab872648ae7e2131323",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "9af9e936cc4f836b78de0bf2db7be3b637dfd52fc5da49c9c99d84739f208166",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 4,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      }
+    ]
+  },
+  "paired": {
+    "run": 50288915873,
+    "summary": {
+      "tasks": 3,
+      "submitted": 1,
+      "unscored": 0,
+      "generation_errors": 0,
+      "resolved": 0,
+      "wins": [],
+      "rate": 0.0,
+      "two_files_submitted": 1,
+      "two_files_solved": []
+    },
+    "tests": {
+      "cases_with_scripts": 3,
+      "stable_base_assertion_cases": 1,
+      "candidate_flip_cases": 0,
+      "posthoc_script_counts": {
+        "original_invalid": 3,
+        "still_failing": 2,
+        "exception_to_pass": 1
+      },
+      "reference_confirmed_cases": [
+        "django__django-15103"
+      ]
+    },
+    "inspected_multiple": 3,
+    "valid_pair_generated": 1,
+    "rows": [
+      {
+        "id": "django__django-14315",
+        "base": "187118203197801c6cb72dc8b06b714b23b6dd3d",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "invalid",
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "6b3420b4d9029627b6ce9fe827dfa286c3caab677f89dd95e3cecfff2ce59bf0",
+            "original_invalid"
+          ],
+          [
+            "a023b81770cf40e737e47a8e7967c0843edc3f7fda6b89d071cd45a74dadc006",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 7,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-14376",
+        "base": "d06c5b358149c02a62da8a5469264d05f29ac659",
+        "status": "applicable",
+        "sha256": "e8ac13d5ea644e19a437c3329bd65c300fd4cf3913219a881fa83d6788b6b047",
+        "files": [
+          "django/db/backends/mysql/base.py",
+          "django/db/backends/mysql/client.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "error",
+          "invalid"
+        ],
+        "posthoc": [
+          [
+            "0f5ae66338d955bbde9506ad2074103d0007df8085089b2977dc521dd56be912",
+            "still_failing"
+          ],
+          [
+            "ec5259e981a42de24cc4d5aee54e8308e602c36842f83faea905bef4330a9a42",
+            "original_invalid"
+          ]
+        ],
+        "model_calls": 8,
+        "inspected": 2,
+        "generated_pair": true,
+        "local_flip": false,
+        "repeatable_assertion": false
+      },
+      {
+        "id": "django__django-15103",
+        "base": "dd528cb2cefc0db8b91a7ff0a2bc87305b976597",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "error",
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "2147c027c26e540228457a6c3ccc01695fb90493a7856b256ade7aba5f77d3e0",
+            "exception_to_pass"
+          ],
+          [
+            "46eee60a1ca3af000545dae360d683cbd7139b4df23810d7845556362d1a2061",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 6,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      }
+    ]
+  },
+  "blind_aggregate": {
+    "tasks": 80,
+    "submitted": 11,
+    "unscored": 0,
+    "generation_errors": 1,
+    "resolved": 3,
+    "wins": [
+      "django__django-16569",
+      "django__django-16612",
+      "django__django-12143"
+    ],
+    "rate": 0.0375,
+    "two_files_submitted": 2,
+    "two_files_solved": [
+      "django__django-16569",
+      "django__django-12143"
+    ]
+  },
+  "ablations": [
+    {
+      "id": "django__django-16569",
+      "run": 50291100708,
+      "single_file": [
+        {
+          "file": "django/forms/formsets.py",
+          "verdict": "resolved"
+        },
+        {
+          "file": "django/forms/models.py",
+          "verdict": "unresolved"
+        }
+      ]
+    },
+    {
+      "id": "django__django-12143",
+      "run": 50291964094,
+      "single_file": [
+        {
+          "file": "django/contrib/admin/options.py",
+          "verdict": "resolved"
+        },
+        {
+          "file": "django/urls/resolvers.py",
+          "verdict": "unresolved"
+        }
+      ]
+    }
+  ],
+  "retry": {
+    "run": 50292165492,
+    "summary": {
+      "tasks": 7,
+      "submitted": 2,
+      "unscored": 0,
+      "generation_errors": 0,
+      "resolved": 0,
+      "wins": [],
+      "rate": 0.0,
+      "two_files_submitted": 0,
+      "two_files_solved": []
+    },
+    "rows": [
+      {
+        "id": "django__django-15863",
+        "base": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "a190fd53048b238a1e448fff1e76588e55d22784579239e1a08e929e5343e093",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-19346",
+        "base": "94fb720696f5f5d12bad8bc813699fd696afd2fb",
+        "status": "applicable",
+        "sha256": "310efe04c42509851fba38ad8d3aa4ff8c37c64aed9a1c590806e3995a2cc6e6",
+        "files": [
+          "sympy/printing/repr.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "d9128b73621e771b550e5390aef3b095e6352c29b2a64250e48b15452fe36933",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-15976",
+        "base": "701441853569d370506514083b995d11f9a130bd",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "c98b4a54ad2bf0ab48732567730f2eb7af2301c38f42f2b848a5753b7634508c",
+            "still_failing"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-24661",
+        "base": "a36caf5c74fe654cedc488e8a8a05fad388f8406",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "5585bbf83b5b400450ff61ebdac4412f78202a2d0dea5e93ee152784c46cd5a1",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-15017",
+        "base": "6810dee426943c1a2fe85b5002dd0d4cf2246a05",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "74fb770d5b183775fc8630d462921791684fdbe71de1c1beb046eece22e48d32",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-16597",
+        "base": "6fd65310fa3167b9626c38a5487e171ca407d988",
+        "status": "abstained",
+        "sha256": null,
+        "files": [],
+        "verdict": "not_submitted",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "bbfb8c847fac6c1bd01294546e8254e719f3af04b9cab25428345ef674e74a39",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      },
+      {
+        "id": "sympy__sympy-24562",
+        "base": "b1cb676cf92dd1a48365b731979833375b188bf2",
+        "status": "applicable",
+        "sha256": "a48d752ca9465414493432df285d2ddec1a06c4a64293c339c754a45b16e6322",
+        "files": [
+          "sympy/core/numbers.py"
+        ],
+        "verdict": "unresolved",
+        "test_status": [
+          "assertion"
+        ],
+        "posthoc": [
+          [
+            "34781df877dcf41b7e8613e202ca7cd6ed8f8a267e718db446bf8a4d78bd78f6",
+            "assertion_to_pass"
+          ]
+        ],
+        "model_calls": 3,
+        "inspected": 2,
+        "generated_pair": false,
+        "local_flip": false,
+        "repeatable_assertion": true
+      }
+    ]
+  }
+}
