@@ -12,7 +12,7 @@ from explorer import Browser
 from feedback import validate
 from portfolio import digest, risk
 from protocol import record
-from reproduce import generate, run
+from reproduce import fingerprint, generate, run
 from sites import compile_module
 from staged import choices, links, window
 from symbol_route import rerank
@@ -142,6 +142,7 @@ def solve(
     *,
     local=False,
     bounded=True,
+    fixed_probe=None,
 ):
     browser = browser or Browser(root)
     report = {"calls": [], "probes": [], "trials": [], "selected": None}
@@ -163,15 +164,36 @@ def solve(
     )
     ranked = rerank(browser, issue, browser.search(issue[:12000]))
     seed = window(browser, *ranked[0])
-    script = generate(
-        package,
-        description,
-        seed["path"] + "\n" + seed["view"],
-        ask,
-        execute,
-        report,
-        local=local,
-    )
+    if fixed_probe is None:
+        script = generate(
+            package,
+            description,
+            seed["path"] + "\n" + seed["view"],
+            ask,
+            execute,
+            report,
+            local=local,
+        )
+    else:
+        script = fixed_probe
+        observed = execute(script, {})
+        repeat = execute(script, {})
+        report["probes"].append(
+            {
+                "script": script,
+                "sha256": digest(script.encode()),
+                "base": observed,
+                "repeat": repeat,
+            }
+        )
+        if (
+            observed["state"] != "assertion"
+            or not observed.get("calls")
+            or fingerprint(observed) != fingerprint(repeat)
+        ):
+            report["probe_status"] = "not_reproduced"
+            return "", report
+        report["probe_status"] = "repeatable_assertion"
     obs = report["probes"][-1]["base"] if script else {}
     pool = candidates(browser, ranked, description, obs)
     menu = "\n".join(

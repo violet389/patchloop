@@ -1,0 +1,89 @@
+name: Repair from seven fixed public reproductions
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: patchloop-fixed-probes
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      MODE: verified
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install verified CPU inference runtime
+        run: |
+          python -m pip install -q -r requirements.txt duckdb==1.5.6
+          mkdir -p runs/bin
+          curl -fsSL --retry 3 https://github.com/ggml-org/llama.cpp/releases/download/b13435/llama-b13435-bin-ubuntu-x64.tar.gz -o runs/llama.tar.gz
+          echo '019514439e3397a7c83686c3529132bfe75787e6fd9893214a1416b84763f045  runs/llama.tar.gz' | sha256sum -c -
+          tar xzf runs/llama.tar.gz -C runs/bin --strip-components=1
+          curl -fsSL --retry 3 https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf -o runs/model.gguf
+          echo '509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c  runs/model.gguf' | sha256sum -c -
+      - name: Download only frozen model output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 50288564228 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/input
+      - name: Build probe image
+        run: docker build -t pl-repro reproduction
+      - name: Generate tests and patches before grading
+        run: |
+          export LD_LIBRARY_PATH="$PWD/runs/bin"
+          runs/bin/llama-server --host 127.0.0.1 --port 8089 -m runs/model.gguf -c 8192 -np 1 -t 4 --no-webui >runs/inference.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if curl -fs http://127.0.0.1:8089/health; then break; fi
+            if ! kill -0 "$pid"; then tail -15 runs/inference.log; exit 1; fi
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:8089/health
+          echo
+          python retry_probes.py "$SHARD"
+          sha256sum runs/batch/repo.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-predictions-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/repo.jsonl
+            runs/batch/coverage.json
+            runs/batch/generation.json
+      - name: Grade applicable predictions with the official harness
+        run: |
+          flags=()
+          if [[ "$MODE" != "lite" ]]; then flags+=(--verified); fi
+          if ! test -s runs/batch/repo.jsonl; then echo 'No applicable candidates'; exit 0; fi
+          unlink runs/model.gguf
+          python -m venv .venv-eval
+          .venv-eval/bin/python -m pip install -q swebench==5.0.2
+          .venv-eval/bin/python official.py "${flags[@]}" --folder runs/batch --workers 2 --timeout 1200 --run "agent-${{ github.run_id }}-$SHARD-${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: induction-evidence-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/coverage.json
+            runs/batch/official.json
+            runs/batch/generation.json
+            patchloop-repo.*.json
