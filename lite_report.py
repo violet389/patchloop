@@ -8,6 +8,7 @@ import operator
 from collections import Counter
 from pathlib import Path
 
+import staged_stats
 from lite_full import SHARDS, population
 from transfer import paths
 
@@ -68,9 +69,15 @@ def verify_batch(folder, expected, report=None):
 
 
 def guided_counts(rows):
-    if not any(r.get("engine") == "guided-7b" for r in rows):
+    if not any(r.get("engine") in ("guided-7b", "staged-7b") for r in rows):
         return {}
     result = Counter()
+    staged = any(r.get("engine") == "staged-7b" for r in rows)
+    modes = (
+        ("match", "definition", "callee", "search", "caller")
+        if staged
+        else ("match", "definition", "callee", "search")
+    )
     for row in rows:
         if row["status"].endswith("_error"):
             continue
@@ -85,13 +92,10 @@ def guided_counts(rows):
             list(dict.fromkeys(e["file"] for e in reads)) != row["inspected"]
             or len(reads) != row["actions"].count("read")
             or not set(row.get("files", [])) <= set(row["inspected"])
-            or any(
-                e["source"] not in ("match", "definition", "callee", "search")
-                for e in reads[1:]
-            )
+            or any(e["source"] not in modes for e in reads[1:])
         ):
             raise ValueError("inconsistent navigation")
-        for kind in ("match", "definition", "callee", "search"):
+        for kind in modes:
             result["selected_" + kind] += any(e["source"] == kind for e in reads[1:])
         result["model_read_other_file"] += len(row["inspected"]) > 1
         result["resolved_after_navigation"] += (
@@ -100,7 +104,10 @@ def guided_counts(rows):
         result["multi_file_resolved"] += (
             len(row.get("files", [])) > 1 and row.get("verdict") == "resolved"
         )
-    return {"guided": dict(result)}
+    return {
+        "guided": dict(result),
+        **({"staged": staged_stats.stats(rows)} if staged else {}),
+    }
 
 
 def metrics(rows):
@@ -221,7 +228,7 @@ def audit(root, data, run, replay=None):
     engines = {
         r.get("engine", "legacy") for r in rows if not r["status"].endswith("_error")
     }
-    if len(engines) != 1 or not engines.issubset({"legacy", "guided-7b"}):
+    if len(engines) != 1 or not engines.issubset({"legacy", "guided-7b", "staged-7b"}):
         raise ValueError("mixed or unknown generator")
     # Only now may the scoring stage read reference paths. Never expose reference code.
     ref = {
@@ -245,11 +252,20 @@ def audit(root, data, run, replay=None):
         r["first_hit"] = next(
             (i for i, p in enumerate(r.get("paths", []), 1) if p in ref[key]), 0
         )
+        if engines == {"staged-7b"}:
+            r["reference_read_count"] = len(
+                ref[key].intersection(r.get("inspected", []))
+            )
+            r["reference_changed_count"] = len(
+                ref[key].intersection(r.get("files", []))
+            )
         r["read_hit"] = bool(ref[key].intersection(r.get("inspected", [])))
         r["changed_hit"] = bool(ref[key].intersection(r.get("files", [])))
     return {
         "workflow": f"https://github.com/violet389/patchloop/actions/runs/{run}",
-        "generator": "Qwen2.5-Coder-7B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 720 generated tokens per case"
+        "generator": "Qwen2.5-Coder-7B-Instruct Q4_K_M, CPU llama.cpp b13435, up to two added reads, staged edits, max 1120 generated tokens per case"
+        if engines == {"staged-7b"}
+        else "Qwen2.5-Coder-7B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 720 generated tokens per case"
         if engines == {"guided-7b"}
         else "Qwen2.5-Coder-1.5B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 600 generated tokens per case",
         "grading": "swebench==5.0.2, non-empty predictions only. Abstentions count as failures in the separate population metric. No leaderboard submission.",

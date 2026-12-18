@@ -76,6 +76,32 @@ def test_invalid_second_stage_restores_exact_first(tmp_path, bad):
     }
 
 
+def test_trace_audit_detects_missing_or_spliced_second_stage(tmp_path):
+    from staged_stats import stats
+
+    setup(tmp_path)
+    diff, report = repair(
+        tmp_path, "entry.py:3 run", provider=scripted("def fee(x): return x*4")
+    )
+    events = report["events"]
+    reads = [e for e in events if e["tool"] == "read"]
+    row = {
+        "actions": [e["tool"] for e in events],
+        "reads": reads,
+        "rejects": [],
+        "trace": events,
+        "status": report["status"],
+        "files": report["files"],
+        "inspected": [e["file"] for e in reads],
+        "output_tokens": report["completion_tokens"],
+        "sha256": sha256(diff.encode()).hexdigest(),
+    }
+    assert stats([row])["composed"] == 1 and stats([row])["native_in_final"] == 1
+    row["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="staged commit"):
+        stats([row])
+
+
 def test_globals_and_visibility(tmp_path):
     setup(tmp_path)
     assert unresolved("from math import sqrt\ndef f(a): return sqrt(a)+max(0,b)") == {
