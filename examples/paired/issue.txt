@@ -1,0 +1,1 @@
+Make the tag argument of render optional. Omit the attribute when missing, keep empty strings explicit.

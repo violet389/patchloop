@@ -36,3 +36,6 @@ jobs:
           docker build -t patchloop-test .
           python patchloop.py examples/shop
           test -s runs/*/candidate.patch
+          python repair_pair.py examples/paired --issue examples/paired/issue.txt --out runs/paired
+          test -s runs/paired/candidate.patch
+          git diff --exit-code -- examples/paired
