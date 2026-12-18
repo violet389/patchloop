@@ -5,6 +5,7 @@ import pytest
 from changes import Edit, Proposal, review
 from contracts import Contract, locate, parse, synthesize
 from feedback import assess, solve, validate
+from feedback_report import check_ablation, verify_raw
 from portfolio import freeze, risk, select
 
 
@@ -65,8 +66,23 @@ def test_cooperative_fix_that_neither_half_can_solve(tmp_path):
     )
     assert diff.count("+++ b/") == 2
     assert set(report["selected"]["failures_if_omitted"]) == set(files)
+    assert (
+        check_ablation(diff, report["trials"])
+        == report["selected"]["failures_if_omitted"]
+    )
+    with pytest.raises((ValueError, KeyError)):
+        check_ablation(diff + "+unexpected\n", report["trials"])
     assert report["trials"][-1]["failing"] == []
     assert all((tmp_path / p).read_text() == src for p, src in files.items())
+
+
+def test_summary_must_match_raw_harness(tmp_path):
+    raw = {"resolved_ids": [], "unresolved_ids": ["case"], "submitted_ids": ["case"]}
+    (tmp_path / "patchloop-repo.test.json").write_text(json.dumps(raw))
+    summary = {"resolved": ["case"], "unresolved": [], "unscored": [], "run": "test"}
+    (tmp_path / "official.json").write_text(json.dumps(summary))
+    with pytest.raises(ValueError, match="raw harness"):
+        verify_raw(tmp_path)
 
 
 def test_optional_migration_is_narrow(tmp_path):
