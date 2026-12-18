@@ -1,0 +1,56 @@
+{
+  "input": [
+    1,
+    3,
+    3
+  ],
+  "choices": [
+    {
+      "value": 6,
+      "expression": "setup * seats + unit_price",
+      "passed": 1,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "rejected"
+    },
+    {
+      "value": 10,
+      "expression": "setup + seats * unit_price",
+      "passed": 5,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "review",
+      "diff": "--- a/billing.py\n+++ b/billing.py\n@@ -1,3 +1,3 @@\n def invoice(setup, seats, unit_price):\n     \"\"\"Charge the setup fee once, plus a per-seat license.\"\"\"\n-    return setup + seats + unit_price\n+    return setup + seats * unit_price\n",
+      "tests": "from billing import invoice\n\n\ndef test_confirmed_examples():\n    assert invoice(5, 2, 5) == 15\n    assert invoice(1, 3, 3) == 10\n    assert invoice(4, 5, 1) == 9\n",
+      "expected": 9
+    },
+    {
+      "value": 5,
+      "expression": "setup + setup + unit_price",
+      "passed": 0,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "review"
+    },
+    {
+      "value": 7,
+      "expression": "setup + unit_price + unit_price",
+      "passed": 1,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "rejected"
+    }
+  ]
+}

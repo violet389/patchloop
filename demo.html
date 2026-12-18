@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchLoop · 计费规则修复</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#16263a;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:1030px;padding:24px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d2dbe4;padding-bottom:17px}b{font-size:21px;letter-spacing:-.6px}
+em{font-style:normal;color:#10775e}small,.dim,footer{color:#586b7f;font-size:14px}h1{font-size:clamp(25px,3.8vw,36px);line-height:1.3;letter-spacing:-1px;margin:34px 0 8px}
+h2{font-size:19px;margin:0 0 12px}section{background:white;border:1px solid #dde3e9;border-radius:15px;padding:23px;min-width:0}p{margin:9px 0 18px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:18px;margin:26px 0 17px}
+pre,code{font:14px/1.7 Consolas,monospace}pre{background:#112438;color:#eef7f9;padding:16px;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}pre i{color:#ffb3a6;font-style:normal}pre span{color:#83edc3}
+.list>div{padding:11px 9px;border-bottom:1px solid #e2e9ee;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.list .picked{background:#e0f4ed}.list small{color:#19775e}
+button,input{font:inherit;padding:9px 16px;min-width:0;border-radius:8px;border:1px solid #becdd8;background:white;cursor:pointer;color:inherit}
+input{width:98px}button:hover,button:focus-visible{background:#e2f4ed;border-color:#008261}.primary,.primary:hover{background:#08785f;color:white}button:disabled{cursor:default;opacity:.5}
+.bad{color:#ab452c}.good{color:#08785f}.box{background:#f1f6f9;padding:14px 16px;border-radius:10px;margin:18px 0}.box strong{font-size:20px;display:block}.box p{margin:3px 0}
+footer{margin:20px 0}a{color:#056650}.mini{font-size:14px;padding:6px 12px}form{display:flex;gap:10px;flex-wrap:wrap} [hidden]{display:none!important}
+@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding:14px}section{padding:17px}code{font-size:13px}}
+</style>
+<main>
+<header><b>Patch<em>Loop</em> <small>　/　Python 修复评审</small></b><button id="reset" class="mini">重新演示</button></header>
+<h1>四份补丁都通过了测试，哪份才算对？</h1>
+<p>开通费只收一次，另按席位数收取单价。原代码把席位数和单价直接相加，算出 12 元，正确金额是 15 元。</p>
+<div class="grid">
+<section><h2>01　复现与候选生成</h2>
+<pre>def invoice(setup, seats, unit_price):
+<i>    return setup + seats + unit_price</i>
+
+assert invoice(5, 2, 5) == 15</pre>
+<div class="row"><small>候选表达式</small><small>原始测试</small></div>
+<div class="list" id="rows"></div>
+<p class="dim">仅凭这条断言，直接采用第一份补丁会留下计费错误。</p></section>
+<section><h2>02　确认业务规则</h2>
+<p>系统搜索到了能让四份候选各自产生不同结果的输入。请按上面的计费规则决定金额。</p>
+<div class="box"><small>开通费 / 席位数 / 单价</small><strong id="sample"></strong></div>
+<div id="picks" class="row"></div>
+<div id="next" hidden><p id="challenge"></p><form id="confirm"><input id="expected" aria-label="复核金额" type="number" required placeholder="金额"><button class="primary">核对并查看验收</button></form></div>
+<p id="note" aria-live="polite" class="dim">可以先选错一次，观察哪一步会拦截补丁。</p>
+</section></div>
+<section id="result" hidden><h2 id="verdict"></h2><p id="evidence"></p><div id="export" hidden><pre id="diff"></pre><div class="row"><button id="patch" class="primary">下载补丁</button><button id="tests">下载回归测试</button></div></div></section>
+<footer>离线交互回放 · 合成计费案例 · 页面使用预先运行的 pytest 记录，不在浏览器执行 Python。<br>
+<a href="https://github.com/violet389/patchloop/blob/main/billing_demo.py">复现代码</a>　·　<a href="https://github.com/violet389/patchloop/blob/main/results/billing.json">逐项证据</a></footer></main>
+<script>
+const data={
+  "input": [
+    1,
+    3,
+    3
+  ],
+  "choices": [
+    {
+      "value": 6,
+      "expression": "setup * seats + unit_price",
+      "passed": 1,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "rejected"
+    },
+    {
+      "value": 10,
+      "expression": "setup + seats * unit_price",
+      "passed": 5,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "review",
+      "diff": "--- a/billing.py\n+++ b/billing.py\n@@ -1,3 +1,3 @@\n def invoice(setup, seats, unit_price):\n     \"\"\"Charge the setup fee once, plus a per-seat license.\"\"\"\n-    return setup + seats + unit_price\n+    return setup + seats * unit_price\n",
+      "tests": "from billing import invoice\n\n\ndef test_confirmed_examples():\n    assert invoice(5, 2, 5) == 15\n    assert invoice(1, 3, 3) == 10\n    assert invoice(4, 5, 1) == 9\n",
+      "expected": 9
+    },
+    {
+      "value": 5,
+      "expression": "setup + setup + unit_price",
+      "passed": 0,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "review"
+    },
+    {
+      "value": 7,
+      "expression": "setup + unit_price + unit_price",
+      "passed": 1,
+      "confirm_input": [
+        4,
+        5,
+        1
+      ],
+      "status": "rejected"
+    }
+  ]
+}, el=id=>document.getElementById(id)
+let current
+function show(a){return a[0]+' 元　/　'+a[1]+' 席　/　'+a[2]+' 元'}
+el('sample').textContent=show(data.input)
+function choose(c){
+ current=c
+ for(const [i,node] of [...el('rows').children].entries())node.className=data.choices[i]===c?'picked':''
+ el('next').hidden=false;el('result').hidden=true;el('export').hidden=true;el('expected').value=''
+ el('challenge').textContent='另取一组输入核对。'+show(c.confirm_input)+'，应收多少元？'
+ el('note').textContent='初步筛选后只剩一个候选。请独立计算第二次金额。'
+ el('expected').focus()
+}
+for(const c of data.choices){
+ const row=document.createElement('div'), code=document.createElement('code'),tag=document.createElement('small')
+ code.textContent=c.expression;tag.textContent='通过 1/1';row.append(code,tag);el('rows').append(row)
+}
+for(const c of [...data.choices].sort((a,b)=>a.value-b.value)){
+ let b=document.createElement('button');b.textContent=c.value+' 元';b.onclick=()=>choose(c);el('picks').append(b)
+}
+function save(name,text){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+el('confirm').onsubmit=e=>{
+ e.preventDefault();const c=current,ok=c.passed===5 && c.diff && Number(el('expected').value)===c.expected
+ el('result').hidden=false;el('export').hidden=!ok
+ el('verdict').className=ok?'good':'bad'
+ el('verdict').textContent=ok?'03　通过独立验收，可导出评审':'03　暂停导出'
+ el('evidence').textContent='该候选预先运行的独立测试通过 '+c.passed+'/5 项。'+(ok?'补丁和已确认的回归断言都可以下载。':c.passed<5?'原测试绿了，但计费仍然有误。请重新核对第一组金额。':'第二组金额与候选不符，请重新核对。')
+ el('note').textContent=ok?'两次金额均已核对。':'当前回答无法通过全部检查。'
+ if(ok){el('diff').textContent=c.diff;el('patch').onclick=()=>save('candidate.patch',c.diff);el('tests').onclick=()=>save('test_confirmed.py',c.tests)}
+ el('result').scrollIntoView({block:'nearest'})
+}
+el('reset').onclick=()=>location.reload()
+</script></html>

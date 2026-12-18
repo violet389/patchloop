@@ -1,0 +1,454 @@
+{
+  "scope": "synthetic integer rules; oracle answers up to three questions; no model",
+  "tasks": 28,
+  "checks": 10780,
+  "first_pass": 15,
+  "clarified_pass": 23,
+  "clarified_wrong": 3,
+  "after_pass": 23,
+  "withheld": 5,
+  "wrong_export": 0,
+  "asked": 28,
+  "rows": [
+    {
+      "name": "licenses",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 49,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "setup_fee",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "two_orders",
+      "seed": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 3,
+      "questions": 2,
+      "status": "review",
+      "tests": 2401,
+      "first": 0,
+      "clarified": 2401,
+      "after": 2401
+    },
+    {
+      "name": "split_bill",
+      "seed": [
+        1,
+        1,
+        2
+      ],
+      "expected": 1,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "unboxed",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 0,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 49,
+      "first": 49,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "packs",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 49,
+      "first": 49,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "elapsed",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 0,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 49,
+      "first": 49,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "gross",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 49,
+      "first": 49,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "remaining",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 0,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "per_unit",
+      "seed": [
+        1,
+        2,
+        1
+      ],
+      "expected": 1,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 0,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "net",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 0,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "transfer",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": -1,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "credit",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 1,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 49,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "area",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 49,
+      "first": 49,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "freight",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "capacity",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 0,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "effort",
+      "seed": [
+        1,
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 343,
+      "first": 343,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "tax_basis",
+      "seed": [
+        1,
+        1,
+        2
+      ],
+      "expected": -1,
+      "choices": 2,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 0,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "surcharge",
+      "seed": [
+        1,
+        1,
+        2
+      ],
+      "expected": 3,
+      "choices": 4,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 49,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "reserve",
+      "seed": [
+        1,
+        2,
+        1
+      ],
+      "expected": -1,
+      "choices": 3,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 0,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "refund",
+      "seed": [
+        1,
+        1,
+        2
+      ],
+      "expected": 3,
+      "choices": 4,
+      "questions": 2,
+      "status": "review",
+      "tests": 343,
+      "first": 0,
+      "clarified": 343,
+      "after": 343
+    },
+    {
+      "name": "round_up",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "choices": 3,
+      "questions": 2,
+      "status": "review",
+      "tests": 49,
+      "first": 0,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "start_index",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "choices": 3,
+      "questions": 1,
+      "status": "needs_clarification",
+      "tests": 49,
+      "first": 49,
+      "clarified": null,
+      "after": null
+    },
+    {
+      "name": "slots",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 1,
+      "questions": 1,
+      "status": "review",
+      "tests": 49,
+      "first": 49,
+      "clarified": 49,
+      "after": 49
+    },
+    {
+      "name": "minimum",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 1,
+      "choices": 1,
+      "questions": 1,
+      "status": "rejected",
+      "tests": 49,
+      "first": 0,
+      "clarified": 0,
+      "after": null
+    },
+    {
+      "name": "tier",
+      "seed": [
+        1,
+        1
+      ],
+      "expected": 0,
+      "choices": 1,
+      "questions": 1,
+      "status": "rejected",
+      "tests": 49,
+      "first": 7,
+      "clarified": 7,
+      "after": null
+    },
+    {
+      "name": "two_fixes",
+      "seed": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": 2,
+      "choices": 3,
+      "questions": 1,
+      "status": "no_match",
+      "tests": 2401,
+      "first": 0,
+      "clarified": null,
+      "after": null
+    },
+    {
+      "name": "cap",
+      "seed": [
+        1,
+        2,
+        1
+      ],
+      "expected": 1,
+      "choices": 2,
+      "questions": 2,
+      "status": "rejected",
+      "tests": 343,
+      "first": 0,
+      "clarified": 0,
+      "after": null
+    }
+  ]
+}
