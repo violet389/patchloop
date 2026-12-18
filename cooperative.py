@@ -43,7 +43,7 @@ def short(result):
     }
 
 
-def solve(root, issue, package, provider=chat, execute=None):
+def solve(root, issue, package, provider=chat, execute=None, *, local=False):
     contract = parse(issue)
     pair = locate(Browser(root).texts, issue, contract)
     if len(pair) != 2:
@@ -89,6 +89,7 @@ def solve(root, issue, package, provider=chat, execute=None):
             ask,
             execute,
             record,
+            local=local,
         )
         trace["experiments"].append(record)
         if script and script not in probes:

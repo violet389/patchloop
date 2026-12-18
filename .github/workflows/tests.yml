@@ -39,3 +39,6 @@ jobs:
           python repair_pair.py examples/paired --issue examples/paired/issue.txt --out runs/paired
           test -s runs/paired/candidate.patch
           git diff --exit-code -- examples/paired
+          docker build -t pl-repro reproduction
+          PATCHLOOP_REPRO_CI=1 python -m pytest -q tests/test_induction.py::test_isolated_cli
+          git diff --exit-code -- examples/paired

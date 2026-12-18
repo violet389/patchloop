@@ -1,16 +1,61 @@
 import ast
 import json
+import os
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 
 import cooperative
 import induction
+import model_repair
 import reproduce
 from blind_batch import select
 from merge_predictions import combine
 from portfolio import digest, freeze
 from probe_audit import checkouts, compare
+
+
+@pytest.mark.skipif(
+    os.getenv("PATCHLOOP_REPRO_CI") != "1", reason="two Docker images required"
+)
+def test_isolated_cli(tmp_path):
+    example = Path("examples/paired")
+    script = "from public import render\nassert render(42, None) == '<span>42</span>'\n"
+    impl = """def render(number, tag=None):
+    if tag is None:
+        return '<span>{}</span>'.format(number)
+    return '<span data-tag="{}">{}</span>'.format(tag, number)
+"""
+    other = "def render(number, tag=None):\n    return _render(number, tag)\n"
+
+    def stub(prompt, context, *args):
+        if "full corrected" in prompt:
+            answer = (
+                impl if "Rewrite only this function in markup.py" in context else other
+            )
+        elif "regression script" in prompt:
+            answer = script
+        else:
+            answer = "Honor absent tags across the public entry and markup."
+        return answer, {"prompt_tokens": 1, "completion_tokens": 1}
+
+    dest = tmp_path / "evidence"
+    report = model_repair.repair(
+        example,
+        (example / "issue.txt").read_text(),
+        "public",
+        dest,
+        paired=True,
+        pytest_gate=True,
+        provider=stub,
+    )
+    assert report["acceptance"] == "accepted"
+    assert report["experiments"][0]["probe_status"] == "repeatable_assertion"
+    assert len(report["pytest"]["fixed"]) == 2
+    assert (dest / "accepted.patch").read_bytes() == (
+        dest / "candidate.patch"
+    ).read_bytes()
 
 
 def project(root):

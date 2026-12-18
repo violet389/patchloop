@@ -99,7 +99,9 @@ def candidates(browser, ranked, description, obs):
     return pool[:14]
 
 
-def solve(root, issue, package, provider=chat, execute=None, browser=None):
+def solve(
+    root, issue, package, provider=chat, execute=None, browser=None, *, local=False
+):
     browser = browser or Browser(root)
     report = {"calls": [], "probes": [], "trials": [], "selected": None}
 
@@ -121,7 +123,13 @@ def solve(root, issue, package, provider=chat, execute=None, browser=None):
     ranked = rerank(browser, issue, browser.search(issue[:12000]))
     seed = window(browser, *ranked[0])
     script = generate(
-        package, description, seed["path"] + "\n" + seed["view"], ask, execute, report
+        package,
+        description,
+        seed["path"] + "\n" + seed["view"],
+        ask,
+        execute,
+        report,
+        local=local,
     )
     obs = report["probes"][-1]["base"] if script else {}
     pool = candidates(browser, ranked, description, obs)
