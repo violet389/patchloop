@@ -48,6 +48,47 @@ def test_model_directed_two_module_repair(tmp_path):
     assert r["prompt_tokens"] == 100 and r["completion_tokens"] == 40
 
 
+def test_retaining_partial_fix_hides_it_and_rechecks_both(tmp_path):
+    model = scripted({"inspect": "tax.py:1"}, patch(A), patch(B))
+    checks = []
+
+    def gate(changed):
+        checks.append(sorted(changed))
+        return {
+            "passed": len(changed) == 2,
+            "fixed": ["price"],
+            "failure": {"failed": ["tax"]},
+        }
+
+    diff, r = repair(
+        program(tmp_path), "api.py:3 price", provider=model, validator=gate
+    )
+    assert checks == [["api.py"], ["api.py", "tax.py"]]
+    assert any(e["tool"] == "retain" for e in r["events"])
+    assert "return calc" not in model.inputs[-1] and "return x*3" in model.inputs[-1]
+    assert diff.count("+++ b/") == 2 and r["edits"] == 2
+
+
+def test_planner_can_follow_two_hops_before_transaction(tmp_path):
+    program(tmp_path)
+    (tmp_path / "tax.py").write_text(
+        "from rules import rate\ndef fee(x):\n    return x*rate()\n"
+    )
+    (tmp_path / "rules.py").write_text("def rate():\n    return 3\n")
+    model = scripted(
+        {"inspect": "tax.py:2"},
+        {"inspect": "rules.py:1"},
+        patch(A, ("rules.py", "return 3", "return 2")),
+    )
+    diff, r = repair(tmp_path, "api.py:3 price", provider=model, hops=3, steps=4)
+    assert [e["file"] for e in r["events"] if e["tool"] == "read"] == [
+        "api.py",
+        "tax.py",
+        "rules.py",
+    ]
+    assert diff.count("+++ b/") == 2 and "callee rate" in model.inputs[1]
+
+
 def test_search_and_retry_without_accepting_partial_fix(tmp_path):
     model = scripted({"search": "fee"}, patch(A), patch(A, B))
 

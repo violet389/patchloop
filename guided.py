@@ -175,9 +175,16 @@ def proposal(browser, windows, edits):
 
 
 def repair(
-    root, issue, browser=None, provider=chat, validator=None, steps=4, budget=1000
+    root,
+    issue,
+    browser=None,
+    provider=chat,
+    validator=None,
+    steps=4,
+    budget=1000,
+    hops=1,
 ):
-    if not 2 <= steps <= 10 or not 100 <= budget <= 6000:
+    if not 2 <= steps <= 10 or not 100 <= budget <= 6000 or not 0 <= hops <= 3:
         raise ValueError("bad limits")
     browser = browser or Browser(root)
     ranked = browser.search(issue[:12000])
@@ -209,15 +216,30 @@ def repair(
     show(*ranked[0], "initial")
     feedback = ""
     seen = set()
+    retained = []
+    progress = set()
+    staged_files = set()
+    # At least two coding turns for normal budgets. Never reopen planning after edits.
+    navigation = min(hops, max(1, steps - 2), max(0, (budget - 80) // 80))
     for turn in range(steps):
         remaining = budget - report["completion_tokens"]
         if remaining < 40:
             break
-        content = render_context(issue, windows)
-        options = destinations(browser, ranked, windows, issue) if turn == 0 else {}
+        active = [w for w in windows if w["path"] not in staged_files]
+        if not active:
+            retained, progress, staged_files = [], set(), set()
+            active = windows
+        content = render_context(issue, active)
+        options = (
+            destinations(browser, ranked, windows, issue) if turn < navigation else {}
+        )
         planning = bool(options)
         if planning:
             prompt = PLANNER
+            if hops > 1:
+                prompt += " Prefer the indexed implementation over a new search. Inspect each relevant callee before editing. Only choose ready if the code for all reported defects has been read."
+                if feedback:
+                    content += "\nLast observation: " + feedback
             content += "\nDestinations:\n" + "\n".join(
                 k + " " + v[2] for k, v in options.items()
             )
@@ -229,7 +251,13 @@ def repair(
             }
             cap = min(remaining, 80)
         else:
+            navigation = 0
             prompt = CODER
+            if retained:
+                prompt += " A partial fix has already passed some public tests. Those files are locked. Fix ONLY the remaining failures in the displayed modules. The engine will combine edits and recheck all tests."
+                content += "\nAlready repaired and locked: " + ", ".join(
+                    sorted(staged_files)
+                )
             content += (
                 "\n"
                 + feedback
@@ -238,7 +266,7 @@ def repair(
             edit = record(
                 file={
                     "type": "string",
-                    "enum": list(dict.fromkeys(w["path"] for w in windows)),
+                    "enum": list(dict.fromkeys(w["path"] for w in active)),
                 },
                 before=STRING,
                 after=STRING,
@@ -288,12 +316,18 @@ def repair(
             if planning:
                 key = obj["inspect"]
                 if key == "ready":
+                    navigation = 0
                     events.append({"tool": "ready"})
                 else:
                     path, line, reason = options[key]
                     show(path, line, reason.split()[0])
                 continue
-            diff, changed = review(root, proposal(browser, windows, obj["edits"]))
+            if not isinstance(obj["edits"], list) or any(
+                e["file"] in staged_files for e in obj["edits"]
+            ):
+                raise ValueError("partial repair is locked")
+            candidate = retained + obj["edits"]
+            diff, changed = review(root, proposal(browser, windows, candidate))
             digest = hashlib.sha256(diff.encode()).hexdigest()
             if digest in seen:
                 raise ValueError("duplicate rejected candidate")
@@ -310,7 +344,33 @@ def repair(
                         verdict.get("failure", "") if isinstance(verdict, dict) else ""
                     )
                     feedback = f"Tests rejected {raw[:600]}. Diagnostic: {str(failure)[:520]}. Retry from original."
-                    if isinstance(failure, dict):
+                    fixed = (
+                        set(verdict.get("fixed", []))
+                        if isinstance(verdict, dict)
+                        else set()
+                    )
+                    if fixed > progress and any(
+                        w["path"] not in changed for w in windows
+                    ):
+                        retained, progress, staged_files = (
+                            candidate,
+                            fixed,
+                            set(changed),
+                        )
+                        events.append(
+                            {
+                                "tool": "retain",
+                                "files": sorted(changed),
+                                "fixed_count": len(fixed),
+                            }
+                        )
+                        feedback = f"Remaining public failures: {str(failure)[:500]}. Repair the remaining behavior."
+                    elif retained and (
+                        not isinstance(failure, dict) or turn + 2 >= steps
+                    ):
+                        retained, progress, staged_files = [], set(), set()
+                        events.append({"tool": "discard"})
+                    if isinstance(failure, dict) and not retained:
                         frames = browser.frames(str(failure.get("tail", "")), changed)
                         if frames and turn + 1 < steps:
                             try:
@@ -321,7 +381,7 @@ def repair(
             report.update(
                 status="regression_passed" if validator else "applicable",
                 files=sorted(changed),
-                edits=len(obj["edits"]),
+                edits=len(candidate),
             )
             return diff, report
         except (
@@ -351,6 +411,13 @@ if __name__ == "__main__":
     cli.add_argument("--validation", type=Path)
     cli.add_argument("--steps", type=int, default=4)
     cli.add_argument("--budget", type=int, default=1000)
+    cli.add_argument(
+        "--hops",
+        type=int,
+        choices=range(4),
+        default=1,
+        help="Max model-directed reads before patching",
+    )
     args = cli.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         root = args.root
@@ -366,7 +433,12 @@ if __name__ == "__main__":
             snapshot(args.root, root)
             gate = docker_gate(root, diagnostics=True, validation=args.validation)
         diff, result = repair(
-            root, args.issue, validator=gate, steps=args.steps, budget=args.budget
+            root,
+            args.issue,
+            validator=gate,
+            steps=args.steps,
+            budget=args.budget,
+            hops=args.hops,
         )
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "proposal.patch").write_bytes(diff.encode())

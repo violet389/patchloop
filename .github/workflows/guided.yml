@@ -5,7 +5,7 @@ on:
       scope:
         description: Run every shard or one two-case smoke test
         type: choice
-        options: [smoke, full, demo]
+        options: [smoke, full, demo, catalog]
         default: smoke
 permissions:
   contents: read
@@ -59,6 +59,11 @@ jobs:
           echo
           if [[ "$SCOPE" != full ]]; then
             docker build -t patchloop-test .
+            if [[ "$SCOPE" = catalog ]]; then
+              python guided.py --hops 3 --steps 7 --budget 1800 --validation validation/catalog --root examples/catalog --issue 'In catalog.py both export_record and import_record must normalize the SKU by stripping surrounding whitespace and applying Unicode case folding. The wire format is SKU:name. A name may contain any number of colons, spaces, or be empty. Preserve it verbatim. Reject rows lacking the separator with ValueError.' --output runs/catalog
+              cat runs/catalog/proposal.patch
+              exit 0
+            fi
             python guided.py --steps 6 --budget 1600 --validation validation/orders --root examples/orders --issue 'An order can use every available unit but cannot exceed stock. The line total should charge the unit price for every unit.' --output runs/orders
             cat runs/orders/proposal.patch
             if [[ "$SCOPE" = demo ]]; then exit 0; fi
@@ -72,6 +77,7 @@ jobs:
           name: frozen-predictions-${{ matrix.shard }}
           retention-days: 14
           path: |
+            runs/catalog/
             runs/orders/
             runs/batch/repo.jsonl
             runs/batch/coverage.json
@@ -85,7 +91,7 @@ jobs:
           .venv-eval/bin/python -m pip install -q swebench==5.0.2
           .venv-eval/bin/python official.py --folder runs/batch --workers 2 --timeout 1200 --run "agent-${{ github.run_id }}-$SHARD-${{ github.run_attempt }}"
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.scope != 'demo'
+        if: always() && (inputs.scope == 'full' || inputs.scope == 'smoke')
         with:
           name: autonomous-evidence-${{ matrix.shard }}
           retention-days: 14
