@@ -63,6 +63,29 @@ def project(root):
         (root / name).write_bytes(b"def compute(x):\n    return x\n")
 
 
+def test_public_gate_exposes_redundant_half(tmp_path):
+    project(tmp_path)
+    diff, _ = induction.solve(
+        tmp_path,
+        "fix compute",
+        "sympy",
+        provider([SCRIPT, PLAN, JOINT]),
+        lambda s, d: GREEN if len(d) == 2 else RED,
+    )
+
+    def run_single(changes):
+        return {"existing": "pass", "new": "pass" if "alpha.py" in changes else "fail"}
+
+    scope = model_repair.check_scope(
+        diff,
+        {"alpha.py": "x", "beta.py": "y"},
+        {"existing": "pass", "new": "fail"},
+        run_single,
+    )
+    assert scope["alpha.py"]["status"] == "sufficient"
+    assert scope["beta.py"]["status"] == "insufficient"
+
+
 def provider(items):
     replies = iter(items)
 

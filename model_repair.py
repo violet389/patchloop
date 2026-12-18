@@ -9,12 +9,33 @@ from tempfile import TemporaryDirectory
 
 import cooperative
 import induction
+from ablate_submission import split
 from autonomous import chat
 from changes import source
 from feedback import assess
 from patchloop import snapshot
+from portfolio import digest
 from repair_pair import public_tests
 from transfer import paths
+
+
+def check_scope(diff, changed, before, test):
+    """Report public-test sufficiency without changing the frozen candidate."""
+    results = {}
+    if len(changed) == 2:
+        for section in split(diff):
+            (key,) = paths(section)
+            try:
+                result = assess(before, test({key: changed[key]}))
+            except ValueError:
+                results[key] = {"status": "inconclusive"}
+                continue
+            results[key] = {
+                "sha256": digest(section.encode()),
+                "status": "sufficient" if not result["failing"] else "insufficient",
+                "failing": result["failing"],
+            }
+    return results
 
 
 def repair(
@@ -70,7 +91,20 @@ def repair(
                 accepted = bool(result["fixed"]) and not result["failing"]
                 report["acceptance"] = "accepted" if accepted else "rejected"
                 if accepted:
-                    (out / "accepted.patch").write_bytes(diff.encode())
+                    scope = check_scope(
+                        diff, changed, before, lambda subset: public_tests(base, subset)
+                    )
+                    report["scope"] = scope
+                    sufficient = [
+                        key for key, r in scope.items() if r["status"] == "sufficient"
+                    ]
+                    chosen = diff
+                    if len(sufficient) == 1:
+                        chosen = next(
+                            part for part in split(diff) if sufficient[0] in paths(part)
+                        )
+                    report["accepted_sha256"] = digest(chosen.encode())
+                    (out / "accepted.patch").write_bytes(chosen.encode())
     (out / "report.json").write_bytes(json.dumps(report, indent=2).encode())
     return report
 
