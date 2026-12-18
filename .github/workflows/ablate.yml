@@ -1,0 +1,68 @@
+name: Official leave-one-file-out check
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [verified, paired, holdout]
+        required: true
+      shard:
+        required: true
+        type: number
+      instance:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: patchloop-ablate-${{ inputs.mode }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [0,1]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MODE: ${{ inputs.mode }}
+      SHARD: ${{ inputs.shard }}
+      CASE_ID: ${{ inputs.instance }}
+      SLOT: ${{ matrix.slot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Retrieve outputs of locked generators
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$MODE" in
+            verified) source=50288564228 ;;
+            paired) source=50288915873 ;;
+            holdout) source=50289996838 ;;
+          esac
+          gh run download "$source" -R violet389/patchloop -n "frozen-predictions-$SHARD" -D runs/input
+      - name: Extract unchanged single-module subset
+        run: |
+          python -m pip install -q -r requirements.txt duckdb==1.5.6
+          python ablate_submission.py "$MODE" "$SHARD" "$CASE_ID" "$SLOT"
+      - name: Grade ablation only
+        run: |
+          python -m venv .venv-eval
+          .venv-eval/bin/python -m pip install -q swebench==5.0.2
+          .venv-eval/bin/python official.py --verified --folder runs/batch --timeout 1200 --run "agent-${{ github.run_id }}-$SLOT-${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: side-${{ matrix.slot }}
+          path: |
+            runs/batch
+            patchloop-repo.*.json
+          retention-days: 14
