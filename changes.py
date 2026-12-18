@@ -112,7 +112,7 @@ def unreachable(tree):
     return result
 
 
-def review(root, proposal):
+def review(root, proposal, *, optional_parameter=None):
     """All offsets are against the unmodified base. Reject partial and overlapping transactions."""
     if not 1 <= len(proposal.edits) <= 12:
         raise ValueError("edit budget")
@@ -150,9 +150,29 @@ def review(root, proposal):
                     raise ValueError("overlapping anchors")
                 new = new[:a] + v + new[b:]
                 pos = a
-            if new == old or not compatible(
-                ast.parse(old), ast.parse(new), proposal.rule
-            ):
+            before, after = ast.parse(old), ast.parse(new)
+            if optional_parameter is not None:
+                # Narrow opt-in for issue-requested API migrations. Every
+                # participating module must make exactly the same extension.
+                fn, arg = optional_parameter
+                matches = [
+                    n
+                    for n in ast.walk(after)
+                    if isinstance(n, ast.FunctionDef)
+                    and n.name == fn
+                    and n.args.args
+                    and n.args.args[-1].arg == arg
+                ]
+                if (
+                    len(matches) != 1
+                    or not matches[0].args.defaults
+                    or not isinstance(
+                        default := matches[0].args.defaults.pop(), ast.Constant
+                    )
+                    or default.value is not None
+                ):
+                    raise ValueError("inconsistent optional parameter")
+            if new == old or not compatible(before, after, proposal.rule):
                 raise ValueError("public function contract changed")
             if unreachable(ast.parse(new)) - unreachable(ast.parse(old)):
                 raise ValueError("unreachable statements after terminator")

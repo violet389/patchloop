@@ -60,12 +60,12 @@ def select(sources, expected, shard, out):
             pred = json.loads(line)
             key = pred["instance_id"]
             items[key] = (
-                dict(
-                    source=name,
-                    batch=sha,
-                    risk=risk(pred["model_patch"]),
-                    sha256=by_id[key]["sha256"],
-                ),
+                {
+                    "source": name,
+                    "batch": sha,
+                    "risk": risk(pred["model_patch"]),
+                    "sha256": by_id[key]["sha256"],
+                },
                 pred,
                 by_id[key]["files"],
             )
@@ -73,12 +73,12 @@ def select(sources, expected, shard, out):
     rows, preds = [], []
     for key, base in expected:
         choices = [pool[key] for pool in pools if key in pool]
-        row = dict(
-            id=key,
-            base=base,
-            status="abstained",
-            candidates=[item[0] for item in choices],
-        )
+        row = {
+            "id": key,
+            "base": base,
+            "status": "abstained",
+            "candidates": [item[0] for item in choices],
+        }
         if choices:
             info, pred, files = min(choices, key=lambda item: item[0]["risk"])
             row.update(
