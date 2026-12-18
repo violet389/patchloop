@@ -112,7 +112,7 @@ def unreachable(tree):
     return result
 
 
-def review(root, proposal, *, optional_parameter=None):
+def review(root, proposal, *, optional_parameter=None, appended_parameter=None):
     """All offsets are against the unmodified base. Reject partial and overlapping transactions."""
     if not 1 <= len(proposal.edits) <= 12:
         raise ValueError("edit budget")
@@ -151,6 +151,28 @@ def review(root, proposal, *, optional_parameter=None):
                 new = new[:a] + v + new[b:]
                 pos = a
             before, after = ast.parse(old), ast.parse(new)
+            if appended_parameter:
+                if optional_parameter or len(grouped) != 1:
+                    raise ValueError("only one signature extension allowed")
+                fn, arg = appended_parameter
+                selected = [
+                    n
+                    for n in ast.walk(after)
+                    if isinstance(n, ast.FunctionDef) and n.name == fn
+                ]
+                if (
+                    len(selected) != 1
+                    or not selected[0].args.args
+                    or selected[0].args.vararg
+                ):
+                    raise ValueError("ambiguous signature")
+                args = selected[0].args
+                if (
+                    args.args.pop().arg != arg
+                    or not args.defaults
+                    or ast.unparse(args.defaults.pop()) != "None"
+                ):
+                    raise ValueError("expected new trailing optional parameter")
             if optional_parameter is not None:
                 # Narrow opt-in for issue-requested API migrations. Every
                 # participating module must make exactly the same extension.
