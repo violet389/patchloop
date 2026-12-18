@@ -1,5 +1,6 @@
 {
   "dataset": "SWE-bench/SWE-bench_Verified",
+  "mode": "linked",
   "protocol": "Diagnostic cohort selected by reference footprint, two existing Python files. Linked exploration. No reference paths or test patches in prompts. Not a full Verified run.",
   "workflow": "https://github.com/violet389/patchloop/actions/runs/50254761659",
   "shards": [

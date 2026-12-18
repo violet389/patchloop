@@ -10,7 +10,8 @@ from lite_report import frozen_folder, metrics, read_json, verify_batch
 from verified_pairs import DATASET, PARTS, dataset, footprint, select, tasks
 
 
-def audit(folder, parquet, run):
+def audit(folder, parquet, run, sites=False):
+    mode = "sites" if sites else "linked"
     cases = tasks(parquet)
     if select(parquet) != [r[0] for r in cases]:
         raise ValueError("diagnostic cohort has changed")
@@ -28,9 +29,7 @@ def audit(folder, parquet, run):
             frozen_folder(folder, shard), expected, frames[0] if frames else None
         )
         if any(
-            r.get("mode") != "linked"
-            for r in rows
-            if not r["status"].endswith("_error")
+            r.get("mode") != mode for r in rows if not r["status"].endswith("_error")
         ):
             raise ValueError("different navigation policy")
         shards.append(
@@ -61,6 +60,7 @@ def audit(folder, parquet, run):
         )
     return {
         "dataset": DATASET,
+        "mode": mode,
         "protocol": "Diagnostic cohort selected by reference footprint, two existing Python files. Linked exploration. No reference paths or test patches in prompts. Not a full Verified run.",
         "workflow": f"https://github.com/violet389/patchloop/actions/runs/{run}",
         "shards": shards,
@@ -79,8 +79,9 @@ if __name__ == "__main__":
     p.add_argument("--run", required=True, type=int)
     p.add_argument("--data", type=Path, default=Path("runs/verified.parquet"))
     p.add_argument("--out", type=Path, default=Path("runs/paired-summary.json"))
+    p.add_argument("--sites", action="store_true")
     args = p.parse_args()
-    result = audit(args.folder, args.data, args.run)
+    result = audit(args.folder, args.data, args.run, args.sites)
     print(result["overall"])
     args.out.write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf8", newline="\n"

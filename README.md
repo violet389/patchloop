@@ -1,10 +1,31 @@
 # PatchLoop
 
+[分阶段修复器](staged.py) · [评测协议与复现命令](STAGED.md) · [Lite 逐题报告](results/fourth-pass.json) · [Verified 双文件诊断](results/verified-pairs.json)
+
+## 分阶段修复实测
+
+[本轮 Lite 全量运行](https://github.com/violet389/patchloop/actions/runs/50242779403) 使用 Qwen2.5-Coder-7B-Instruct 和 SWE-bench Harness 5.0.2。模型可以沿调用关系追加读取、重写已读函数，依据主补丁修改另一位置。第二阶段静态检查失败时撤回该步骤。生成阶段不使用官方测试反馈。
+
+| Lite 指标 | 上一轮 7B | 本轮 7B |
+| --- | ---: | ---: |
+| 处理题数 | 300 | 300 |
+| 模型主动补查 | 259 | 284 |
+| 主动跨文件读取 | 172 | 259 |
+| 读到目标文件 | 188 | 188 |
+| 合格补丁且完成评分 | 138 | 173 |
+| 修改命中目标文件 | 82 | 99 |
+| 解决题数 | 12 | **15** |
+| 全样本解决率 | 4.0% | **5.0%** |
+
+[逐题对照](results/staged-pairs.json)显示新增解决 7 题，同时有 4 题未保留，净增 3 题。实际提交的 4 份双文件补丁均未通过。[Lite 筛选标准](https://www.swebench.com/lite)排除了参考补丁涉及多个文件的实例。另测 Verified 中 48 道参考补丁修改两个已有 Python 文件的任务，两种配置均解决 1 题，均为单文件修复。当前尚无双文件候选通过这两组官方测试。结果为自行运行，未提交排行榜。
+
+## 早期版本与合成演示
+
 [7B 修复器](guided.py) · [复现指南](GUIDED.md) · [全量逐题报告](results/third-pass.json) · [配对比较](results/guided-pairs.json) · [跨文件演示](results/guided-demos.json)
 
 给定 Python 项目和缺陷描述，PatchLoop 可以查找源文件、沿调用关系定位实现、在多个窗口暂存修改，并在隔离副本中复测。默认不改源仓库。模型连接到本机 llama.cpp，SWE-bench 实验对比了 Qwen2.5-Coder-Instruct 的 1.5B 和 7B 量化版本。
 
-## SWE-bench Lite 7B 全量评测
+## 前两种模型配置的历史对照
 
 [15 组生成与官方工具评分](https://github.com/violet389/patchloop/actions/runs/50230601365) · [本轮固定生成版本](https://github.com/violet389/patchloop/tree/39895a8)
 
