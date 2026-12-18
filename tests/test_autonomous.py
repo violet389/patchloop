@@ -152,6 +152,23 @@ def test_only_offer_untried_alternatives_after_rejection(tmp_path):
     assert "x * y" in diff and r["status"] == "regression_passed"
 
 
+def test_keeps_only_strict_progress_across_different_files(tmp_path):
+    (tmp_path / "one.py").write_bytes(b"def first(x): return x+1\n")
+    (tmp_path / "two.py").write_bytes(b"def second(x): return x+2\n")
+    model = scripted(
+        patch((0, 1, 1, "def first(x): return x+3")),
+        patch((1, 1, 1, "def second(x): return x+4")),
+    )
+
+    def gate(files):
+        return {"passed": len(files) == 2, "fixed": ["first"], "failure": "second"}
+
+    diff, r = solve(tmp_path, "one.py:1", provider=model, validator=gate, compose=True)
+    assert diff.count("+++ b/") == 2 and r["edits"] == 2
+    assert len([e for e in r["events"] if e["tool"] == "retain"]) == 1
+    assert b"x+1" in (tmp_path / "one.py").read_bytes()
+
+
 def test_checkout_rejects_noncommit(tmp_path):
     with pytest.raises(ValueError):
         checkout(tmp_path, "owner/name", "../bad", tmp_path, False)

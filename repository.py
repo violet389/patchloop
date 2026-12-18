@@ -75,6 +75,13 @@ def docker_gate(base, diagnostics=False, validation=None):
             if diagnostics:
                 return {
                     "passed": passed,
+                    "fixed": sorted(set(baseline["failed"]) & set(result["passed_ids"]))
+                    if result["status"] == "fail"
+                    and not result.get("skipped")
+                    and not result["regressions"]
+                    and not result["missing_tests"]
+                    and set(baseline["passed_ids"]).issubset(result["passed_ids"])
+                    else [],
                     "failure": {
                         "status": result["status"],
                         "failed": result["failed"][:4],

@@ -5,11 +5,11 @@ import hashlib
 import io
 import tokenize
 
-from changes import review
+from changes import Proposal, review
 from engine import MUTATIONS
 
 
-def options(browser, visible, tried, compile_edits):
+def options(browser, visible, tried, compile_edits, retained=()):
     """Propose unique token substitutions only in inspected executable statements."""
     menu = []
     for i, w in visible.items():
@@ -44,7 +44,11 @@ def options(browser, visible, tried, compile_edits):
                 item = {"file": i, "start": line, "end": line, "code": code}
                 try:
                     diff, _ = review(
-                        browser.root, compile_edits(browser, visible, [item])
+                        browser.root,
+                        Proposal(
+                            "agent",
+                            retained + compile_edits(browser, visible, [item]).edits,
+                        ),
                     )
                 except (ValueError, TypeError, SyntaxError):
                     continue
