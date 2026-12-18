@@ -96,6 +96,40 @@ def test_native_rejects_unscoped_python_and_binds_across_files(tmp_path):
     assert r["status"] == "applicable" and diff.count("+++ b/") == 2
 
 
+def test_native_focus_excludes_wrappers_and_private_details(tmp_path):
+    answers = iter(
+        [
+            json.dumps({"inspect": "tax.py:1"}),
+            "def fee(x): return x * 2",
+            "def fee(x): return x * 4",
+        ]
+    )
+    inputs = []
+
+    def provider(prompt, content, schema, cap):
+        inputs.append(content)
+        return next(answers), {"completion_tokens": 24, "prompt_tokens": 45}
+
+    def reject(changes):
+        return {
+            "passed": False,
+            "failure": "independent acceptance rejected",
+            "hidden": "PRIVATE",
+        }
+
+    diff, r = repair(
+        program(tmp_path),
+        "api.py:3 price",
+        provider=provider,
+        native=True,
+        validator=reject,
+        steps=3,
+    )
+    assert not diff and "def price" not in inputs[1] and "def price" in inputs[2]
+    assert "PRIVATE" not in str(inputs) + str(r)
+    assert "independent acceptance" in inputs[2]
+
+
 def test_visible_body_anchors_protect_signature_and_docstring(tmp_path):
     (tmp_path / "job.py").write_text('def fee(x):\n    """price"""\n    return x + 1\n')
     browser = Browser(tmp_path)
