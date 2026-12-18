@@ -1,5 +1,9 @@
 # PatchLoop
 
+[从定位到回滚的复现指南](REPRODUCE.md) · [Tree-sitter / AST 索引](code_index.py) · [失败反思](reflection.py) · [六例配对实验](paired-results.json) · [SWE-bench Lite 生成数据](lite-generation.json)
+
+新路径用 Tree-sitter 与 AST 交叉检查 Python 定义，结合堆栈、调用图和 BGE 向量，在给定 Token 预算内挑选完整函数。每轮根据观察结果选择策略。计费案例展示了公开回归通过但独立验收失败后的还原、重规划和复测。六个真实 Requests 案例已生成候选，尚无官方修复率。
+
 [![Tests](https://github.com/violet389/patchloop/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/violet389/patchloop/actions/workflows/tests.yml)
 
 **从一条 Python 故障描述到一份可审查的补丁。** 先复现故障，再定位函数。每次候选修改都从同一份干净快照开始，测试不通过就丢弃。输入目录保持不变。

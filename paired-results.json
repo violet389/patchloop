@@ -1,0 +1,198 @@
+{
+  "full": {
+    "cases": [
+      {
+        "case": "shop",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 68,
+        "completion_tokens": 0
+      },
+      {
+        "case": "inventory",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 217,
+        "completion_tokens": 0
+      },
+      {
+        "case": "cart",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 33,
+        "completion_tokens": 0
+      },
+      {
+        "case": "duration",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 32,
+        "completion_tokens": 0
+      },
+      {
+        "case": "batches",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 27,
+        "completion_tokens": 0
+      },
+      {
+        "case": "billing",
+        "verdict": "solved",
+        "rounds": 2,
+        "context_tokens": 116,
+        "completion_tokens": 0
+      }
+    ],
+    "solved": 6,
+    "mean_rounds": 1.17,
+    "mean_context_tokens": 82.17
+  },
+  "lexical": {
+    "cases": [
+      {
+        "case": "shop",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 68,
+        "completion_tokens": 0
+      },
+      {
+        "case": "inventory",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 217,
+        "completion_tokens": 0
+      },
+      {
+        "case": "cart",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 33,
+        "completion_tokens": 0
+      },
+      {
+        "case": "duration",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 32,
+        "completion_tokens": 0
+      },
+      {
+        "case": "batches",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 27,
+        "completion_tokens": 0
+      },
+      {
+        "case": "billing",
+        "verdict": "solved",
+        "rounds": 2,
+        "context_tokens": 116,
+        "completion_tokens": 0
+      }
+    ],
+    "solved": 6,
+    "mean_rounds": 1.17,
+    "mean_context_tokens": 82.17
+  },
+  "single": {
+    "cases": [
+      {
+        "case": "shop",
+        "verdict": "exhausted",
+        "rounds": 3,
+        "context_tokens": 204,
+        "completion_tokens": 0
+      },
+      {
+        "case": "inventory",
+        "verdict": "exhausted",
+        "rounds": 3,
+        "context_tokens": 651,
+        "completion_tokens": 0
+      },
+      {
+        "case": "cart",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 33,
+        "completion_tokens": 0
+      },
+      {
+        "case": "duration",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 32,
+        "completion_tokens": 0
+      },
+      {
+        "case": "batches",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 27,
+        "completion_tokens": 0
+      },
+      {
+        "case": "billing",
+        "verdict": "solved",
+        "rounds": 2,
+        "context_tokens": 116,
+        "completion_tokens": 0
+      }
+    ],
+    "solved": 4,
+    "mean_rounds": 1.83,
+    "mean_context_tokens": 177.17
+  },
+  "no_reflection": {
+    "cases": [
+      {
+        "case": "shop",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 68,
+        "completion_tokens": 0
+      },
+      {
+        "case": "inventory",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 217,
+        "completion_tokens": 0
+      },
+      {
+        "case": "cart",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 33,
+        "completion_tokens": 0
+      },
+      {
+        "case": "duration",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 32,
+        "completion_tokens": 0
+      },
+      {
+        "case": "batches",
+        "verdict": "solved",
+        "rounds": 1,
+        "context_tokens": 27,
+        "completion_tokens": 0
+      },
+      {
+        "case": "billing",
+        "verdict": "solved",
+        "rounds": 2,
+        "context_tokens": 116,
+        "completion_tokens": 0
+      }
+    ],
+    "solved": 6,
+    "mean_rounds": 1.17,
+    "mean_context_tokens": 82.17
+  }
+}

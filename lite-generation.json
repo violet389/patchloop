@@ -1,0 +1,42 @@
+{
+  "full": {
+    "n": 6,
+    "applicable": 6,
+    "resolved": null,
+    "resolution_rate": null,
+    "mean_rounds_on_resolved": null,
+    "mean_generation_rounds": 1,
+    "mean_context_tokens": 1581,
+    "llm_tokens": 0
+  },
+  "lexical": {
+    "n": 6,
+    "applicable": 6,
+    "resolved": null,
+    "resolution_rate": null,
+    "mean_rounds_on_resolved": null,
+    "mean_generation_rounds": 1,
+    "mean_context_tokens": 1708.6666666666667,
+    "llm_tokens": 0
+  },
+  "single": {
+    "n": 6,
+    "applicable": 6,
+    "resolved": null,
+    "resolution_rate": null,
+    "mean_rounds_on_resolved": null,
+    "mean_generation_rounds": 1,
+    "mean_context_tokens": 1581,
+    "llm_tokens": 0
+  },
+  "no_reflection": {
+    "n": 6,
+    "applicable": 6,
+    "resolved": null,
+    "resolution_rate": null,
+    "mean_rounds_on_resolved": null,
+    "mean_generation_rounds": 1,
+    "mean_context_tokens": 1581,
+    "llm_tokens": 0
+  }
+}

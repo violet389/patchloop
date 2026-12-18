@@ -1,0 +1,54 @@
+{
+  "full": {
+    "cases": {
+      "psf__requests-1963": true,
+      "psf__requests-2148": true,
+      "psf__requests-2317": false,
+      "psf__requests-2674": false,
+      "psf__requests-3362": false,
+      "psf__requests-863": false
+    },
+    "changed_file_overlap": 2,
+    "prediction_sha256": "48d629c57f1f722fbde2cf2291a943b26b1f1f5a6b283492fe707a9fdf477724",
+    "total": 6
+  },
+  "lexical": {
+    "cases": {
+      "psf__requests-1963": true,
+      "psf__requests-2148": true,
+      "psf__requests-2317": false,
+      "psf__requests-2674": false,
+      "psf__requests-3362": false,
+      "psf__requests-863": false
+    },
+    "changed_file_overlap": 2,
+    "prediction_sha256": "61ccea286f8bbc356df126bbea312c508b843432f5952f3d66c63f86ff4dcff8",
+    "total": 6
+  },
+  "no_reflection": {
+    "cases": {
+      "psf__requests-1963": true,
+      "psf__requests-2148": true,
+      "psf__requests-2317": false,
+      "psf__requests-2674": false,
+      "psf__requests-3362": false,
+      "psf__requests-863": false
+    },
+    "changed_file_overlap": 2,
+    "prediction_sha256": "2cfce1456558cfb9aecf66c9f03e22afc8fa5e38308d2554e047d9680c086def",
+    "total": 6
+  },
+  "single": {
+    "cases": {
+      "psf__requests-1963": true,
+      "psf__requests-2148": true,
+      "psf__requests-2317": false,
+      "psf__requests-2674": false,
+      "psf__requests-3362": false,
+      "psf__requests-863": false
+    },
+    "changed_file_overlap": 2,
+    "prediction_sha256": "e43402ca04c54dbe5fcd7af805c9c3e5927440bf8fdd4f035950f3dfe25f937c",
+    "total": 6
+  }
+}

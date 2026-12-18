@@ -1,0 +1,5 @@
+tree-sitter==0.25.2
+tree-sitter-python==0.25.0
+tokenizers>=0.20,<1
+numpy>=1.25,<3
+onnxruntime>=1.18,<2

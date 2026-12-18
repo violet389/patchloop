@@ -56,6 +56,9 @@ def choose(spans, issue, history, has_standard, has_examples, llm, left, limit):
                     if s.name == history[-1].get("target") and f"focus:{i}" in options:
                         action = f"focus:{i}"
                         break
+        lesson = history[-1].get("reflection") if history else None
+        if lesson and lesson["next"] in options:
+            action = lesson["next"]
         return dict(result, action=action)
     payload = {
         "issue": issue[:1200],
@@ -65,6 +68,11 @@ def choose(spans, issue, history, has_standard, has_examples, llm, left, limit):
             for i, s in enumerate(spans)
         ],
         "signal": signal,
+        "lesson": {
+            k: v
+            for k, v in (history[-1].get("reflection", {}) if history else {}).items()
+            if k in ("cause", "next", "target")
+        },
         "previous": [
             {
                 "strategy": h["plan"]["action"],

@@ -1,0 +1,2 @@
+-r requirements-index.txt
+duckdb==1.5.6

@@ -13,6 +13,7 @@ import httpx
 from langgraph.graph import END, START, StateGraph
 
 import planner
+import reflection
 import probe as static_probe
 import team as panel
 import validation_gate as gate
@@ -42,6 +43,7 @@ class State(TypedDict, total=False):
     locations: list
     links: list
     pending: dict
+    context_report: dict
 
 
 def snapshot(src, dest):
@@ -96,7 +98,16 @@ def repair(
     probe=False,
     expand=False,
     plan=False,
+    encoder=None,
+    code_tokens=2048,
+    hybrid=True,
+    reflexion=True,
+    single_vote=False,
 ):
+    if single_vote and (not plan or llm):
+        raise ValueError("single-vote control requires offline team planning")
+    if code_tokens < 1:
+        raise ValueError("invalid code token budget")
     if plan and (not team or expand or probe):
         raise ValueError("Use --plan with --team and without fixed --expand or --probe")
     if llm and expand and not team:
@@ -137,6 +148,12 @@ def repair(
             if memory:
                 key = task_id(validation, key)
         hint = preferences(memory, key)
+        rejected = reflection.recalled(memory, key) if reflexion and plan else set()
+        code_index = None
+        if encoder:
+            from code_index import Index
+
+            code_index = Index(base, encoder)
 
         def baseline(state):
             nonlocal reference
@@ -156,9 +173,11 @@ def repair(
 
         def locate(state):
             signal = issue + "\n" + state["baseline"]["log"]
-            if state["history"]:
+            if reflexion and state["history"]:
                 signal += "\n" + state["history"][-1].get("log", "")
             symbol = state["history"][-1].get("symbol") if state["history"] else None
+            if code_index:
+                return code_index.select(signal, code_tokens, symbol, hybrid)
             return locate_functions(base, signal, symbol)
 
         def attempt(state):
@@ -172,6 +191,13 @@ def repair(
             used = {h.get("diff") for h in history}
             trial = root / str(len(history))
             entry = {"round": len(history) + 1, "targets": [s.name for s in spans]}
+            if state.get("context_report"):
+                entry["context"] = state["context_report"]
+            if plan:
+                entry["roles"] = ["Planner"]
+                entry["observation"] = (
+                    planner.observe(history) if reflexion else "initial"
+                )
 
             def finish(status, verdict="retry", **details):
                 entry.update(status=status, **details)
@@ -193,7 +219,7 @@ def repair(
                     return panel.shortlist(
                         spans,
                         stream,
-                        {h.get("edit") for h in history}.union(blocked),
+                        {h.get("edit") for h in history}.union(blocked, rejected),
                     )
 
                 actions, menu = shortlist(expand)
@@ -209,7 +235,7 @@ def repair(
                     decision = planner.choose(
                         spans,
                         issue,
-                        history,
+                        history if reflexion else [],
                         bool(menu),
                         bool(available_probes[1]),
                         llm,
@@ -260,9 +286,28 @@ def repair(
                         menu = ranked
                     entry["probe"] = evidence
                 cached = edit_key(spans, actions[menu[0]["pick"]]) == hint
-                pick, details = panel.decide(
-                    menu, issue, state, context_bytes, left, llm, cached
-                )
+                # Neither coders nor the reviewer receive the filesystem or acceptance results.
+                view = {
+                    "baseline": {"log": state["baseline"]["log"][-700:]},
+                    "history": [{"feedback": history[-1].get("feedback", "")}]
+                    if history and reflexion
+                    else [],
+                }
+                if single_vote:
+                    pick = menu[0]["pick"]
+                    details = {
+                        "usage": {"completion_tokens": 0},
+                        "input_bytes": 0,
+                        "menu_size": len(menu),
+                    }
+                else:
+                    pick, details = panel.decide(
+                        menu, issue, view, context_bytes, left, llm, cached
+                    )
+                if plan:
+                    entry["roles"].extend(
+                        ["Coder"] if single_vote else ["Coder", "Reviewer"]
+                    )
                 if plan:
                     details["usage"]["completion_tokens"] += decision["tokens"]
                     details["input_bytes"] += decision["bytes"]
@@ -371,6 +416,8 @@ def repair(
                 entry["from_memory"] = entry["edit"] == hint
             if time.perf_counter() - started >= max_seconds:
                 return finish("deadline", "deadline")
+            if plan:
+                entry["roles"].append("Tester")
             result = run_tests(trial, docker)
             ok = verify_results(state["baseline"], result)
             entry.update(
@@ -401,6 +448,28 @@ def repair(
                 else state["verdict"]
             )
             entry = {**entry, "feedback": note}
+            if plan:
+                if reflexion:
+                    lesson = reflection.learn(entry)
+                    entry["reflection"] = lesson
+                    if memory and lesson["avoid"]:
+                        reflection.recalled(memory, key, lesson)
+                if state["verdict"] != "solved" and entry.get("diff"):
+                    trial = root / str(entry["round"] - 1)
+                    # Restore the disposable trial from the immutable baseline.
+                    for file in base.rglob("*.py"):
+                        dest = trial / file.relative_to(base)
+                        if not dest.is_file() or dest.is_symlink():
+                            raise ValueError("trial lost a tracked source")
+                        if dest.read_bytes() != file.read_bytes():
+                            shutil.copyfile(file, dest)
+                    entry["rolled_back"] = all(
+                        (trial / file.relative_to(base)).read_bytes()
+                        == file.read_bytes()
+                        for file in base.rglob("*.py")
+                    )
+                    if not entry["rolled_back"]:
+                        raise RuntimeError("snapshot restore failed")
             return {
                 "history": state["history"] + [entry],
                 "pending": {},
@@ -455,6 +524,10 @@ def repair(
             executor="docker" if docker else "trusted-examples",
             issue=issue,
             memory_hit=bool(hint),
+            avoided_edits=len(rejected),
+            code_tokens=sum(
+                e.get("context", {}).get("tokens", 0) for e in result["history"]
+            ),
             completion_tokens=sum(
                 e.get("usage", {}).get("completion_tokens", 0)
                 for e in result["history"]
@@ -509,6 +582,10 @@ def main():
         help="Optional SQLite file for ranking previously successful mutations",
     )
     p.add_argument("--context-bytes", type=int, default=16000)
+    p.add_argument("--index-dir", type=Path, help="Tree-sitter and BGE context index")
+    p.add_argument("--code-tokens", type=int, default=2048)
+    p.add_argument("--lexical", action="store_true")
+    p.add_argument("--no-reflexion", action="store_true")
     p.add_argument(
         "--max-seconds",
         type=float,
@@ -523,9 +600,18 @@ def main():
     if args.probe and not args.team:
         p.error("--probe requires --team")
     issue = args.issue or (args.project / "issue.txt").read_text(encoding="utf-8")
+    encoder = None
+    if args.index_dir:
+        from code_index import Encoder
+
+        encoder = Encoder(args.index_dir)
     result = repair(
         args.project,
-        issue,
+        encoder=encoder,
+        hybrid=not args.lexical,
+        code_tokens=args.code_tokens,
+        reflexion=not args.no_reflexion,
+        issue=issue,
         attempts=args.attempts,
         docker=not args.local_demo,
         llm=args.llm,
