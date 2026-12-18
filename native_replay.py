@@ -7,6 +7,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import httpx
+
 from autonomous import chat
 from changes import Proposal, review
 from cooperative import function_edit
@@ -164,8 +166,19 @@ def main(slot):
         root = Path(tmp)
         checkout(data, repo, sha, root, True)
         root.chmod(0o755)
-        diff, log = attempt(root, issue, trace, repo.split("/")[-1])
+        try:
+            diff, log = attempt(root, issue, trace, repo.split("/")[-1])
+        except httpx.TimeoutException as exc:
+            diff = ""
+            log = {
+                "probes": [trace["probes"][-1]],
+                "selected": None,
+                "error": type(exc).__name__,
+                "trials": [],
+            }
     row = {"id": key, "base": sha, "status": "abstained", "trace": log}
+    if log.get("error"):
+        row["status"] = "inference_error"
     predictions = []
     if diff:
         row.update(

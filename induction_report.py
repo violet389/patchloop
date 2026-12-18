@@ -276,6 +276,36 @@ def extension(root, data, run_id):
     }
 
 
+def followups(root, blind, paired):
+    recovery = next(row for row in blind if row["status"] == "inference_error")
+    follow = []
+    for path, slot, run_id, src in [
+        ("recovery", 1, 50294303252, recovery),
+        *(("paired-review", i, 50294376926, r) for i, r in enumerate(paired)),
+    ]:
+        folder = root / path
+        rows = verify_grade(
+            frozen_folder(folder, slot),
+            [(src["id"], src["base"])],
+            folder / f"induction-evidence-{slot}",
+            run_id,
+            slot,
+        )
+        record = rows[0]
+        follow.append(
+            {
+                "run": run_id,
+                "id": src["id"],
+                "status": record["status"],
+                "verdict": record.get("verdict", "not_submitted"),
+                "rejections": [
+                    t["reject"] for t in record["trace"]["trials"] if "reject" in t
+                ],
+            }
+        )
+    return follow
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=Path("runs/induced"))
@@ -299,5 +329,6 @@ if __name__ == "__main__":
     ]
     result["retry"] = retries(args.root, args.data, args.verified)
     if args.extension:
+        result["followups"] = followups(args.root, blind, result["paired"]["rows"])
         result["full_lite"] = extension(args.root, args.data, args.extension)
     args.out.write_bytes((json.dumps(result, indent=2) + "\n").encode())

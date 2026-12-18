@@ -54,6 +54,11 @@ def combine(tasks, prior, extra, open_ids, output, native=None, first=None):
         if len(eligible) != 9:
             raise ValueError("different replay cohort")
         for i, base in enumerate(eligible):
+            # The last optional full-function generation timed out in attempt
+            # one. If still absent at freeze, keep the existing bounded result.
+            if i == 8 and not (native / "frozen-predictions-8").exists():
+                print("No native artifact for", base["id"], "keeping the bounded decision")
+                continue
             folder = frozen_folder(native, i)
             key = base["id"]
             records, _ = verify_batch(folder, [(key, base["base"])])
