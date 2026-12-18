@@ -1,16 +1,41 @@
+import json
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 from uuid import uuid4
 
+# Pytest's human summary may truncate long names and split parameter IDs at " - ".
+# Collect node IDs before formatting, including skips and fixture failures.
+PROBE = """
+import json, sys, pytest
+class Recorder:
+    def __init__(self):
+        self.passed, self.failed = [], []
+        self.skipped = self.error = False
+    def pytest_runtest_logreport(self, report):
+        if report.skipped or hasattr(report, "wasxfail"):
+            self.skipped = True
+        elif report.when != "call":
+            if report.failed:
+                self.error = True
+        elif report.passed:
+            self.passed.append(report.nodeid)
+        elif report.failed:
+            self.failed.append(report.nodeid)
+recorder = Recorder()
+code = pytest.main(sys.argv[1:], plugins=[recorder])
+print()
+print("PATCHLOOP_RESULTS " + json.dumps(vars(recorder), ensure_ascii=True))
+sys.exit(int(code))
+"""
+
 
 def run_tests(path: Path, docker: bool, timeout=45, *, suite=None):
     cmd = [
         "python",
-        "-m",
-        "pytest",
+        "-c",
+        PROBE,
         "-q",
         "-rA",
         "--color=no",
@@ -95,13 +120,22 @@ def run_tests(path: Path, docker: bool, timeout=45, *, suite=None):
             "passed": 0,
             "log": "timeout",
         }
-    log = p.stdout + "\n" + p.stderr
-    # Only consider pytest's final report, not a traceback or captured print output.
-    summary = p.stdout.rsplit("short test summary info", 1)[-1]
-    passed_ids = re.findall(r"^PASSED (.+)$", summary, re.MULTILINE)
-    failed = re.findall(r"^FAILED (.+?)(?: - |$)", summary, re.MULTILINE)
-    count = re.search(r"(\d+) passed", summary)
-    passed = int(count[1]) if count else 0
+    output, marker, payload = p.stdout.rpartition("\nPATCHLOOP_RESULTS ")
+    log = (output if marker else p.stdout) + "\n" + p.stderr
+    try:
+        report = json.loads(payload)
+        if not isinstance(report, dict) or report["error"]:
+            raise ValueError("fixture or recorder failure")
+        passed_ids, failed = report["passed"], report["failed"]
+        skipped = report["skipped"]
+        if not all(
+            isinstance(ids, list) and all(isinstance(i, str) for i in ids)
+            for ids in (passed_ids, failed)
+        ):
+            raise ValueError("invalid node IDs")
+    except (KeyError, ValueError):
+        passed_ids, failed, skipped = [], [], False
+    passed = len(passed_ids)
     status = (
         "pass"
         if p.returncode == 0 and passed
@@ -114,12 +148,6 @@ def run_tests(path: Path, docker: bool, timeout=45, *, suite=None):
         "failed": failed,
         "passed_ids": passed_ids,
         "passed": passed,
-        "skipped": bool(
-            re.search(
-                r"^SKIPPED |^XFAIL |^XPASS |\d+ (?:skipped|xfailed|xpassed)",
-                summary,
-                re.MULTILINE,
-            )
-        ),
+        "skipped": skipped,
         "log": log[-2500:].replace(str(path), "<work>"),
     }
