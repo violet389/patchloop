@@ -1,6 +1,23 @@
 # PatchLoop
 
-## 双文件修复与全量复评
+## 模型自主复现与修复
+
+[使用说明与评测方法](INDUCTION.md) · [逐题报告](results/induction.json) · [Lite 全量复评](https://github.com/violet389/patchloop/actions/runs/50298056389) · [SymPy 复现脚本和补丁](results/replay-case.json)
+
+PatchLoop 让 Qwen2.5-Coder-7B 自己编写 Python 复现脚本，在隔离容器中运行，再根据失败信息改写函数。跨文件模式先制定共同计划，再分别生成两个函数。工具负责定位、限制编辑范围、检查兼容性和尝试移除多余改动。
+
+- **SWE-bench Lite 从 17/300 提升到 18/300（6.00%）**。沿用 220 份原补丁，在原弃答题中新增 13 份，全部用官方 Harness 重新判定。67 道弃答计入分母。该集合经过多轮开发，未提交排行榜。
+- **SWE-bench Verified 新抽样 80 题，解决 3 题**。两批次分别为 3/60 与 0/20。冻结预测后，11 道题的模型测试可稳定区分原始代码与参考修复。两份双文件补丁通过，但分别撤去第二个文件后仍通过，尚未证明两处改动都必要。
+
+有 Docker 和 Git 时，可在根目录重放 [SymPy 修复](https://github.com/violet389/patchloop/actions/runs/50299949815)，无需模型或 API 密钥。
+
+```bash
+python -m pip install -r requirements.txt
+docker build -t pl-repro reproduction
+python replay_case.py
+```
+
+## 历史版本 · 双文件开发题与全量复评
 
 [运行示例](FEEDBACK.md) · [修复入口](repair_pair.py) · [候选组合与回归检查](feedback.py) · [逐题结果与消融记录](results/feedback.json)
 
