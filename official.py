@@ -68,8 +68,6 @@ def grade(folder, run, workers=1):
             str(folder / "repo.jsonl"),
             "--max_workers",
             str(workers),
-            "--cache_level",
-            "none",
             "--timeout",
             "420",
             "--run_id",
