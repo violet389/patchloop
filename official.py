@@ -35,7 +35,7 @@ def summarize(ids, report):
     }
 
 
-def grade(folder, run):
+def grade(folder, run, workers=1):
     raw = (folder / "repo.jsonl").read_bytes()
     manifest = json.loads((folder / "generation.json").read_text(encoding="utf8"))
     if sha256(raw).hexdigest() != manifest["sha256"]:
@@ -67,7 +67,9 @@ def grade(folder, run):
             "--predictions_path",
             str(folder / "repo.jsonl"),
             "--max_workers",
-            "1",
+            str(workers),
+            "--cache_level",
+            "none",
             "--timeout",
             "420",
             "--run_id",
@@ -93,5 +95,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", type=Path, default=Path("runs/repo"))
     parser.add_argument("--run", required=True)
+    parser.add_argument("--workers", type=int, choices=[1, 2], default=1)
     args = parser.parse_args()
-    grade(args.folder, args.run)
+    grade(args.folder, args.run, args.workers)

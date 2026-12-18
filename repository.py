@@ -31,7 +31,7 @@ def locate(index, issue, budget, focused=True):
     return ctx
 
 
-def docker_gate(base):
+def docker_gate(base, diagnostics=False):
     """Only for self-contained pytest projects supported by the local image."""
     import tempfile
 
@@ -49,7 +49,19 @@ def docker_gate(base):
             snapshot(base, trial)
             for name, text in updated.items():
                 (trial / name).write_bytes(text.encode())
-            return verify_results(baseline, run_tests(trial, docker=True))
+            result = run_tests(trial, docker=True)
+            passed = verify_results(baseline, result)
+            if diagnostics:
+                return {
+                    "passed": passed,
+                    "failure": {
+                        "status": result["status"],
+                        "failed": result["failed"][:4],
+                        "missing": result["missing_tests"][:4],
+                        "tail": result["log"][-200:],
+                    },
+                }
+            return passed
 
     return validate
 
