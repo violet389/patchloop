@@ -119,6 +119,14 @@ def generate(folder, out, shard, download, limit=None):
                 rec.update(
                     status=report["status"],
                     actions=[e["tool"] for e in report["events"]],
+                    rejects=[
+                        e["reason"] for e in report["events"] if e["tool"] == "reject"
+                    ],
+                    inspected=list(
+                        dict.fromkeys(
+                            e["file"] for e in report["events"] if e["tool"] == "read"
+                        )
+                    ),
                     input_tokens=report["prompt_tokens"],
                     output_tokens=report["completion_tokens"],
                 )
@@ -132,7 +140,7 @@ def generate(folder, out, shard, download, limit=None):
                             "model_patch": diff,
                         }
                     )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - isolate and count every failed instance
             rec.update(status=stage + "_error", error=type(exc).__name__)
             if isinstance(exc, ValueError) and str(exc) in (
                 "bad checkout",

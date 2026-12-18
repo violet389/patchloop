@@ -61,6 +61,14 @@ jobs:
           if [[ "$SCOPE" = smoke ]]; then flags+=(--limit 2); fi
           python lite_full.py --shard "$SHARD" --download "${flags[@]}"
           sha256sum runs/batch/repo.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-predictions-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/repo.jsonl
+            runs/batch/coverage.json
+            runs/batch/generation.json
       - name: Grade applicable predictions with the official harness
         if: inputs.scope == 'full'
         run: |

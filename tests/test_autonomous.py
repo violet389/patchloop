@@ -1,0 +1,100 @@
+"""Exercise the agent protocol with scripted model decisions and isolated source trees."""
+
+import json
+
+import pytest
+
+from autonomous import solve
+from explorer import Browser
+from lite_full import checkout
+
+
+def scripted(*responses):
+    def provider(prompt, payload, cap):
+        provider.seen.append(payload)
+        return responses[len(provider.seen) - 1], {
+            "completion_tokens": 24,
+            "prompt_tokens": 37,
+        }
+
+    provider.seen = []
+    return provider
+
+
+def patch(*edits):
+    return {
+        "action": "edit",
+        "edits": [
+            {"file": i, "start": a, "end": b, "code": code} for i, a, b, code in edits
+        ],
+    }
+
+
+def test_autonomous_cross_file_after_test_failure(tmp_path):
+    (tmp_path / "api.py").write_bytes(
+        b"from core import tax as adjust\ndef total(x):\n    return adjust(x)+1\n"
+    )
+    (tmp_path / "core.py").write_bytes(b"def tax(x):\n    return x * 4\n")
+    model = scripted(
+        {"action": "follow", "file": 0, "symbol": "adjust"},
+        patch((0, 3, 3, "return adjust(x)")),
+        patch((0, 3, 3, "return adjust(x)"), (1, 2, 2, "return x * 2")),
+    )
+
+    def check(updated):
+        assert b"* 4" in (tmp_path / "core.py").read_bytes()
+        return {"passed": len(updated) == 2, "failure": "tax failed"}
+
+    diff, r = solve(tmp_path, "api.py:3 total", provider=model, validator=check)
+    assert r["files"] == ["api.py", "core.py"] and r["status"] == "regression_passed"
+    assert "tax failed" in model.seen[2]["observation"]["failure"]
+    assert diff.count("+++ b/") == 2 and r["completion_tokens"] == 72
+    assert b"+1" in (tmp_path / "api.py").read_bytes()
+
+
+def test_inspection_and_duplicate_rejection(tmp_path):
+    (tmp_path / "mod.py").write_bytes(
+        b"def reserve(n):\n    return n\n"
+        + b"# comment\n" * 40
+        + b"def fee(n):\n    return n+1\n"
+    )
+    model = scripted(
+        patch((0, 44, 44, "return n")),
+        {"action": "read", "file": 0, "line": 44},
+        patch((0, 44, 44, "return n")),
+        patch((0, 44, 44, "return n")),
+        {"action": "stop"},
+    )
+    tested = []
+    diff, r = solve(
+        tmp_path,
+        "mod.py:2",
+        provider=model,
+        validator=lambda p: tested.append(p) or False,
+    )
+    assert diff == "" and len(tested) == 1
+    assert [e["reason"] for e in r["events"] if e["tool"] == "reject"] == [
+        "read the requested lines first",
+        "duplicate patch",
+    ]
+
+
+def test_search_cannot_choose_arbitrary_paths(tmp_path):
+    (tmp_path / "module.py").write_bytes(b"def handler(): return 1\n")
+    (tmp_path / "test_hidden.py").write_bytes(b"def answer(): pass\n")
+    (tmp_path / ".env").write_bytes(b"unreadable")
+    model = scripted(
+        {"action": "search", "query": "handler"},
+        {"action": "read", "file": -1, "line": 1},
+        {"action": "shell", "cmd": "unreachable"},
+    )
+    diff, r = solve(tmp_path, "handler", provider=model, budget=72)
+    assert not diff and r["completion_tokens"] == 72 and r["ranked"] == ["module.py"]
+    assert "unreadable" not in json.dumps(model.seen)
+    with pytest.raises(ValueError):
+        Browser(tmp_path).read("../module.py", 1)
+
+
+def test_checkout_rejects_noncommit(tmp_path):
+    with pytest.raises(ValueError):
+        checkout(tmp_path, "owner/name", "../bad", tmp_path, False)

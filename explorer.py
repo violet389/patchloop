@@ -9,9 +9,44 @@ from pathlib import Path
 from changes import source
 
 WORD = re.compile(r"[A-Za-z_]\w{2,}", re.ASCII)
-STOP = set(
-    ["the", "and", "for", "not", "that", "you", "with", "from", "this", "have", "when", "are", "was", "has", "but", "can", "use", "using", "should", "would", "could", "does", "into", "there", "been", "will", "any", "def", "self", "return", "true", "false", "none", "try", "import", "class"]
-)
+STOP = {
+    "the",
+    "and",
+    "for",
+    "not",
+    "that",
+    "you",
+    "with",
+    "from",
+    "this",
+    "have",
+    "when",
+    "are",
+    "was",
+    "has",
+    "but",
+    "can",
+    "use",
+    "using",
+    "should",
+    "would",
+    "could",
+    "does",
+    "into",
+    "there",
+    "been",
+    "will",
+    "any",
+    "def",
+    "self",
+    "return",
+    "true",
+    "false",
+    "none",
+    "try",
+    "import",
+    "class",
+}
 
 
 def terms(s):
