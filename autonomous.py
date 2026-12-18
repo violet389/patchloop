@@ -40,7 +40,7 @@ def local_model(prompt, payload, budget):
     return chat(prompt, render(payload), action_schema(payload), budget)
 
 
-def chat(prompt, content, schema, budget):
+def chat(prompt, content, schema, budget, *, temperature=0, seed=42):
     """Fixed loopback address. The endpoint must speak the llama.cpp chat protocol."""
     with httpx.Client(trust_env=False, timeout=360) as client:
         data = (
@@ -55,8 +55,8 @@ def chat(prompt, content, schema, budget):
                             "content": content,
                         },
                     ],
-                    "temperature": 0,
-                    "seed": 42,
+                    "temperature": temperature,
+                    "seed": seed,
                     "max_tokens": budget,
                     "response_format": {
                         "type": "json_object",

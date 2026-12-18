@@ -6,7 +6,7 @@ import pytest
 
 from explorer import Browser
 from guided import functions, locate, repair, rewrites
-from lite_report import guided_counts
+from lite_report import frozen_folder, guided_counts
 
 
 def program(tmp_path):
@@ -176,6 +176,16 @@ def test_malformed_multi_edit_rolls_back(tmp_path, invalid):
         not diff and r["status"] == "abstained" and r["events"][-1]["tool"] == "reject"
     )
     assert "calc(x)+1" in (tmp_path / "api.py").read_text()
+
+
+def test_artifact_directory_must_be_unique(tmp_path):
+    root = tmp_path / "frozen-predictions-3"
+    (root / "batch").mkdir(parents=True)
+    (root / "batch" / "repo.jsonl").touch()
+    assert frozen_folder(tmp_path, 3) == root / "batch"
+    (root / "repo.jsonl").touch()
+    with pytest.raises(ValueError):
+        frozen_folder(tmp_path, 3)
 
 
 def test_read_evidence_must_account_for_every_modified_file():

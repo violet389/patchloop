@@ -419,7 +419,21 @@ def repair(
                     },
                 )
             cap = min(remaining, 512)
-        raw, usage = provider(prompt, content, schema, cap)
+        # Diversify only verified retries. Benchmark generation stays greedy.
+        failed = sum(
+            e["tool"] == "reject" or (e["tool"] == "test" and not e["passed"])
+            for e in events
+        )
+        if validator and not planning and failed and provider is chat:
+            temperature = min(0.6, 0.15 * failed)
+            events.append(
+                {"tool": "retry", "temperature": temperature, "seed": 42 + turn}
+            )
+            raw, usage = provider(
+                prompt, content, schema, cap, temperature=temperature, seed=42 + turn
+            )
+        else:
+            raw, usage = provider(prompt, content, schema, cap)
         tokens = usage["completion_tokens"]
         if type(tokens) != int or not 0 < tokens <= cap:
             raise RuntimeError("invalid model usage")
@@ -556,6 +570,9 @@ def repair(
                 reason += f" {exc.msg} near line {exc.lineno}"
             events.append({"tool": "reject", "reason": reason})
             feedback = f"Rejected: {reason}. Previous output: {raw[:650]}. Correct the error. Use a shorter exact match."
+            if targets and isinstance(exc, SyntaxError):
+                # Send syntax context to the local model only, never to public traces.
+                feedback = f"Rejected by Python: {reason}. Offending line: {str(exc.text)[:200]}. Column {exc.offset}. Use a different, simpler implementation. Check balanced brackets and quotes."
     return "", report
 
 

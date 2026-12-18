@@ -157,6 +157,15 @@ def metrics(rows):
     }
 
 
+def frozen_folder(root, shard):
+    # Actions preserves batch/ when the upload also has optional demo paths.
+    base = root / f"frozen-predictions-{shard}"
+    folders = [p for p in (base, base / "batch") if (p / "repo.jsonl").is_file()]
+    if len(folders) != 1:
+        raise ValueError("missing or ambiguous prediction layout")
+    return folders[0]
+
+
 def audit(root, data, run, replay=None):
     import duckdb
 
@@ -165,7 +174,7 @@ def audit(root, data, run, replay=None):
     shards = []
     for i in range(SHARDS):
         expected = [(k, sha) for k, _, sha, _ in tasks[i::SHARDS]]
-        frozen = root / f"frozen-predictions-{i}"
+        frozen = frozen_folder(root, i)
         results = list((root / f"autonomous-evidence-{i}").rglob("official.json"))
         if replay:
             overlays = list(
