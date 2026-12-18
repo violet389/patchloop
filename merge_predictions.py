@@ -28,7 +28,7 @@ def read(root, tasks, n):
     return rows, predictions
 
 
-def combine(tasks, prior, extra, open_ids, output):
+def combine(tasks, prior, extra, open_ids, output, native=None, first=None):
     original, preds = read(prior, tasks, LITE_SHARDS)
     if (
         sorted(key for key, r in original.items() if r["status"] == "abstained")
@@ -38,6 +38,39 @@ def combine(tasks, prior, extra, open_ids, output):
     new, additions = read(extra, [t for t in tasks if t[0] in open_ids], SHARDS["lite"])
     if set(preds) & set(additions) or set(new) != set(open_ids):
         raise ValueError("would replace a submitted prediction")
+    native_ids = set()
+    if native:
+        initial, retained = read(
+            first, [t for t in tasks if t[0] in open_ids], SHARDS["lite"]
+        )
+        if any(additions.get(k) != p for k, p in retained.items()):
+            raise ValueError("replaced first-round patch")
+        eligible = [
+            r
+            for r in initial.values()
+            if r["status"] == "abstained"
+            and r.get("trace", {}).get("probe_status") == "repeatable_assertion"
+        ]
+        if len(eligible) != 9:
+            raise ValueError("different replay cohort")
+        for i, base in enumerate(eligible):
+            folder = frozen_folder(native, i)
+            key = base["id"]
+            records, _ = verify_batch(folder, [(key, base["base"])])
+            entry = records[0]
+            trace = entry["trace"]
+            if trace["probes"][-1] != base["trace"]["probes"][-1]:
+                raise ValueError("changed reproduction")
+            if entry["status"] != "applicable":
+                continue
+            if not any(
+                t.get("red_green") and t.get("sha256") == entry["sha256"]
+                for t in trace["trials"]
+            ):
+                raise ValueError("missing test gate")
+            native_ids.add(key)
+            additions[key] = json.loads((folder / "repo.jsonl").read_bytes())
+            new[key] = entry
     preds.update(additions)
     rows = {}
     for key, _, sha, _ in tasks:
@@ -46,7 +79,11 @@ def combine(tasks, prior, extra, open_ids, output):
             "id": key,
             "base": sha,
             "status": src["status"],
-            "origin": "generated" if key in new else "retained",
+            "origin": "native"
+            if key in native_ids
+            else "generated"
+            if key in new
+            else "retained",
         }
         if key in preds:
             row.update(sha256=src["sha256"], files=src["files"])
@@ -69,5 +106,7 @@ if __name__ == "__main__":
             Path("runs/extra"),
             json.loads(Path("lite-open.json").read_bytes()),
             Path("runs/combined"),
+            Path("runs/native"),
+            Path("runs/first"),
         )
     )

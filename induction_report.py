@@ -232,7 +232,7 @@ def extension(root, data, run_id):
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)
-        combine(tasks, root / "prior", extra, ids, dest)
+        combine(tasks, root / "prior", extra, ids, dest, root / "native", root / "lite")
         for i in range(LITE_SHARDS):
             batch = frozen_folder(ext / "fixed-lite", i)
             for file in ["repo.jsonl", "coverage.json", "generation.json"]:
@@ -248,7 +248,11 @@ def extension(root, data, run_id):
                 r.setdefault("sha256", None)
                 r.setdefault("files", [])
                 r.setdefault("verdict", "not_submitted")
-                if r["id"] in expanded and r["id"] not in preds:
+                if (
+                    r["origin"] != "native"
+                    and r["id"] in expanded
+                    and r["id"] not in preds
+                ):
                     r["origin"] = "bounded_refill"
             rows.extend(records)
     old_wins = {
@@ -262,8 +266,9 @@ def extension(root, data, run_id):
         "summary": summary,
         "gained": sorted(set(summary["wins"]) - old_wins),
         "lost": sorted(old_wins - set(summary["wins"])),
-        "new_submissions": len(expanded),
-        "bounded_additions": len(expanded) - len(preds),
+        "new_submissions": summary["submitted"] - 220,
+        "bounded_additions": sum(r["origin"] == "bounded_refill" for r in rows),
+        "native_additions": sum(r["origin"] == "native" for r in rows),
         "sources": dict(
             Counter(r["origin"] for r in rows if r["verdict"] == "resolved")
         ),

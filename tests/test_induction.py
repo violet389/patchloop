@@ -9,8 +9,10 @@ import pytest
 import cooperative
 import induction
 import model_repair
+import native_replay
 import reproduce
 from blind_batch import select
+from changes import Edit, Proposal, review
 from merge_predictions import combine
 from portfolio import digest, freeze
 from probe_audit import checkouts, compare
@@ -61,6 +63,62 @@ def test_isolated_cli(tmp_path):
 def project(root):
     for name in ("alpha.py", "beta.py"):
         (root / name).write_bytes(b"def compute(x):\n    return x\n")
+
+
+def test_named_extension_is_opt_in_and_cannot_change_other_arguments(tmp_path):
+    old = "def encode(data):\n    return data\n"
+    (tmp_path / "codec.py").write_bytes(old.encode())
+    fn = ast.parse(old).body[0]
+    allowed = native_replay.extension("Add a codec parameter to package.encode().", fn)
+    assert allowed == ("encode", "codec")
+
+    def edit(args):
+        after = old.replace("encode(data)", f"encode({args})")
+        return Proposal("native", (Edit("codec.py", old, after),))
+
+    review(tmp_path, edit("data, codec=None"), appended_parameter=allowed)
+    for args in [
+        "item, codec=None",
+        "data, other=None",
+        "data, codec=True",
+        "data, codec",
+    ]:
+        with pytest.raises(ValueError):
+            review(tmp_path, edit(args), appended_parameter=allowed)
+    with pytest.raises(ValueError):
+        review(tmp_path, edit("data, codec=None"))
+
+
+def test_native_replay_rejects_unstable_green(tmp_path):
+    project(tmp_path)
+    trace = {
+        "plan": "fix compute",
+        "read": [["alpha.py", 1, 2]],
+        "probes": [{"script": SCRIPT, "sha256": digest(SCRIPT.encode())}],
+    }
+    replies = [
+        '{"index":"0"}',
+        "def compute(x):\n    return x+1\n",
+        "def compute(x):\n    return x+2\n",
+    ]
+    verdicts = iter([RED, GREEN, RED, RED])
+    assert not native_replay.attempt(
+        tmp_path,
+        "compute",
+        trace,
+        "sympy",
+        provider(replies),
+        lambda *args: next(verdicts),
+    )[0]
+    verdicts = iter([RED, GREEN, GREEN])
+    assert native_replay.attempt(
+        tmp_path,
+        "compute",
+        trace,
+        "sympy",
+        provider(replies),
+        lambda *args: next(verdicts),
+    )[0]
 
 
 def test_public_gate_exposes_redundant_half(tmp_path):

@@ -25,6 +25,8 @@ jobs:
           gh run download 50281745612 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/prior
           gh run download 50293377517 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/extra
           gh run download 50294571955 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/extra
+          gh run download 50288582456 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/first
+          gh run download 50295712937 -R violet389/patchloop -p 'frozen-predictions-*' -D runs/native
       - name: Check base revisions and preserve every prior submission
         run: |
           python -m pip install -q -r requirements.txt duckdb==1.5.6
