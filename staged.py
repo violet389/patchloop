@@ -162,9 +162,13 @@ def one_file(browser, w, raw, native):
     return [{"file": w["path"], "before": before, "after": after}]
 
 
-def repair(root, issue, browser=None, provider=chat):
+def repair(root, issue, browser=None, provider=chat, symbols=False):
     browser = browser or Browser(root)
     ranked = browser.search(issue[:12000])
+    if symbols:
+        from symbol_route import rerank
+
+        ranked = rerank(browser, issue, ranked)
     events = []
     report = {
         "status": "abstained",
@@ -435,8 +439,13 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--issue", required=True)
     p.add_argument("--output", type=Path, default=Path("runs/staged"))
+    p.add_argument(
+        "--symbols",
+        action="store_true",
+        help="Prioritize verified definitions of explicitly mentioned APIs",
+    )
     args = p.parse_args()
-    patch, recorded = repair(args.root, args.issue)
+    patch, recorded = repair(args.root, args.issue, symbols=args.symbols)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "proposal.patch").write_bytes(patch.encode())
     (args.output / "trace.json").write_text(

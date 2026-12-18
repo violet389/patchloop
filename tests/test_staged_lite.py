@@ -102,6 +102,17 @@ def test_trace_audit_detects_missing_or_spliced_second_stage(tmp_path):
         stats([row])
 
 
+def test_verified_symbol_routes_do_not_trust_docstrings(tmp_path):
+    from symbol_route import rerank
+
+    (tmp_path / "api.py").write_text('"""\nclass HttpHandler:\n"""\n')
+    (tmp_path / "handler.py").write_text("class HttpHandler:\n    pass\n")
+    b = Browser(tmp_path)
+    old = [("api.py", 1), ("handler.py", 1)]
+    assert rerank(b, "HttpHandler loses headers", old)[0] == ("handler.py", 1)
+    assert rerank(b, "unrelated request", old) == old
+
+
 def test_globals_and_visibility(tmp_path):
     setup(tmp_path)
     assert unresolved("from math import sqrt\ndef f(a): return sqrt(a)+max(0,b)") == {
