@@ -5,7 +5,7 @@ import json
 import pytest
 
 from explorer import Browser
-from guided import functions, locate, python_update, repair, rewrites
+from guided import api_hints, functions, locate, python_update, repair, rewrites
 from lite_report import frozen_folder, guided_counts
 
 
@@ -94,6 +94,12 @@ def test_native_rejects_unscoped_python_and_binds_across_files(tmp_path):
 
     diff, r = repair(tmp_path, "api.py:3 price", provider=provider, native=True)
     assert r["status"] == "applicable" and diff.count("+++ b/") == 2
+
+
+def test_builtin_lookup_matches_compound_names_without_loading_code():
+    hints = api_hints("Find the bit length and count values without importing a module")
+    assert any(h.startswith("int.bit_length ") for h in hints)
+    assert not api_hints("import os and run __do_not_execute__")
 
 
 def test_native_focus_excludes_wrappers_and_private_details(tmp_path):

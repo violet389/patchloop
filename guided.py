@@ -66,6 +66,35 @@ def destinations(browser, ranked, windows, issue):
     return dict(list(targets.items())[:15])
 
 
+def api_hints(issue):
+    """Match terms against runtime docs of fixed builtin types. Never import project code."""
+    words = re.findall(r"[a-z]+", issue[:2400].lower())
+    phrases = {
+        "".join(words[i : i + n])
+        for i in range(len(words))
+        for n in (1, 2, 3)
+        if i + n <= len(words)
+    }
+    normalized = phrases | {
+        w.removesuffix(s) for w in phrases for s in ("ing", "ed", "s")
+    }
+    normalized.update({w[:-1] for w in normalized if len(w) > 4 and w[-1] == w[-2]})
+    found = {}
+    for cls in (str, dict, list, set, int, float, bytes, tuple):
+        for name, member in vars(cls).items():
+            key = name.replace("_", "")
+            if (
+                name.startswith("_")
+                or len(key) < 4
+                or key not in normalized
+                or not callable(member)
+            ):
+                continue
+            doc = (member.__doc__ or "").strip().split("\n")[0]
+            found.setdefault(name, f"{cls.__name__}.{name} — {doc[:150]}")
+    return [found[k] for k in sorted(found, key=lambda k: (-len(k), k))[:6]]
+
+
 def render_context(issue, windows):
     text = issue if len(issue) <= 2400 else issue[:1550] + "\n...\n" + issue[-800:]
     return (
@@ -460,6 +489,18 @@ def repair(
                     if any(e.get("stage") == "independent" for e in events):
                         feedback = "Earlier code passed public tests but failed independent acceptance. Revisit the precise meaning of each requirement. Prefer exact standard library APIs over approximate equivalents. Preserve all data outside the requested transformations. Check exception behavior."
                     content += "\n" + feedback
+                    hints = api_hints(issue)
+                    if hints:
+                        events.append(
+                            {
+                                "tool": "builtin_docs",
+                                "methods": [h.split(" ")[0] for h in hints],
+                            }
+                        )
+                        content += (
+                            "\nPotential Python APIs matching the issue. Use exact language semantics when applicable:\n"
+                            + "\n".join(hints)
+                        )
                     content += (
                         "\nAllowed function names: "
                         + ", ".join(v[2].name for v in targets.values())
