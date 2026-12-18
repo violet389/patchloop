@@ -26,6 +26,7 @@ def read_window(browser, path, line, size=3050):
     window = browser.read(path, loc, 24)
     rows = browser.texts[path].splitlines(keepends=True)
     lo, hi = window["start"] - 1, window["end"]
+    size = max(size, min(4800, len(rows[loc - 1])))
     while hi > lo and len("".join(rows[lo:hi])) > size:
         if loc - 1 - lo > hi - loc:
             lo += 1
@@ -74,6 +75,10 @@ def render_context(issue, windows):
     )
 
 
+class Ambiguous(ValueError):
+    """Refuse to edit a repeated snippet even if a second window looks unique."""
+
+
 def locate(window, before, after):
     """Return exact offsets inside the displayed text. Never guess a non-unique hit."""
     view = window["view"]
@@ -95,7 +100,9 @@ def locate(window, before, after):
                 old = aligned
         if view.startswith(old, start):
             hits.append((start, start + len(old), pad))
-    if len(hits) != 1:
+    if len(hits) > 1:
+        raise Ambiguous("multiple matches in source window")
+    if not hits:
         raise ValueError(
             "before must match once in visible source; copy a unique expression"
         )
@@ -125,6 +132,8 @@ def proposal(browser, windows, edits):
                 continue
             try:
                 a, b, new = locate(w, edit["before"], edit["after"])
+            except Ambiguous:
+                raise
             except ValueError:
                 continue
             offset = sum(
@@ -173,9 +182,12 @@ def repair(
     browser = browser or Browser(root)
     ranked = browser.search(issue[:12000])
     events = []
-    report = dict(
-        status="abstained", events=events, prompt_tokens=0, completion_tokens=0
-    )
+    report = {
+        "status": "abstained",
+        "events": events,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+    }
     if not ranked:
         return "", report
     windows = []
@@ -190,7 +202,9 @@ def repair(
         windows.append(w)
         if len(windows) > 4:
             windows.pop(0)
-        events.append(dict(tool="read", file=path, line=w["line"], source=source))
+        events.append(
+            {"tool": "read", "file": path, "line": w["line"], "source": source}
+        )
 
     show(*ranked[0], "initial")
     feedback = ""
@@ -235,17 +249,16 @@ def repair(
             )
             schema = {"oneOf": [patch, SEARCH]} if turn + 1 < steps else patch
             cap = min(remaining, 512)
-        raw = ""
+        raw, usage = provider(prompt, content, schema, cap)
+        tokens = usage["completion_tokens"]
+        if type(tokens) != int or not 0 < tokens <= cap:
+            raise RuntimeError("invalid model usage")
+        report["completion_tokens"] += tokens
+        report["prompt_tokens"] += int(usage["prompt_tokens"])
         try:
-            raw, usage = provider(prompt, content, schema, cap)
-            tokens = usage["completion_tokens"]
-            if type(tokens) != int or not 0 < tokens <= cap:
-                raise RuntimeError("invalid model usage")
-            report["completion_tokens"] += tokens
-            report["prompt_tokens"] += int(usage["prompt_tokens"])
             obj = json.loads(raw)
             if not isinstance(obj, dict):
-                raise ValueError("invalid JSON action")
+                raise TypeError("invalid JSON action")
             if "search" in obj and turn + 1 < steps:
                 query = obj["search"]
                 if (
@@ -285,13 +298,13 @@ def repair(
             if digest in seen:
                 raise ValueError("duplicate rejected candidate")
             seen.add(digest)
-            events.append(dict(tool="edit", hash=digest, files=sorted(changed)))
+            events.append({"tool": "edit", "hash": digest, "files": sorted(changed)})
             if validator:
                 verdict = validator(changed)
                 ok = verdict is True or (
                     isinstance(verdict, dict) and verdict.get("passed") is True
                 )
-                events.append(dict(tool="test", passed=ok))
+                events.append({"tool": "test", "passed": ok})
                 if not ok:
                     failure = (
                         verdict.get("failure", "") if isinstance(verdict, dict) else ""
@@ -343,8 +356,8 @@ if __name__ == "__main__":
         root = args.root
         gate = None
         if args.verify or args.validation:
-            from repository import docker_gate
             from patchloop import snapshot
+            from repository import docker_gate
             from validation_gate import check_paths
 
             if args.validation:

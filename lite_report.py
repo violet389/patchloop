@@ -67,6 +67,42 @@ def verify_batch(folder, expected, report=None):
     return records, manifest["sha256"]
 
 
+def guided_counts(rows):
+    if not any(r.get("engine") == "guided-7b" for r in rows):
+        return {}
+    result = Counter()
+    for row in rows:
+        if row["status"].endswith("_error"):
+            continue
+        reads = row.get("reads", [])
+        if (
+            not reads
+            or reads[0]["source"] != "initial"
+            or reads[0]["file"] != row["paths"][0]
+        ):
+            raise ValueError("missing initial observation")
+        if (
+            list(dict.fromkeys(e["file"] for e in reads)) != row["inspected"]
+            or len(reads) != row["actions"].count("read")
+            or not set(row.get("files", [])) <= set(row["inspected"])
+            or any(
+                e["source"] not in ("match", "definition", "callee", "search")
+                for e in reads[1:]
+            )
+        ):
+            raise ValueError("inconsistent navigation")
+        for kind in ("match", "definition", "callee", "search"):
+            result["selected_" + kind] += any(e["source"] == kind for e in reads[1:])
+        result["model_read_other_file"] += len(row["inspected"]) > 1
+        result["resolved_after_navigation"] += (
+            len(reads) > 1 and row.get("verdict") == "resolved"
+        )
+        result["multi_file_resolved"] += (
+            len(row.get("files", [])) > 1 and row.get("verdict") == "resolved"
+        )
+    return {"guided": dict(result)}
+
+
 def metrics(rows):
     total = len(rows)
     status = Counter(r["status"] for r in rows)
@@ -75,6 +111,7 @@ def metrics(rows):
     resolved = verdicts["resolved"]
     scored = resolved + verdicts["unresolved"]
     return {
+        **guided_counts(rows),
         "tasks": total,
         "indexed": sum(bool(r.get("paths")) for r in rows),
         "top1": sum(r["first_hit"] == 1 for r in rows),
@@ -172,6 +209,11 @@ def audit(root, data, run, replay=None):
                 "grading_run": read_json(results[0])["run"] if results else None,
             }
         )
+    engines = {
+        r.get("engine", "legacy") for r in rows if not r["status"].endswith("_error")
+    }
+    if len(engines) != 1 or not engines.issubset({"legacy", "guided-7b"}):
+        raise ValueError("mixed or unknown generator")
     # Only now may the scoring stage read reference paths. Never expose reference code.
     ref = {
         k: paths(diff)
@@ -198,7 +240,9 @@ def audit(root, data, run, replay=None):
         r["changed_hit"] = bool(ref[key].intersection(r.get("files", [])))
     return {
         "workflow": f"https://github.com/violet389/patchloop/actions/runs/{run}",
-        "generator": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 600 generated tokens per case",
+        "generator": "Qwen2.5-Coder-7B-Instruct Q4_K_M, CPU llama.cpp b13435, four actions, max 1000 generated tokens per case"
+        if engines == {"guided-7b"}
+        else "Qwen2.5-Coder-1.5B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 600 generated tokens per case",
         "grading": "swebench==5.0.2, non-empty predictions only. Abstentions count as failures in the separate population metric. No leaderboard submission.",
         "overall": metrics(rows),
         "excluding_prior_development_and_pilot": metrics(
