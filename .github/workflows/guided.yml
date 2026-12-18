@@ -59,7 +59,7 @@ jobs:
           echo
           if [[ "$SCOPE" != full ]]; then
             docker build -t patchloop-test .
-            python guided.py --validation validation/orders --root examples/orders --issue 'An order can use every available unit but cannot exceed stock. The line total should charge the unit price for every unit.' --output runs/orders
+            python guided.py --steps 6 --budget 1600 --validation validation/orders --root examples/orders --issue 'An order can use every available unit but cannot exceed stock. The line total should charge the unit price for every unit.' --output runs/orders
             cat runs/orders/proposal.patch
             if [[ "$SCOPE" = demo ]]; then exit 0; fi
           fi

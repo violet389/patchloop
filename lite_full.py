@@ -119,7 +119,9 @@ def generate(folder, out, shard, download, limit=None, guided=False):
                     from guided import repair
 
                     rec["engine"] = "guided-7b"
-                    diff, report = repair(root, issue, browser=browser)
+                    diff, report = repair(
+                        root, issue, browser=browser, steps=3, budget=720
+                    )
                     rec["reads"] = [e for e in report["events"] if e["tool"] == "read"]
                 else:
                     diff, report = solve(

@@ -240,7 +240,7 @@ def audit(root, data, run, replay=None):
         r["changed_hit"] = bool(ref[key].intersection(r.get("files", [])))
     return {
         "workflow": f"https://github.com/violet389/patchloop/actions/runs/{run}",
-        "generator": "Qwen2.5-Coder-7B-Instruct Q4_K_M, CPU llama.cpp b13435, four actions, max 1000 generated tokens per case"
+        "generator": "Qwen2.5-Coder-7B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 720 generated tokens per case"
         if engines == {"guided-7b"}
         else "Qwen2.5-Coder-1.5B-Instruct Q4_K_M, CPU llama.cpp b13435, three actions, max 600 generated tokens per case",
         "grading": "swebench==5.0.2, non-empty predictions only. Abstentions count as failures in the separate population metric. No leaderboard submission.",
