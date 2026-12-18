@@ -1,0 +1,62 @@
+name: Blind portfolio Lite
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: patchloop-portfolio
+  cancel-in-progress: false
+jobs:
+  grade:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    timeout-minutes: 50
+    env:
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Recover original predictions from pinned public generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for item in staged-full:50242779403 guided-full:50230601365; do
+            gh run download "${item#*:}" -R violet389/patchloop -n "frozen-predictions-$SHARD" -D "runs/${item%:*}/frozen-predictions-$SHARD"
+          done
+      - name: Rank without test outcomes
+        run: |
+          python -m pip install -q -r requirements.txt duckdb==1.5.6
+          python portfolio.py "$SHARD"
+          sha256sum runs/batch/repo.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-predictions-${{ matrix.shard }}
+          path: runs/batch
+          retention-days: 14
+      - name: Grade portfolio with official harness
+        run: |
+          python -m venv .venv-eval
+          .venv-eval/bin/python -m pip install -q swebench==5.0.2
+          .venv-eval/bin/python official.py --folder runs/batch --workers 2 --timeout 1200 --run "agent-${{ github.run_id }}-$SHARD-${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-evidence-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/official.json
+            runs/batch/coverage.json
+            patchloop-repo.*.json
