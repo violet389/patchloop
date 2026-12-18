@@ -35,7 +35,50 @@ def summarize(ids, report):
     }
 
 
-def grade(folder, run, workers=1):
+def retry_missing(folder, previous, run):
+    """Retry only cases without a verdict. Retain all previously graded outcomes."""
+    prior = json.loads(previous.read_bytes())
+    raw = (folder / "repo.jsonl").read_bytes()
+    if prior["sha256"] != sha256(raw).hexdigest():
+        raise ValueError("replay mismatch")
+    lines = raw.splitlines(keepends=True)
+    ids = [json.loads(row)["instance_id"] for row in lines]
+    missing = set(prior["unscored"])
+    if not missing or sorted(ids) != sorted(
+        prior["resolved"] + prior["unresolved"] + prior["unscored"]
+    ):
+        raise ValueError("expected complete original report with missing verdicts")
+    subset = folder / "retry"
+    subset.mkdir(exist_ok=False)
+    sub = b"".join(line for line, k in zip(lines, ids) if k in missing)
+    (subset / "repo.jsonl").write_bytes(sub)
+    (subset / "generation.json").write_text(
+        json.dumps(
+            {
+                "sha256": sha256(sub).hexdigest(),
+                "tasks": [{"id": k} for k in ids if k in missing],
+            }
+        )
+    )
+    grade(subset, run + "-retry", timeout=1500)
+    new = json.loads((subset / "official.json").read_bytes())
+    merged = summarize(
+        ids, {k + "_ids": prior[k] + new[k] for k in ("resolved", "unresolved")}
+    )
+    merged.update(
+        sha256=prior["sha256"],
+        run=run,
+        previous=prior["run"],
+        retried=sorted(missing),
+        retry_sha256=new["sha256"],
+    )
+    (folder / "official.json").write_text(
+        json.dumps(merged, indent=2) + "\n", encoding="utf8"
+    )
+    print("MERGED_RESULT " + json.dumps(merged))
+
+
+def grade(folder, run, workers=1, timeout=420):
     raw = (folder / "repo.jsonl").read_bytes()
     manifest = json.loads((folder / "generation.json").read_text(encoding="utf8"))
     if sha256(raw).hexdigest() != manifest["sha256"]:
@@ -69,7 +112,7 @@ def grade(folder, run, workers=1):
             "--max_workers",
             str(workers),
             "--timeout",
-            "420",
+            str(timeout),
             "--run_id",
             run,
             "--instance_ids",
@@ -94,5 +137,9 @@ if __name__ == "__main__":
     parser.add_argument("--folder", type=Path, default=Path("runs/repo"))
     parser.add_argument("--run", required=True)
     parser.add_argument("--workers", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--retry-missing", type=Path)
     args = parser.parse_args()
-    grade(args.folder, args.run, args.workers)
+    if args.retry_missing:
+        retry_missing(args.folder, args.retry_missing, args.run)
+    else:
+        grade(args.folder, args.run, args.workers)

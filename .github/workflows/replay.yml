@@ -1,6 +1,11 @@
 name: Grade frozen autonomous Lite predictions
 on:
   workflow_dispatch:
+    inputs:
+      retry:
+        description: Retry the single missing verdict in the second frozen run
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -15,10 +20,11 @@ jobs:
       fail-fast: false
       max-parallel: 15
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+        shard: ${{ fromJSON(inputs.retry && '[14]' || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]') }}
     timeout-minutes: 50
     env:
       SHARD: ${{ matrix.shard }}
+      SOURCE: ${{ inputs.retry && '50223368723' || '50221767866' }}
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_DISABLE_XET: "1"
       PYTHONUNBUFFERED: "1"
@@ -32,13 +38,19 @@ jobs:
       - name: Recover original predictions from pinned public generation
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download 50221767866 -R violet389/patchloop -n "frozen-predictions-$SHARD" -D runs/batch
+        run: |
+          gh run download "$SOURCE" -R violet389/patchloop -n "frozen-predictions-$SHARD" -D runs/batch
+          if [[ "$SOURCE" = 50223368723 ]]; then
+            gh run download "$SOURCE" -R violet389/patchloop -n "autonomous-evidence-$SHARD" -D runs/original
+          fi
       - name: Validate checksum and run official harness
         run: |
           sha256sum runs/batch/repo.jsonl
           if ! test -s runs/batch/repo.jsonl; then echo 'All cases abstained'; exit 0; fi
           python -m pip install -q swebench==5.0.2
-          python official.py --folder runs/batch --workers 2 --run "agent-50221767866-$SHARD-replay-${{ github.run_id }}-${{ github.run_attempt }}"
+          flags=()
+          if [[ "$SOURCE" = 50223368723 ]]; then flags+=(--retry-missing runs/original/runs/batch/official.json); fi
+          python official.py --folder runs/batch --workers 2 --run "agent-$SOURCE-$SHARD-replay-${{ github.run_id }}-${{ github.run_attempt }}" "${flags[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
