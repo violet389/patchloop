@@ -14,6 +14,36 @@ def checkout(root, files):
     return files
 
 
+def test_empty_mapping_contract_across_inherited_hook(tmp_path):
+    files = checkout(
+        tmp_path,
+        {
+            "base.py": """class Base:
+    def provide(self):
+        raise NotImplementedError
+    def consume(self):
+        key, fields = self.provide()
+        if fields:
+            fields = dict(fields)
+        return fields
+""",
+            "plugin.py": """from base import Base
+class Plugin(Base):
+    def provide(self):
+        fields = {}
+        return 'ok', fields
+""",
+        },
+    )
+    issue = "consume sees empty dict instead of None for fields"
+    c = parse(issue)
+    edits = synthesize(locate(files, issue, c), c, True)
+    diff, _ = validate(tmp_path, edits, c)
+    assert "if fields is not None:" in diff
+    assert "return 'ok', fields or None" in diff
+    assert not parse("consume sees empty dict").nullable
+
+
 def test_cooperative_fix_that_neither_half_can_solve(tmp_path):
     files = checkout(
         tmp_path,

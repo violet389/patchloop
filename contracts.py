@@ -11,6 +11,7 @@ from changes import Edit
 class Contract:
     optional: tuple | None = None
     aliases: tuple = ()
+    nullable: tuple = ()
 
 
 def parse(issue):
@@ -31,6 +32,18 @@ def parse(issue):
     if match:
         a, b, c, d = match.groups()
         return Contract(aliases=((a, c), (b, d)))
+    if "None" in issue and re.search(r"\bempty\b", issue, re.IGNORECASE):
+        return Contract(
+            nullable=tuple(
+                sorted(
+                    set(
+                        re.findall(
+                            r"\b(?:for|variable|parameter|named)\s+([a-z_]\w*)\b", issue
+                        )
+                    )
+                )
+            )
+        )
     return Contract()
 
 
@@ -106,8 +119,8 @@ def locate(texts, issue, contract):
             score = (
                 10 * (path in issue)
                 + len(set(re.findall(r"\w+", path.lower())) & words)
-                + ("os.environ" in block) * 4
-                + ("env" in block) * 2
+                + 4 * any(term in block for term in re.findall(r"\b\w+\.\w+\b", issue))
+                + 2 * len(set(re.findall(r"\b\w+\b", block)) & set(contract.nullable))
             )
             paths.append(
                 (
@@ -224,9 +237,50 @@ def migrate(w, node, aliases, legacy=True):
         return rewrite(w, changes)
 
 
+def nullable_edit(w, node, names):
+    """Explore normalizing empty return slots and guarding only against None."""
+    replacements = []
+    for stmt in node.body:
+        if (
+            isinstance(stmt, ast.If)
+            and isinstance(stmt.test, ast.Name)
+            and stmt.test.id in names
+        ):
+            line = w["view"].splitlines()[stmt.lineno - w["start"]].strip()
+            if line == f"if {stmt.test.id}:":
+                replacements.append(
+                    (stmt.lineno, stmt.lineno, f"if {stmt.test.id} is not None:")
+                )
+        elif isinstance(stmt, ast.Return) and isinstance(stmt.value, ast.Tuple):
+            parts = [ast.unparse(v) for v in stmt.value.elts]
+            for i, v in enumerate(stmt.value.elts):
+                if (
+                    isinstance(v, ast.Name)
+                    and v.id in names
+                    and any(
+                        isinstance(a, ast.Assign)
+                        and isinstance(a.value, (ast.Dict, ast.List))
+                        and any(
+                            isinstance(t, ast.Name) and t.id == v.id for t in a.targets
+                        )
+                        for a in node.body
+                    )
+                ):
+                    parts[i] += " or None"
+            if any(p.endswith(" or None") for p in parts):
+                replacements.append(
+                    (stmt.lineno, stmt.end_lineno, "return " + ", ".join(parts))
+                )
+    if replacements:
+        return rewrite(w, replacements)
+    return None
+
+
 def synthesize(pair, contract, legacy):
     if contract.optional:
         return [optional_edit(w, n, contract.optional[1]) for w, n in pair]
     if contract.aliases:
         return [migrate(w, n, dict(contract.aliases), legacy) for w, n in pair]
+    if contract.nullable:
+        return [nullable_edit(w, n, contract.nullable) for w, n in pair]
     return []
