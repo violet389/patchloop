@@ -143,6 +143,7 @@ def solve(
     local=False,
     bounded=True,
     fixed_probe=None,
+    prior_trace=None,
 ):
     browser = browser or Browser(root)
     report = {"calls": [], "probes": [], "trials": [], "selected": None}
@@ -164,7 +165,22 @@ def solve(
     )
     ranked = rerank(browser, issue, browser.search(issue[:12000]))
     seed = window(browser, *ranked[0])
-    if fixed_probe is None:
+    if prior_trace is not None:
+        report["resume"] = True
+        report["probes"] = prior_trace["probes"]
+        report["probe_status"] = prior_trace["probe_status"]
+        script = None
+        if report["probes"]:
+            probe = report["probes"][-1]
+            if digest(probe["script"].encode()) != probe["sha256"]:
+                raise ValueError("modified prior experiment")
+            if probe["base"]["state"] in {"assertion", "error", "pass"}:
+                script = probe["script"]
+                current = execute(script, {})
+                if fingerprint(current) != fingerprint(probe["base"]):
+                    report["probe_status"] = "environment_changed"
+                    script = None
+    elif fixed_probe is None:
         script = generate(
             package,
             description,
@@ -278,6 +294,11 @@ return transform(value)
         return trial
 
     feedback = ""
+    if prior_trace:
+        feedback = (
+            "\nPrevious rejected edits: "
+            + str([t.get("reject") for t in prior_trace["trials"]])[:260]
+        )
     for turn in (1, 2):
         if bounded:
             grammar, sites = bounded_request(windows)

@@ -120,7 +120,8 @@ def batch(mode, shard, retained=None, recover=None):
                 engine = solve
                 if mode == "paired":
                     from cooperative import solve as engine
-                diff, trace = engine(root, issue, repo.split("/")[-1])
+                opts = {"prior_trace": carry[key].get("trace")} if key in carry else {}
+                diff, trace = engine(root, issue, repo.split("/")[-1], **opts)
                 row["trace"] = trace
                 if diff:
                     predictions.append(
