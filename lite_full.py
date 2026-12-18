@@ -94,10 +94,16 @@ def checkout(folder, repo, sha, root, download):
             target.write_bytes(z.read(item))
 
 
-def generate(folder, out, shard, download, limit=None, guided=False, staged=False):
+def generate(
+    folder, out, shard, download, limit=None, guided=False, staged=False, cohort=None
+):
     if not 0 <= shard < SHARDS:
         raise ValueError("bad shard")
-    tasks = population(folder, download)[shard::SHARDS][:limit]
+    tasks = (
+        population(folder, download)[shard::SHARDS][:limit]
+        if cohort is None
+        else cohort
+    )
     out.mkdir(parents=True, exist_ok=True)
     summary = []
     predictions = []
@@ -119,7 +125,11 @@ def generate(folder, out, shard, download, limit=None, guided=False, staged=Fals
                     from staged import ENGINE, repair
 
                     rec["engine"] = ENGINE
-                    diff, report = repair(root, issue, browser=browser)
+                    if cohort is not None:
+                        rec["mode"] = "linked"
+                    diff, report = repair(
+                        root, issue, browser=browser, linked=cohort is not None
+                    )
                     rec["reads"] = [e for e in report["events"] if e["tool"] == "read"]
                     rec["trace"] = report["events"]
                 elif guided:

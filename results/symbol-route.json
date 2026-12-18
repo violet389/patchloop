@@ -1,0 +1,3065 @@
+{
+  "tasks": 300,
+  "shard_sha256": {
+    "0": "077362740b9f30eb08336d0e5a625438e384d7e4d9ea5950f807e8b1c9b1b65d",
+    "1": "3c80838187592ea085a0453c9c7f81a77ce0258242a34d92af0ad7c17f431011",
+    "2": "473639069a706851df1dd2d1a30841a9e8c254af8237d8cd32748752a0964f21",
+    "3": "8ca2caac44f232bf3227fb91a816a33d3901e82acc650fc7e0b42d0a36261da0",
+    "4": "68147286ea88aa33549993fadf4f23d5e4e80fefbeafa83a5744208b3a4c2be2",
+    "5": "0d75be9608acd58cb31c96d5dbf3914f3c8e0d92c473c735ac9d942efa512704"
+  },
+  "original": {
+    "top1": 150,
+    "top3": 201,
+    "top6": 228,
+    "two_reference_paths_in_six": 0
+  },
+  "symbol": {
+    "top1": 144,
+    "top3": 206,
+    "top6": 231,
+    "two_reference_paths_in_six": 0
+  },
+  "top1_gains": [
+    "django__django-13447",
+    "django__django-13590",
+    "django__django-15320",
+    "django__django-15347",
+    "matplotlib__matplotlib-23299",
+    "mwaskom__seaborn-3010",
+    "psf__requests-863",
+    "pydata__xarray-4094",
+    "pydata__xarray-5131",
+    "pytest-dev__pytest-7373",
+    "scikit-learn__scikit-learn-10949",
+    "scikit-learn__scikit-learn-14092",
+    "scikit-learn__scikit-learn-15535",
+    "sympy__sympy-16988",
+    "sympy__sympy-21614"
+  ],
+  "top1_losses": [
+    "astropy__astropy-14365",
+    "astropy__astropy-6938",
+    "django__django-12747",
+    "django__django-13660",
+    "django__django-13925",
+    "django__django-14017",
+    "matplotlib__matplotlib-23476",
+    "matplotlib__matplotlib-23562",
+    "matplotlib__matplotlib-23563",
+    "matplotlib__matplotlib-25498",
+    "psf__requests-2148",
+    "pytest-dev__pytest-7432",
+    "scikit-learn__scikit-learn-25747",
+    "sympy__sympy-13043",
+    "sympy__sympy-14317",
+    "sympy__sympy-14396",
+    "sympy__sympy-14774",
+    "sympy__sympy-14817",
+    "sympy__sympy-16106",
+    "sympy__sympy-16281",
+    "sympy__sympy-24213"
+  ],
+  "changed_orders": [
+    {
+      "id": "astropy__astropy-12907",
+      "base": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+      "old": [
+        "astropy/modeling/separable.py",
+        "astropy/modeling/powerlaws.py",
+        "astropy/modeling/core.py",
+        "astropy/modeling/functional_models.py",
+        "astropy/modeling/mappings.py",
+        "astropy/modeling/utils.py"
+      ],
+      "new": [
+        "astropy/modeling/separable.py",
+        "astropy/modeling/functional_models.py",
+        "astropy/modeling/powerlaws.py",
+        "astropy/modeling/core.py",
+        "astropy/modeling/mappings.py",
+        "astropy/modeling/utils.py"
+      ]
+    },
+    {
+      "id": "astropy__astropy-14182",
+      "base": "a5917978be39d13cd90b517e1de4e7a539ffaa48",
+      "old": [
+        "astropy/io/ascii/ui.py",
+        "astropy/io/ascii/core.py",
+        "astropy/table/connect.py",
+        "astropy/io/ascii/connect.py",
+        "astropy/io/registry/core.py",
+        "astropy/io/fits/header.py"
+      ],
+      "new": [
+        "astropy/io/ascii/core.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/table/connect.py",
+        "astropy/table/table.py",
+        "astropy/io/ascii/connect.py",
+        "astropy/io/registry/core.py"
+      ]
+    },
+    {
+      "id": "astropy__astropy-14365",
+      "base": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+      "old": [
+        "astropy/io/ascii/qdp.py",
+        "astropy/table/table.py",
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/io/fits/column.py",
+        "astropy/wcs/wcs.py"
+      ],
+      "new": [
+        "astropy/table/table.py",
+        "astropy/io/votable/tree.py",
+        "astropy/io/ascii/qdp.py",
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/io/fits/column.py"
+      ]
+    },
+    {
+      "id": "astropy__astropy-14995",
+      "base": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+      "old": [
+        "astropy/time/core.py",
+        "astropy/table/table.py",
+        "astropy/nddata/compat.py",
+        "astropy/time/formats.py",
+        "astropy/nddata/mixins/ndarithmetic.py",
+        "astropy/nddata/nddata.py"
+      ],
+      "new": [
+        "astropy/nddata/nddata_withmixins.py",
+        "astropy/nddata/mixins/ndarithmetic.py",
+        "astropy/time/core.py",
+        "astropy/table/table.py",
+        "astropy/nddata/compat.py",
+        "astropy/time/formats.py"
+      ]
+    },
+    {
+      "id": "astropy__astropy-6938",
+      "base": "c76af9ed6bb89bfba45b9f5bc1e635188278e2fa",
+      "old": [
+        "astropy/io/fits/fitsrec.py",
+        "astropy/io/fits/util.py",
+        "astropy/io/fits/hdu/table.py",
+        "astropy/io/fits/column.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/base.py"
+      ],
+      "new": [
+        "astropy/io/fits/util.py",
+        "astropy/io/fits/fitsrec.py",
+        "astropy/io/fits/hdu/table.py",
+        "astropy/io/fits/column.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/base.py"
+      ]
+    },
+    {
+      "id": "django__django-11001",
+      "base": "ef082ebb84f00e38af4e8880d04e8365c2766d34",
+      "old": [
+        "django/db/models/expressions.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/base.py",
+        "django/template/defaulttags.py"
+      ],
+      "new": [
+        "django/db/models/expressions.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/base.py",
+        "django/template/defaulttags.py"
+      ]
+    },
+    {
+      "id": "django__django-11133",
+      "base": "879cc3da6249e920b8d54518a0ae06de835d7373",
+      "old": [
+        "django/http/response.py",
+        "django/contrib/contenttypes/management/commands/remove_stale_contenttypes.py",
+        "django/template/response.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/fields.py",
+        "django/contrib/admin/options.py"
+      ],
+      "new": [
+        "django/http/response.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/contenttypes/management/commands/remove_stale_contenttypes.py",
+        "django/template/response.py",
+        "django/forms/fields.py",
+        "django/contrib/admin/options.py"
+      ]
+    },
+    {
+      "id": "django__django-11283",
+      "base": "08a4ee06510ae45562c228eefbdcaac84bd38c7a",
+      "old": [
+        "django/db/models/base.py",
+        "django/db/models/query.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/sql/query.py"
+      ],
+      "new": [
+        "django/db/models/base.py",
+        "django/db/models/query.py",
+        "django/db/utils.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/auth/models.py"
+      ]
+    },
+    {
+      "id": "django__django-11564",
+      "base": "580e644f24f1c5ae5b94784fb73a9953a178fd26",
+      "old": [
+        "django/templatetags/static.py",
+        "django/template/defaulttags.py",
+        "django/contrib/staticfiles/storage.py",
+        "django/conf/global_settings.py",
+        "django/template/context_processors.py",
+        "django/core/files/storage.py"
+      ],
+      "new": [
+        "django/contrib/staticfiles/storage.py",
+        "django/core/files/storage.py",
+        "django/templatetags/static.py",
+        "django/template/defaulttags.py",
+        "django/conf/global_settings.py",
+        "django/template/context_processors.py"
+      ]
+    },
+    {
+      "id": "django__django-11620",
+      "base": "514efa3129792ec2abb2444f3e7aeb3f21a38386",
+      "old": [
+        "django/http/response.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/fields.py",
+        "django/forms/models.py",
+        "django/template/defaulttags.py",
+        "django/contrib/staticfiles/storage.py"
+      ],
+      "new": [
+        "django/http/response.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/fields.py",
+        "django/shortcuts.py",
+        "django/forms/models.py",
+        "django/template/defaulttags.py"
+      ]
+    },
+    {
+      "id": "django__django-12113",
+      "base": "62254c5202e80a68f4fe6572a2be46a3d953de1a",
+      "old": [
+        "django/contrib/auth/models.py",
+        "django/db/models/base.py",
+        "django/db/utils.py",
+        "django/db/backends/utils.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "new": [
+        "django/contrib/auth/models.py",
+        "django/db/utils.py",
+        "django/db/models/base.py",
+        "django/db/backends/utils.py",
+        "django/db/models/manager.py",
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "id": "django__django-12125",
+      "base": "89d41cba392b759732ba9f1db4ff29ed47da6a56",
+      "old": [
+        "django/contrib/admin/sites.py",
+        "django/utils/functional.py",
+        "django/db/models/fields/files.py",
+        "django/db/models/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/sql/query.py"
+      ],
+      "new": [
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/sites.py",
+        "django/utils/functional.py",
+        "django/db/models/fields/files.py",
+        "django/db/models/base.py",
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "id": "django__django-12286",
+      "base": "979f61abd322507aafced9627702362e541ec34e",
+      "old": [
+        "django/utils/translation/trans_real.py",
+        "django/templatetags/i18n.py",
+        "django/core/management/base.py",
+        "django/core/checks/translation.py",
+        "django/db/models/base.py",
+        "django/template/base.py"
+      ],
+      "new": [
+        "django/core/management/base.py",
+        "django/utils/translation/trans_real.py",
+        "django/templatetags/i18n.py",
+        "django/core/checks/translation.py",
+        "django/db/models/base.py",
+        "django/template/base.py"
+      ]
+    },
+    {
+      "id": "django__django-12308",
+      "base": "2e0f04507b17362239ba49830d26fec504d46978",
+      "old": [
+        "django/forms/fields.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/utils.py",
+        "django/forms/models.py",
+        "django/contrib/admin/models.py",
+        "django/contrib/admin/views/main.py"
+      ],
+      "new": [
+        "django/forms/fields.py",
+        "django/contrib/admin/utils.py",
+        "django/contrib/admin/options.py",
+        "django/forms/models.py",
+        "django/contrib/admin/models.py",
+        "django/contrib/admin/views/main.py"
+      ]
+    },
+    {
+      "id": "django__django-12453",
+      "base": "b330b918e979ea39a21d47b61172d112caf432c3",
+      "old": [
+        "django/db/backends/base/creation.py",
+        "django/db/models/base.py",
+        "django/core/management/commands/loaddata.py",
+        "django/db/models/query.py",
+        "django/db/backends/base/base.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "new": [
+        "django/db/backends/base/creation.py",
+        "django/db/models/base.py",
+        "django/core/management/commands/loaddata.py",
+        "django/core/serializers/__init__.py",
+        "django/db/models/query.py",
+        "django/db/backends/base/base.py"
+      ]
+    },
+    {
+      "id": "django__django-12589",
+      "base": "895f28f9cbed817c00ab68770433170d83132d90",
+      "old": [
+        "django/db/models/expressions.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/gis/gdal/field.py",
+        "django/db/models/sql/query.py",
+        "django/db/backends/oracle/introspection.py"
+      ],
+      "new": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/expressions.py",
+        "django/contrib/auth/models.py",
+        "django/db/utils.py",
+        "django/db/models/aggregates.py"
+      ]
+    },
+    {
+      "id": "django__django-12700",
+      "base": "d51c50d836c5cf8db5566da17963f871be554615",
+      "old": [
+        "django/views/debug.py",
+        "django/template/defaulttags.py",
+        "django/template/base.py",
+        "django/db/models/query.py",
+        "django/template/context_processors.py",
+        "django/db/models/expressions.py"
+      ],
+      "new": [
+        "django/views/debug.py",
+        "django/template/defaulttags.py",
+        "django/template/base.py",
+        "django/template/defaultfilters.py",
+        "django/db/models/query.py",
+        "django/template/context_processors.py"
+      ]
+    },
+    {
+      "id": "django__django-12747",
+      "base": "c86201b6ed4f8256b0a0520c08aa674f623d4127",
+      "old": [
+        "django/db/models/deletion.py",
+        "django/db/models/query.py",
+        "django/db/models/base.py",
+        "django/contrib/sessions/backends/base.py",
+        "django/views/generic/edit.py",
+        "django/db/models/expressions.py"
+      ],
+      "new": [
+        "django/db/models/query.py",
+        "django/db/models/deletion.py",
+        "django/db/models/base.py",
+        "django/contrib/sessions/backends/base.py",
+        "django/views/generic/edit.py",
+        "django/db/models/expressions.py"
+      ]
+    },
+    {
+      "id": "django__django-12856",
+      "base": "8328811f048fed0dd22573224def8c65410c9f2e",
+      "old": [
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/fields/files.py",
+        "django/contrib/contenttypes/fields.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/postgres/fields/array.py"
+      ],
+      "new": [
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/constraints.py",
+        "django/db/models/fields/files.py",
+        "django/contrib/contenttypes/fields.py",
+        "django/db/models/fields/__init__.py"
+      ]
+    },
+    {
+      "id": "django__django-12908",
+      "base": "49ae7ce50a874f8a04cd910882fb9571ff3a0d7a",
+      "old": [
+        "django/db/models/query.py",
+        "django/contrib/admin/filters.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/aggregates.py",
+        "django/db/models/expressions.py"
+      ],
+      "new": [
+        "django/db/models/query.py",
+        "django/db/models/expressions.py",
+        "django/contrib/admin/filters.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/fields.py"
+      ]
+    },
+    {
+      "id": "django__django-13028",
+      "base": "78ad4b4b0201003792bfdbf1a7781cbc9ee03539",
+      "old": [
+        "django/db/models/sql/query.py",
+        "django/db/models/query.py",
+        "django/db/models/manager.py",
+        "django/db/models/expressions.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/options.py"
+      ],
+      "new": [
+        "django/db/models/sql/query.py",
+        "django/db/utils.py",
+        "django/db/models/query.py",
+        "django/db/models/manager.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py"
+      ]
+    },
+    {
+      "id": "django__django-13033",
+      "base": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+      "old": [
+        "django/db/models/sql/query.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/expressions.py",
+        "django/db/backends/oracle/introspection.py",
+        "django/db/models/base.py",
+        "django/db/models/fields/related.py"
+      ],
+      "new": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/expressions.py",
+        "django/db/models/query.py",
+        "django/db/backends/oracle/introspection.py"
+      ]
+    },
+    {
+      "id": "django__django-13158",
+      "base": "7af8f4127397279d19ef7c7899e93018274e2f9b",
+      "old": [
+        "django/db/models/query.py",
+        "django/forms/models.py",
+        "django/db/models/sql/query.py",
+        "django/contrib/admin/options.py",
+        "django/forms/formsets.py",
+        "django/db/models/fields/related.py"
+      ],
+      "new": [
+        "django/db/models/query.py",
+        "django/forms/models.py",
+        "django/contrib/admin/options.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/sql/query.py",
+        "django/forms/formsets.py"
+      ]
+    },
+    {
+      "id": "django__django-13220",
+      "base": "16218c20606d8cd89c5393970c83da04598a3e04",
+      "old": [
+        "django/forms/models.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py",
+        "django/core/management/commands/makemessages.py",
+        "django/contrib/gis/geos/geometry.py",
+        "django/forms/forms.py"
+      ],
+      "new": [
+        "django/forms/models.py",
+        "django/db/models/fields/__init__.py",
+        "django/core/exceptions.py",
+        "django/db/models/base.py",
+        "django/core/management/commands/makemessages.py",
+        "django/contrib/gis/geos/geometry.py"
+      ]
+    },
+    {
+      "id": "django__django-13265",
+      "base": "b2b0711b555fa292751763c2df4fe577c396f265",
+      "old": [
+        "django/db/models/fields/related.py",
+        "django/db/models/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/models.py",
+        "django/db/models/options.py",
+        "django/db/models/fields/files.py"
+      ],
+      "new": [
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/indexes.py",
+        "django/db/models/base.py",
+        "django/forms/fields.py",
+        "django/contrib/admin/models.py"
+      ]
+    },
+    {
+      "id": "django__django-13315",
+      "base": "36bc47069ce071e80c8129500de3b8664d2058a7",
+      "old": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/options.py",
+        "django/db/models/fields/files.py",
+        "django/contrib/postgres/fields/array.py",
+        "django/forms/widgets.py"
+      ],
+      "new": [
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/options.py",
+        "django/db/models/fields/files.py",
+        "django/contrib/postgres/fields/array.py",
+        "django/forms/widgets.py"
+      ]
+    },
+    {
+      "id": "django__django-13321",
+      "base": "35b03788b0607c1f8d2b64e4fa9e1669b0907ea4",
+      "old": [
+        "django/contrib/sessions/backends/base.py",
+        "django/contrib/auth/__init__.py",
+        "django/core/signing.py",
+        "django/contrib/auth/middleware.py",
+        "django/core/handlers/base.py",
+        "django/contrib/sessions/backends/db.py"
+      ],
+      "new": [
+        "django/contrib/sessions/backends/base.py",
+        "django/contrib/auth/__init__.py",
+        "django/core/signing.py",
+        "django/core/handlers/base.py",
+        "django/utils/functional.py",
+        "django/contrib/auth/middleware.py"
+      ]
+    },
+    {
+      "id": "django__django-13401",
+      "base": "453967477e3ddae704cd739eac2449c0e13d464c",
+      "old": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py",
+        "django/db/models/expressions.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/query.py",
+        "django/db/models/fields/files.py"
+      ],
+      "new": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py",
+        "django/db/models/expressions.py",
+        "django/db/models/options.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/query.py"
+      ]
+    },
+    {
+      "id": "django__django-13447",
+      "base": "0456d3e42795481a186db05719300691fe2a1029",
+      "old": [
+        "django/template/context.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py",
+        "django/contrib/admin/sites.py",
+        "django/db/models/query.py",
+        "django/core/serializers/__init__.py"
+      ],
+      "new": [
+        "django/contrib/admin/sites.py",
+        "django/template/context.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py",
+        "django/db/models/query.py",
+        "django/core/serializers/__init__.py"
+      ]
+    },
+    {
+      "id": "django__django-13448",
+      "base": "7b9596b974fb0ad1868b10c8c2174e10b72be403",
+      "old": [
+        "django/db/backends/base/creation.py",
+        "django/core/management/commands/test.py",
+        "django/db/models/query.py",
+        "django/core/management/__init__.py",
+        "django/core/management/base.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "new": [
+        "django/db/backends/base/creation.py",
+        "django/core/management/commands/test.py",
+        "django/core/management/__init__.py",
+        "django/core/management/base.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/backends/utils.py"
+      ]
+    },
+    {
+      "id": "django__django-13551",
+      "base": "7f9e4524d6b23424cf44fbe1bf1f4e70f6bb066e",
+      "old": [
+        "django/contrib/auth/tokens.py",
+        "django/template/defaulttags.py",
+        "django/contrib/auth/models.py",
+        "django/contrib/auth/base_user.py",
+        "django/contrib/auth/forms.py",
+        "django/db/models/base.py"
+      ],
+      "new": [
+        "django/contrib/auth/tokens.py",
+        "django/contrib/auth/base_user.py",
+        "django/template/defaulttags.py",
+        "django/contrib/auth/models.py",
+        "django/contrib/auth/forms.py",
+        "django/db/models/base.py"
+      ]
+    },
+    {
+      "id": "django__django-13590",
+      "base": "755dbf39fcdc491fe9b588358303e259c7750be4",
+      "old": [
+        "django/template/base.py",
+        "django/core/management/base.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/query.py",
+        "django/db/models/base.py",
+        "django/forms/models.py"
+      ],
+      "new": [
+        "django/db/models/sql/query.py",
+        "django/template/base.py",
+        "django/core/management/base.py",
+        "django/db/models/query.py",
+        "django/db/models/base.py",
+        "django/forms/models.py"
+      ]
+    },
+    {
+      "id": "django__django-13660",
+      "base": "50c3ac6fa9b7c8a94a6d1dc87edf775e3bc4d575",
+      "old": [
+        "django/core/management/commands/shell.py",
+        "django/core/management/__init__.py",
+        "django/core/management/base.py",
+        "django/__main__.py",
+        "django/core/management/commands/makemessages.py",
+        "django/contrib/gis/gdal/geometries.py"
+      ],
+      "new": [
+        "django/core/management/__init__.py",
+        "django/core/management/commands/shell.py",
+        "django/core/management/base.py",
+        "django/contrib/gis/db/backends/mysql/operations.py",
+        "django/__main__.py",
+        "django/core/management/commands/makemessages.py"
+      ]
+    },
+    {
+      "id": "django__django-13757",
+      "base": "3f140dde51c0fe6c350acb7727bbe489a99f0632",
+      "old": [
+        "django/db/models/fields/json.py",
+        "django/contrib/postgres/fields/hstore.py",
+        "django/db/models/functions/comparison.py",
+        "django/db/models/query.py",
+        "django/contrib/admin/utils.py",
+        "django/db/backends/oracle/operations.py"
+      ],
+      "new": [
+        "django/db/models/fields/json.py",
+        "django/contrib/postgres/fields/hstore.py",
+        "django/db/models/query.py",
+        "django/contrib/postgres/fields/jsonb.py",
+        "django/db/models/functions/comparison.py",
+        "django/contrib/admin/utils.py"
+      ]
+    },
+    {
+      "id": "django__django-13925",
+      "base": "0c42cdf0d2422f4c080e93594d5d15381d6e955e",
+      "old": [
+        "django/db/models/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/views/main.py",
+        "django/forms/models.py",
+        "django/db/models/query.py",
+        "django/db/models/fields/related.py"
+      ],
+      "new": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py",
+        "django/apps/config.py",
+        "django/contrib/admin/views/main.py",
+        "django/forms/models.py",
+        "django/db/models/query.py"
+      ]
+    },
+    {
+      "id": "django__django-13933",
+      "base": "42e8cf47c7ee2db238bf91197ea398126c546741",
+      "old": [
+        "django/forms/models.py",
+        "django/forms/fields.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py",
+        "django/core/exceptions.py",
+        "django/contrib/admin/filters.py"
+      ],
+      "new": [
+        "django/forms/models.py",
+        "django/forms/fields.py",
+        "django/core/exceptions.py",
+        "django/forms/widgets.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/query.py"
+      ]
+    },
+    {
+      "id": "django__django-13964",
+      "base": "f39634ff229887bf7790c069d0c411b38494ca38",
+      "old": [
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/base.py",
+        "django/forms/models.py",
+        "django/db/backends/base/operations.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/query.py"
+      ],
+      "new": [
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/base.py",
+        "django/db/models/fields/related.py",
+        "django/forms/models.py",
+        "django/db/backends/base/operations.py",
+        "django/db/models/query.py"
+      ]
+    },
+    {
+      "id": "django__django-14017",
+      "base": "466920f6d726eee90d5566e0a9948e92b33a122e",
+      "old": [
+        "django/db/models/query_utils.py",
+        "django/db/models/expressions.py",
+        "django/db/models/query.py",
+        "django/contrib/postgres/search.py",
+        "django/db/models/sql/query.py",
+        "django/contrib/gis/gdal/geometries.py"
+      ],
+      "new": [
+        "django/db/models/expressions.py",
+        "django/db/models/query_utils.py",
+        "django/db/models/query.py",
+        "django/contrib/postgres/search.py",
+        "django/db/models/sql/query.py",
+        "django/contrib/gis/gdal/geometries.py"
+      ]
+    },
+    {
+      "id": "django__django-14238",
+      "base": "30e123ed351317b7527f632b3b7dc4e81e850449",
+      "old": [
+        "django/apps/config.py",
+        "django/db/models/base.py",
+        "django/db/models/options.py",
+        "django/core/management/__init__.py",
+        "django/apps/registry.py",
+        "django/__init__.py"
+      ],
+      "new": [
+        "django/apps/config.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/options.py",
+        "django/core/management/__init__.py",
+        "django/db/models/base.py",
+        "django/apps/registry.py"
+      ]
+    },
+    {
+      "id": "django__django-14382",
+      "base": "29345aecf6e8d53ccb3577a3762bb0c263f7558d",
+      "old": [
+        "django/core/management/templates.py",
+        "django/contrib/admin/templatetags/admin_list.py",
+        "django/core/management/base.py",
+        "django/core/management/__init__.py",
+        "django/core/management/commands/startapp.py",
+        "django/contrib/admin/options.py"
+      ],
+      "new": [
+        "django/core/management/templates.py",
+        "django/core/management/base.py",
+        "django/contrib/admin/templatetags/admin_list.py",
+        "django/core/management/__init__.py",
+        "django/core/management/commands/startapp.py",
+        "django/contrib/admin/options.py"
+      ]
+    },
+    {
+      "id": "django__django-14608",
+      "base": "7f33c1e22dbc34a7afae7967783725b10f1f13b1",
+      "old": [
+        "django/forms/formsets.py",
+        "django/forms/forms.py",
+        "django/contrib/admin/helpers.py",
+        "django/forms/boundfield.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/utils.py"
+      ],
+      "new": [
+        "django/forms/formsets.py",
+        "django/forms/forms.py",
+        "django/contrib/admin/helpers.py",
+        "django/forms/utils.py",
+        "django/forms/boundfield.py",
+        "django/contrib/admin/options.py"
+      ]
+    },
+    {
+      "id": "django__django-14672",
+      "base": "00ea883ef56fb5e092cbe4a6f7ff2e7470886ac4",
+      "old": [
+        "django/db/models/fields/reverse_related.py",
+        "django/db/models/base.py",
+        "django/core/management/base.py",
+        "django/core/management/__init__.py",
+        "django/core/checks/registry.py",
+        "django/core/checks/model_checks.py"
+      ],
+      "new": [
+        "django/db/models/fields/reverse_related.py",
+        "django/db/models/base.py",
+        "django/utils/hashable.py",
+        "django/core/management/__init__.py",
+        "django/core/management/base.py",
+        "django/core/checks/registry.py"
+      ]
+    },
+    {
+      "id": "django__django-14752",
+      "base": "b64db05b9cedd96905d637a2d824cbbf428e40e7",
+      "old": [
+        "django/contrib/admin/views/autocomplete.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/sites.py",
+        "django/views/generic/dates.py",
+        "django/db/models/query.py",
+        "django/contrib/auth/admin.py"
+      ],
+      "new": [
+        "django/contrib/admin/views/autocomplete.py",
+        "django/contrib/admin/options.py",
+        "django/http/response.py",
+        "django/core/exceptions.py",
+        "django/contrib/admin/sites.py",
+        "django/core/paginator.py"
+      ]
+    },
+    {
+      "id": "django__django-14855",
+      "base": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+      "old": [
+        "django/contrib/admin/helpers.py",
+        "django/contrib/admin/models.py",
+        "django/contrib/admin/options.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/widgets.py",
+        "django/template/defaulttags.py"
+      ],
+      "new": [
+        "django/contrib/admin/helpers.py",
+        "django/contrib/admin/models.py",
+        "django/contrib/admin/options.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/widgets.py"
+      ]
+    },
+    {
+      "id": "django__django-14997",
+      "base": "0d4e575c96d408e0efb4dfd0cbfc864219776950",
+      "old": [
+        "django/db/backends/base/schema.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/core/management/commands/migrate.py",
+        "django/core/management/base.py",
+        "django/db/backends/sqlite3/base.py",
+        "django/db/backends/utils.py"
+      ],
+      "new": [
+        "django/db/backends/base/schema.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/backends/utils.py",
+        "django/db/backends/base/base.py",
+        "django/db/models/constraints.py",
+        "django/db/utils.py"
+      ]
+    },
+    {
+      "id": "django__django-15202",
+      "base": "4fd3044ca0135da903a70dfb66992293f529ecf1",
+      "old": [
+        "django/forms/fields.py",
+        "django/core/validators.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/models.py",
+        "django/db/models/base.py",
+        "django/contrib/postgres/forms/array.py"
+      ],
+      "new": [
+        "django/forms/fields.py",
+        "django/db/models/fields/__init__.py",
+        "django/core/exceptions.py",
+        "django/core/validators.py",
+        "django/forms/models.py",
+        "django/db/models/base.py"
+      ]
+    },
+    {
+      "id": "django__django-15213",
+      "base": "03cadb912c78b769d6bf4a943a2a35fc1d952960",
+      "old": [
+        "django/db/models/expressions.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/query.py",
+        "django/db/backends/oracle/operations.py",
+        "django/contrib/admin/filters.py",
+        "django/db/models/sql/where.py"
+      ],
+      "new": [
+        "django/db/models/expressions.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/fields.py",
+        "django/db/backends/oracle/operations.py"
+      ]
+    },
+    {
+      "id": "django__django-15252",
+      "base": "361bb8f786f112ee275be136795c0b1ecefff928",
+      "old": [
+        "django/db/utils.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/options.py",
+        "django/db/models/query.py",
+        "django/db/models/base.py"
+      ],
+      "new": [
+        "django/db/utils.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/backends/base/creation.py",
+        "django/db/models/options.py",
+        "django/db/models/query.py"
+      ]
+    },
+    {
+      "id": "django__django-15320",
+      "base": "b55ebe32417e0884b6b8b3e1bc0379033aa221af",
+      "old": [
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/where.py",
+        "django/db/models/expressions.py",
+        "django/db/models/sql/datastructures.py",
+        "django/db/backends/mysql/compiler.py"
+      ],
+      "new": [
+        "django/db/models/expressions.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/where.py",
+        "django/db/models/sql/datastructures.py",
+        "django/db/backends/mysql/compiler.py"
+      ]
+    },
+    {
+      "id": "django__django-15347",
+      "base": "7c4f3965098baad2396e24501e09237425a7bd6f",
+      "old": [
+        "django/db/models/fields/__init__.py",
+        "django/contrib/messages/storage/cookie.py",
+        "django/contrib/messages/storage/base.py",
+        "django/contrib/messages/api.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/messages/context_processors.py"
+      ],
+      "new": [
+        "django/contrib/messages/storage/cookie.py",
+        "django/contrib/messages/storage/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/messages/api.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/messages/context_processors.py"
+      ]
+    },
+    {
+      "id": "django__django-15695",
+      "base": "647480166bfe7532e8c471fef0146e3a17e6c0c9",
+      "old": [
+        "django/core/management/commands/migrate.py",
+        "django/contrib/postgres/operations.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py",
+        "django/contrib/contenttypes/management/__init__.py",
+        "django/db/utils.py"
+      ],
+      "new": [
+        "django/db/utils.py",
+        "django/core/management/commands/migrate.py",
+        "django/contrib/postgres/operations.py",
+        "django/db/backends/base/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related.py"
+      ]
+    },
+    {
+      "id": "django__django-15738",
+      "base": "6f73eb9d90cfec684529aab48d517e3d6449ba8c",
+      "old": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/expressions.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/base.py",
+        "django/db/models/deletion.py"
+      ],
+      "new": [
+        "django/db/models/fields/related.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/expressions.py",
+        "django/forms/fields.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/base.py"
+      ]
+    },
+    {
+      "id": "django__django-15781",
+      "base": "8d160f154f0240a423e83ffe0690e472f837373c",
+      "old": [
+        "django/core/management/commands/sqlmigrate.py",
+        "django/contrib/staticfiles/management/commands/collectstatic.py",
+        "django/contrib/gis/management/commands/ogrinspect.py",
+        "django/core/management/commands/flush.py",
+        "django/core/management/commands/runserver.py",
+        "django/core/management/commands/migrate.py"
+      ],
+      "new": [
+        "django/core/management/commands/sqlmigrate.py",
+        "django/contrib/staticfiles/management/commands/collectstatic.py",
+        "django/core/management/base.py",
+        "django/contrib/gis/management/commands/ogrinspect.py",
+        "django/core/management/commands/flush.py",
+        "django/core/management/commands/runserver.py"
+      ]
+    },
+    {
+      "id": "django__django-15789",
+      "base": "d4d5427571b4bf3a21c902276c2a00215c2a37cc",
+      "old": [
+        "django/utils/html.py",
+        "django/template/defaultfilters.py",
+        "django/utils/tree.py",
+        "django/contrib/admin/utils.py",
+        "django/utils/log.py",
+        "django/http/response.py"
+      ],
+      "new": [
+        "django/utils/html.py",
+        "django/template/defaultfilters.py",
+        "django/core/serializers/json.py",
+        "django/utils/tree.py",
+        "django/contrib/admin/utils.py",
+        "django/utils/log.py"
+      ]
+    },
+    {
+      "id": "django__django-15814",
+      "base": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a",
+      "old": [
+        "django/db/models/query.py",
+        "django/core/management/base.py",
+        "django/core/management/__init__.py",
+        "django/db/models/sql/query.py",
+        "django/core/management/commands/dumpdata.py",
+        "django/db/models/deletion.py"
+      ],
+      "new": [
+        "django/db/models/query.py",
+        "django/core/management/base.py",
+        "django/core/management/__init__.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/sql/query.py",
+        "django/core/management/commands/dumpdata.py"
+      ]
+    },
+    {
+      "id": "django__django-16041",
+      "base": "6df9398cce063874ae4d59db126d4adacb0fa8d3",
+      "old": [
+        "django/forms/formsets.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/sites.py",
+        "django/template/defaulttags.py",
+        "django/forms/models.py",
+        "django/views/generic/edit.py"
+      ],
+      "new": [
+        "django/forms/formsets.py",
+        "django/template/defaulttags.py",
+        "django/forms/models.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/sites.py",
+        "django/views/generic/edit.py"
+      ]
+    },
+    {
+      "id": "django__django-16229",
+      "base": "04b15022e8d1f49af69d8a1e6cd678f31f1280ff",
+      "old": [
+        "django/forms/models.py",
+        "django/db/models/base.py",
+        "django/forms/formsets.py",
+        "django/forms/fields.py",
+        "django/forms/forms.py",
+        "django/contrib/admin/options.py"
+      ],
+      "new": [
+        "django/forms/models.py",
+        "django/contrib/admin/options.py",
+        "django/contrib/postgres/fields/array.py",
+        "django/db/models/base.py",
+        "django/core/exceptions.py",
+        "django/db/models/fields/related.py"
+      ]
+    },
+    {
+      "id": "django__django-16255",
+      "base": "444b6da7cc229a58a2c476a52e45233001dc7073",
+      "old": [
+        "django/contrib/sitemaps/__init__.py",
+        "django/contrib/sitemaps/views.py",
+        "django/core/handlers/base.py",
+        "django/utils/decorators.py",
+        "django/core/handlers/exception.py",
+        "django/contrib/gis/sitemaps/kml.py"
+      ],
+      "new": [
+        "django/contrib/sitemaps/__init__.py",
+        "django/core/handlers/base.py",
+        "django/contrib/sitemaps/views.py",
+        "django/utils/decorators.py",
+        "django/core/handlers/exception.py",
+        "django/contrib/gis/sitemaps/kml.py"
+      ]
+    },
+    {
+      "id": "django__django-16400",
+      "base": "0bd2c0c9015b53c41394a1c0989afbfd94dc2830",
+      "old": [
+        "django/db/utils.py",
+        "django/core/management/commands/migrate.py",
+        "django/core/management/base.py",
+        "django/core/management/commands/makemigrations.py",
+        "django/core/management/commands/showmigrations.py",
+        "django/core/management/commands/makemessages.py"
+      ],
+      "new": [
+        "django/db/utils.py",
+        "django/core/management/commands/migrate.py",
+        "django/middleware/security.py",
+        "django/core/management/base.py",
+        "django/contrib/staticfiles/handlers.py",
+        "django/core/handlers/base.py"
+      ]
+    },
+    {
+      "id": "django__django-16816",
+      "base": "191f6a9a4586b5e5f79f4f42f190e7ad4bbacc84",
+      "old": [
+        "django/template/base.py",
+        "django/contrib/admin/templatetags/admin_list.py",
+        "django/contrib/admin/utils.py",
+        "django/template/library.py",
+        "django/template/loader_tags.py",
+        "django/template/response.py"
+      ],
+      "new": [
+        "django/template/base.py",
+        "django/contrib/admin/templatetags/admin_list.py",
+        "django/contrib/admin/utils.py",
+        "django/template/response.py",
+        "django/utils/safestring.py",
+        "django/core/exceptions.py"
+      ]
+    },
+    {
+      "id": "django__django-16873",
+      "base": "fce90950bef348803fa7cc3e6bc65f4bce429b82",
+      "old": [
+        "django/template/defaulttags.py",
+        "django/template/defaultfilters.py",
+        "django/template/base.py",
+        "django/template/library.py",
+        "django/utils/html.py",
+        "django/db/models/sql/query.py"
+      ],
+      "new": [
+        "django/template/defaulttags.py",
+        "django/template/defaultfilters.py",
+        "django/utils/html.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/functions/comparison.py",
+        "django/template/base.py"
+      ]
+    },
+    {
+      "id": "django__django-17087",
+      "base": "4a72da71001f154ea60906a2f74898d32b7322a7",
+      "old": [
+        "django/contrib/gis/gdal/field.py",
+        "django/contrib/admin/utils.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/fields.py",
+        "django/template/defaultfilters.py",
+        "django/contrib/postgres/fields/array.py"
+      ],
+      "new": [
+        "django/template/defaultfilters.py",
+        "django/contrib/postgres/fields/array.py",
+        "django/contrib/messages/storage/cookie.py",
+        "django/core/serializers/json.py",
+        "django/contrib/gis/gdal/field.py",
+        "django/contrib/admin/utils.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23299",
+      "base": "3eadeacc06c9f2ddcdac6ae39819faa9fbee9e39",
+      "old": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/_pylab_helpers.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/sphinxext/plot_directive.py"
+      ],
+      "new": [
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/_pylab_helpers.py",
+        "lib/matplotlib/backends/backend_qt.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/figure.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23314",
+      "base": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+      "old": [
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/__init__.py"
+      ],
+      "new": [
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/artist.py",
+        "lib/mpl_toolkits/axes_grid1/mpl_axes.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/backend_bases.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23476",
+      "base": "33a0599711d26dc2b79f851c6daed4947df7c167",
+      "old": [
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/cbook/__init__.py",
+        "lib/matplotlib/backends/_backend_tk.py",
+        "lib/matplotlib/backends/backend_wx.py"
+      ],
+      "new": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/backend_managers.py",
+        "lib/matplotlib/backend_tools.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/__init__.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23562",
+      "base": "29a86636a9c45ab5ac4d80ac76eaee497f460dce",
+      "old": [
+        "lib/mpl_toolkits/mplot3d/art3d.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/pyplot.py"
+      ],
+      "new": [
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/figure.py",
+        "lib/mpl_toolkits/mplot3d/art3d.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/pyplot.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23563",
+      "base": "149a0398b391cfc4eddb5e659f50b3c66f32ea65",
+      "old": [
+        "lib/mpl_toolkits/mplot3d/art3d.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/image.py"
+      ],
+      "new": [
+        "lib/matplotlib/image.py",
+        "lib/mpl_toolkits/mplot3d/art3d.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/backends/backend_agg.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/artist.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-23964",
+      "base": "269c0b94b4fcf8b1135011c1556eac29dc09de15",
+      "old": [
+        "lib/matplotlib/backends/backend_ps.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/text.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/pyplot.py"
+      ],
+      "new": [
+        "lib/matplotlib/backends/backend_ps.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/image.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/text.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-24149",
+      "base": "af39f1edffcd828f05cfdd04f2e59506bb4a27bc",
+      "old": [
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/patches.py",
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/cbook/__init__.py"
+      ],
+      "new": [
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/__init__.py",
+        "lib/matplotlib/cbook/__init__.py",
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/patches.py",
+        "lib/matplotlib/pyplot.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-24334",
+      "base": "332937997d03e0c173be6d9fc1841e9186e857df",
+      "old": [
+        "lib/matplotlib/axis.py",
+        "lib/matplotlib/axes/_secondary_axes.py",
+        "lib/matplotlib/colorbar.py",
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/pyplot.py"
+      ],
+      "new": [
+        "lib/matplotlib/axis.py",
+        "lib/matplotlib/axes/_secondary_axes.py",
+        "lib/matplotlib/colorbar.py",
+        "lib/matplotlib/contour.py",
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/axes/_axes.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25079",
+      "base": "66f7956984cbfc3647e867c6e5fde889a89c64ef",
+      "old": [
+        "lib/matplotlib/colorbar.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/colors.py",
+        "lib/matplotlib/cm.py",
+        "lib/matplotlib/backend_bases.py"
+      ],
+      "new": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/cm.py",
+        "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+        "lib/mpl_toolkits/mplot3d/art3d.py",
+        "lib/matplotlib/colorbar.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25311",
+      "base": "430fb1db88843300fb4baae3edc499bbfe073b0c",
+      "old": [
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/legend.py",
+        "lib/matplotlib/text.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/image.py"
+      ],
+      "new": [
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/legend.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/backend_managers.py",
+        "lib/matplotlib/backend_tools.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25332",
+      "base": "66ba515e671638971bd11a34cff12c107a437e0b",
+      "old": [
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/contour.py",
+        "lib/matplotlib/image.py",
+        "lib/matplotlib/__init__.py"
+      ],
+      "new": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/backend_managers.py",
+        "lib/matplotlib/backend_tools.py",
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/axes/_axes.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25433",
+      "base": "7eafdd8af3c523c1c77b027d378fb337dd489f18",
+      "old": [
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/patches.py"
+      ],
+      "new": [
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/patches.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25442",
+      "base": "73394f2b11321e03a5df199ec0196f27a728b0b0",
+      "old": [
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/offsetbox.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/__init__.py"
+      ],
+      "new": [
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/offsetbox.py",
+        "lib/matplotlib/widgets.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/__init__.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-25498",
+      "base": "78bf53caacbb5ce0dc7aa73f07a74c99f1ed919b",
+      "old": [
+        "lib/matplotlib/colorbar.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/figure.py",
+        "lib/matplotlib/colors.py",
+        "lib/matplotlib/cm.py",
+        "lib/matplotlib/artist.py"
+      ],
+      "new": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/colorbar.py",
+        "lib/matplotlib/figure.py",
+        "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+        "lib/matplotlib/colors.py",
+        "lib/matplotlib/cm.py"
+      ]
+    },
+    {
+      "id": "matplotlib__matplotlib-26020",
+      "base": "f6a781f77f5ddf1204c60ca7c544809407d4a807",
+      "old": [
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+        "lib/matplotlib/axes/_base.py",
+        "lib/matplotlib/axis.py",
+        "lib/matplotlib/axes/_axes.py"
+      ],
+      "new": [
+        "lib/matplotlib/pyplot.py",
+        "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+        "lib/matplotlib/axes/_base.py",
+        "lib/mpl_toolkits/axes_grid1/mpl_axes.py",
+        "lib/mpl_toolkits/axisartist/axislines.py",
+        "lib/matplotlib/backend_bases.py"
+      ]
+    },
+    {
+      "id": "mwaskom__seaborn-2848",
+      "base": "94621cef29f80282436d73e8d2c0aa76dab81273",
+      "old": [
+        "seaborn/axisgrid.py",
+        "seaborn/relational.py",
+        "seaborn/regression.py",
+        "seaborn/_core/plot.py",
+        "seaborn/categorical.py",
+        "seaborn/_oldcore.py"
+      ],
+      "new": [
+        "seaborn/axisgrid.py",
+        "seaborn/relational.py",
+        "seaborn/regression.py",
+        "seaborn/utils.py",
+        "seaborn/_core/plot.py",
+        "seaborn/categorical.py"
+      ]
+    },
+    {
+      "id": "mwaskom__seaborn-3010",
+      "base": "0f5a013e2cf43562deec3b879458e59a73853813",
+      "old": [
+        "seaborn/_core/plot.py",
+        "seaborn/_stats/regression.py",
+        "seaborn/_core/groupby.py",
+        "seaborn/_stats/aggregation.py",
+        "seaborn/_core/moves.py",
+        "seaborn/_stats/histogram.py"
+      ],
+      "new": [
+        "seaborn/_stats/regression.py",
+        "seaborn/_core/plot.py",
+        "seaborn/_core/groupby.py",
+        "seaborn/_stats/aggregation.py",
+        "seaborn/_core/moves.py",
+        "seaborn/_stats/histogram.py"
+      ]
+    },
+    {
+      "id": "pallets__flask-4992",
+      "base": "4c288bc97ea371817199908d0d9b12de9dae327e",
+      "old": [
+        "src/flask/config.py",
+        "src/flask/app.py",
+        "src/flask/json/provider.py",
+        "src/flask/cli.py",
+        "src/flask/helpers.py",
+        "src/flask/testing.py"
+      ],
+      "new": [
+        "src/flask/config.py",
+        "src/flask/testing.py",
+        "src/flask/app.py",
+        "src/flask/json/provider.py",
+        "src/flask/cli.py",
+        "src/flask/helpers.py"
+      ]
+    },
+    {
+      "id": "psf__requests-2148",
+      "base": "fe693c492242ae532211e0c173324f09ca8cf227",
+      "old": [
+        "requests/models.py",
+        "requests/packages/urllib3/response.py",
+        "requests/exceptions.py",
+        "requests/packages/urllib3/util/timeout.py",
+        "requests/adapters.py",
+        "requests/packages/urllib3/contrib/pyopenssl.py"
+      ],
+      "new": [
+        "requests/exceptions.py",
+        "requests/models.py",
+        "requests/packages/urllib3/response.py",
+        "requests/packages/urllib3/contrib/pyopenssl.py",
+        "requests/packages/urllib3/util/timeout.py",
+        "requests/adapters.py"
+      ]
+    },
+    {
+      "id": "psf__requests-2674",
+      "base": "0be38a0c37c59c4b66ce908731da15b401655113",
+      "old": [
+        "requests/exceptions.py",
+        "requests/packages/urllib3/exceptions.py",
+        "requests/api.py",
+        "requests/packages/urllib3/poolmanager.py",
+        "requests/packages/urllib3/connection.py",
+        "requests/packages/urllib3/connectionpool.py"
+      ],
+      "new": [
+        "requests/packages/urllib3/exceptions.py",
+        "requests/exceptions.py",
+        "requests/api.py",
+        "requests/packages/urllib3/poolmanager.py",
+        "requests/packages/urllib3/connection.py",
+        "requests/packages/urllib3/connectionpool.py"
+      ]
+    },
+    {
+      "id": "psf__requests-863",
+      "base": "a0df2cbb10419037d11d04352b3175405ab52941",
+      "old": [
+        "requests/cookies.py",
+        "requests/packages/urllib3/packages/ordered_dict.py",
+        "requests/models.py",
+        "requests/packages/oauthlib/common.py",
+        "requests/sessions.py",
+        "requests/hooks.py"
+      ],
+      "new": [
+        "requests/models.py",
+        "requests/cookies.py",
+        "requests/packages/urllib3/packages/ordered_dict.py",
+        "requests/packages/oauthlib/common.py",
+        "requests/sessions.py",
+        "requests/hooks.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-4094",
+      "base": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+      "old": [
+        "xarray/util/print_versions.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py",
+        "xarray/backends/common.py",
+        "xarray/core/variable.py",
+        "xarray/backends/api.py"
+      ],
+      "new": [
+        "xarray/core/dataarray.py",
+        "xarray/util/print_versions.py",
+        "xarray/core/dataset.py",
+        "xarray/core/merge.py",
+        "xarray/backends/common.py",
+        "xarray/core/variable.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-4493",
+      "base": "a5f53e203c52a7605d5db799864046471115d04f",
+      "old": [
+        "xarray/core/dataset.py",
+        "xarray/util/print_versions.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/variable.py",
+        "xarray/core/common.py",
+        "xarray/core/utils.py"
+      ],
+      "new": [
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py",
+        "xarray/util/print_versions.py",
+        "xarray/core/utils.py",
+        "xarray/core/coordinates.py",
+        "xarray/core/variable.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-5131",
+      "base": "e56905889c836c736152b11a7e6117a229715975",
+      "old": [
+        "xarray/core/dataset.py",
+        "xarray/core/groupby.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/common.py",
+        "xarray/core/computation.py",
+        "xarray/core/combine.py"
+      ],
+      "new": [
+        "xarray/core/groupby.py",
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/common.py",
+        "xarray/core/computation.py",
+        "xarray/core/combine.py"
+      ]
+    },
+    {
+      "id": "pylint-dev__pylint-6506",
+      "base": "0a4204fd7555cfedd43f43017c94d24ef48244a5",
+      "old": [
+        "pylint/config/config_initialization.py",
+        "pylint/__init__.py",
+        "pylint/lint/run.py",
+        "pylint/config/option.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/lint/pylinter.py"
+      ],
+      "new": [
+        "pylint/config/config_initialization.py",
+        "pylint/__init__.py",
+        "pylint/config/exceptions.py",
+        "pylint/lint/run.py",
+        "pylint/config/option.py",
+        "pylint/config/arguments_manager.py"
+      ]
+    },
+    {
+      "id": "pylint-dev__pylint-7228",
+      "base": "d597f252915ddcaaa15ccdfcb35670152cb83587",
+      "old": [
+        "pylint/config/arguments_manager.py",
+        "pylint/config/config_initialization.py",
+        "pylint/lint/run.py",
+        "pylint/__init__.py",
+        "pylint/lint/pylinter.py",
+        "pylint/epylint.py"
+      ],
+      "new": [
+        "pylint/config/arguments_manager.py",
+        "pylint/config/config_initialization.py",
+        "pylint/__init__.py",
+        "pylint/lint/run.py",
+        "pylint/lint/pylinter.py",
+        "pylint/epylint.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-11143",
+      "base": "6995257cf470d2143ad1683824962de4071c0eb7",
+      "old": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/python.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/mark/expression.py",
+        "src/_pytest/pytester.py"
+      ],
+      "new": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/python.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/recwarn.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-11148",
+      "base": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+      "old": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/python.py",
+        "src/_pytest/_py/path.py",
+        "src/_pytest/main.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/pytester.py"
+      ],
+      "new": [
+        "src/_pytest/capture.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/python.py",
+        "src/_pytest/_py/path.py",
+        "src/_pytest/debugging.py",
+        "src/_pytest/main.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-5103",
+      "base": "10ca84ffc56c2dd2d9dc4bd71b7b898e083500cd",
+      "old": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/python.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/terminal.py"
+      ],
+      "new": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/python.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/recwarn.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-5413",
+      "base": "450d2646233c670654744d3d24330b69895bb9d2",
+      "old": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/python_api.py",
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/config/argparsing.py"
+      ],
+      "new": [
+        "src/_pytest/python_api.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/config/argparsing.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7168",
+      "base": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+      "old": [
+        "src/_pytest/reports.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/runner.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/main.py"
+      ],
+      "new": [
+        "src/_pytest/reports.py",
+        "src/_pytest/runner.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/main.py",
+        "src/_pytest/_io/saferepr.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7220",
+      "base": "56bf819c2f4eaf8b36bd8c42c06bb59d5a3bfc0f",
+      "old": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/_code/code.py"
+      ],
+      "new": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/_code/code.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7373",
+      "base": "7b77fc086aab8b3a8ebc890200371884555eea1e",
+      "old": [
+        "src/_pytest/skipping.py",
+        "src/_pytest/outcomes.py",
+        "src/_pytest/mark/evaluate.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/junitxml.py"
+      ],
+      "new": [
+        "src/_pytest/mark/evaluate.py",
+        "src/_pytest/skipping.py",
+        "src/_pytest/outcomes.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/junitxml.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7432",
+      "base": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+      "old": [
+        "src/_pytest/skipping.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/outcomes.py",
+        "src/_pytest/mark/__init__.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/terminal.py"
+      ],
+      "new": [
+        "src/_pytest/outcomes.py",
+        "src/_pytest/skipping.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/mark/__init__.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/terminal.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7490",
+      "base": "7f7a36478abe7dd1fa993b115d22606aa0e35e88",
+      "old": [
+        "src/_pytest/outcomes.py",
+        "src/_pytest/skipping.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py",
+        "src/_pytest/mark/structures.py"
+      ],
+      "new": [
+        "src/_pytest/outcomes.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/skipping.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py",
+        "src/_pytest/mark/structures.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-9359",
+      "base": "e2ee3144ed6e241dea8d96215fcdca18b3892551",
+      "old": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/_io/terminalwriter.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/pytester.py"
+      ],
+      "new": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/recwarn.py",
+        "src/_pytest/_io/terminalwriter.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-10949",
+      "base": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+      "old": [
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/utils/__init__.py",
+        "sklearn/utils/validation.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/exceptions.py"
+      ],
+      "new": [
+        "sklearn/utils/validation.py",
+        "sklearn/exceptions.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/utils/__init__.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/compose/_column_transformer.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-11040",
+      "base": "96a02f3934952d486589dddd3f00b40d5a5ab5f2",
+      "old": [
+        "sklearn/neighbors/classification.py",
+        "sklearn/neighbors/regression.py",
+        "sklearn/neighbors/approximate.py",
+        "sklearn/neighbors/base.py",
+        "sklearn/neighbors/unsupervised.py",
+        "sklearn/neighbors/lof.py"
+      ],
+      "new": [
+        "sklearn/neighbors/unsupervised.py",
+        "sklearn/neighbors/classification.py",
+        "sklearn/neighbors/regression.py",
+        "sklearn/datasets/samples_generator.py",
+        "sklearn/neighbors/approximate.py",
+        "sklearn/neighbors/base.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-13439",
+      "base": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+      "old": [
+        "sklearn/pipeline.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/externals/joblib/parallel.py",
+        "sklearn/utils/mocking.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/datasets/samples_generator.py"
+      ],
+      "new": [
+        "sklearn/pipeline.py",
+        "sklearn/datasets/samples_generator.py",
+        "sklearn/feature_selection/univariate_selection.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/externals/joblib/parallel.py",
+        "sklearn/utils/mocking.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-13584",
+      "base": "0e3c1879b06d839171b7d0a607d71bbb19a966a9",
+      "old": [
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/impute.py",
+        "sklearn/utils/testing.py",
+        "sklearn/feature_extraction/dict_vectorizer.py",
+        "sklearn/feature_extraction/text.py",
+        "sklearn/preprocessing/imputation.py"
+      ],
+      "new": [
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/linear_model/logistic.py",
+        "sklearn/impute.py",
+        "sklearn/utils/testing.py",
+        "sklearn/_config.py",
+        "sklearn/feature_extraction/dict_vectorizer.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-13779",
+      "base": "b34751b7ed02b2cfcc36037fb729d4360480a299",
+      "old": [
+        "sklearn/ensemble/voting.py",
+        "sklearn/ensemble/bagging.py",
+        "sklearn/ensemble/gradient_boosting.py",
+        "sklearn/linear_model/logistic.py",
+        "sklearn/linear_model/ridge.py",
+        "sklearn/ensemble/forest.py"
+      ],
+      "new": [
+        "sklearn/ensemble/voting.py",
+        "sklearn/linear_model/logistic.py",
+        "sklearn/ensemble/forest.py",
+        "sklearn/ensemble/bagging.py",
+        "sklearn/ensemble/gradient_boosting.py",
+        "sklearn/linear_model/ridge.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14092",
+      "base": "df7dd8391148a873d157328a4f0328528a0c4ed9",
+      "old": [
+        "sklearn/feature_extraction/text.py",
+        "sklearn/ensemble/gradient_boosting.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/decomposition/nmf.py",
+        "sklearn/decomposition/online_lda.py",
+        "sklearn/neighbors/nca.py"
+      ],
+      "new": [
+        "sklearn/neighbors/nca.py",
+        "sklearn/feature_extraction/text.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/neighbors/classification.py",
+        "sklearn/ensemble/gradient_boosting.py",
+        "sklearn/linear_model/logistic.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14894",
+      "base": "fdbaa58acbead5a254f2e6d597dc1ab3b947f4c6",
+      "old": [
+        "sklearn/svm/base.py",
+        "sklearn/svm/classes.py",
+        "sklearn/preprocessing/data.py",
+        "sklearn/impute/_base.py",
+        "sklearn/kernel_ridge.py",
+        "sklearn/utils/estimator_checks.py"
+      ],
+      "new": [
+        "sklearn/svm/base.py",
+        "sklearn/preprocessing/data.py",
+        "sklearn/impute/_base.py",
+        "sklearn/svm/classes.py",
+        "sklearn/utils/_show_versions.py",
+        "sklearn/kernel_ridge.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-15535",
+      "base": "70b0ddea992c01df1a41588fa9e2d130fb6b13f8",
+      "old": [
+        "sklearn/metrics/_scorer.py",
+        "sklearn/metrics/_classification.py",
+        "sklearn/metrics/cluster/_supervised.py",
+        "sklearn/utils/validation.py",
+        "sklearn/metrics/pairwise.py",
+        "sklearn/metrics/cluster/_unsupervised.py"
+      ],
+      "new": [
+        "sklearn/metrics/cluster/_supervised.py",
+        "sklearn/metrics/_scorer.py",
+        "sklearn/metrics/_classification.py",
+        "sklearn/utils/validation.py",
+        "sklearn/metrics/pairwise.py",
+        "sklearn/metrics/cluster/_unsupervised.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-25500",
+      "base": "4db04923a754b6a2defa1b172f55d492b85d165e",
+      "old": [
+        "sklearn/calibration.py",
+        "sklearn/pipeline.py",
+        "sklearn/model_selection/_validation.py",
+        "sklearn/utils/fixes.py",
+        "sklearn/_config.py",
+        "sklearn/utils/_testing.py"
+      ],
+      "new": [
+        "sklearn/calibration.py",
+        "sklearn/_config.py",
+        "sklearn/model_selection/_validation.py",
+        "sklearn/linear_model/_stochastic_gradient.py",
+        "sklearn/pipeline.py",
+        "sklearn/isotonic.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-25570",
+      "base": "cd25abee0ad0ac95225d4a9be8948eff69f49690",
+      "old": [
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/pipeline.py",
+        "sklearn/utils/_set_output.py",
+        "sklearn/utils/validation.py",
+        "sklearn/utils/_testing.py",
+        "sklearn/utils/estimator_checks.py"
+      ],
+      "new": [
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/pipeline.py",
+        "sklearn/impute/_base.py",
+        "sklearn/preprocessing/_data.py",
+        "sklearn/utils/_bunch.py",
+        "sklearn/utils/_set_output.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-25747",
+      "base": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+      "old": [
+        "sklearn/utils/_set_output.py",
+        "sklearn/pipeline.py",
+        "sklearn/utils/_testing.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/utils/__init__.py"
+      ],
+      "new": [
+        "sklearn/pipeline.py",
+        "sklearn/utils/_set_output.py",
+        "sklearn/_config.py",
+        "sklearn/base.py",
+        "sklearn/utils/_bunch.py",
+        "sklearn/utils/_testing.py"
+      ]
+    },
+    {
+      "id": "sphinx-doc__sphinx-8627",
+      "base": "332d80ba8433aea41c3709fa52737ede4405072b",
+      "old": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/ext/doctest.py",
+        "sphinx/ext/intersphinx.py",
+        "sphinx/ext/todo.py",
+        "sphinx/application.py",
+        "sphinx/domains/__init__.py"
+      ],
+      "new": [
+        "sphinx/testing/util.py",
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/ext/doctest.py",
+        "sphinx/ext/intersphinx.py",
+        "sphinx/ext/todo.py",
+        "sphinx/application.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-12171",
+      "base": "ca6ef27272be31c9dc3753ede9232c39df9a75d8",
+      "old": [
+        "sympy/printing/printer.py",
+        "sympy/printing/fcode.py",
+        "sympy/printing/latex.py",
+        "sympy/printing/str.py",
+        "sympy/simplify/radsimp.py",
+        "sympy/physics/vector/printing.py"
+      ],
+      "new": [
+        "sympy/core/function.py",
+        "sympy/printing/printer.py",
+        "sympy/printing/fcode.py",
+        "sympy/printing/mathematica.py",
+        "sympy/printing/latex.py",
+        "sympy/printing/str.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-12236",
+      "base": "d60497958f6dea7f5e25bc41e9107a6a63694d01",
+      "old": [
+        "sympy/core/expr.py",
+        "sympy/utilities/codegen.py",
+        "sympy/core/function.py",
+        "sympy/combinatorics/perm_groups.py",
+        "sympy/matrices/matrices.py",
+        "sympy/core/basic.py"
+      ],
+      "new": [
+        "sympy/core/expr.py",
+        "sympy/polys/partfrac.py",
+        "sympy/utilities/codegen.py",
+        "sympy/core/function.py",
+        "sympy/combinatorics/perm_groups.py",
+        "sympy/matrices/matrices.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-13043",
+      "base": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+      "old": [
+        "sympy/integrals/intpoly.py",
+        "sympy/polys/rings.py",
+        "sympy/core/function.py",
+        "sympy/series/order.py",
+        "sympy/combinatorics/permutations.py",
+        "sympy/combinatorics/perm_groups.py"
+      ],
+      "new": [
+        "sympy/combinatorics/permutations.py",
+        "sympy/integrals/intpoly.py",
+        "sympy/polys/rings.py",
+        "sympy/core/function.py",
+        "sympy/series/order.py",
+        "sympy/combinatorics/perm_groups.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-13437",
+      "base": "674afc619d7f5c519b6a5393a8b0532a131e57e0",
+      "old": [
+        "sympy/functions/combinatorial/numbers.py",
+        "sympy/core/expr.py",
+        "sympy/matrices/matrices.py",
+        "sympy/utilities/iterables.py",
+        "sympy/combinatorics/partitions.py",
+        "sympy/physics/quantum/gate.py"
+      ],
+      "new": [
+        "sympy/functions/combinatorial/numbers.py",
+        "sympy/core/expr.py",
+        "sympy/matrices/matrices.py",
+        "sympy/functions/special/hyper.py",
+        "sympy/series/limits.py",
+        "sympy/utilities/iterables.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-13480",
+      "base": "f57fe3f4b3f2cab225749e1b3b38ae1bf80b62f0",
+      "old": [
+        "sympy/functions/elementary/hyperbolic.py",
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/integrals/rubi/utility_function.py",
+        "sympy/core/function.py",
+        "sympy/functions/elementary/complexes.py",
+        "sympy/core/expr.py"
+      ],
+      "new": [
+        "sympy/functions/elementary/hyperbolic.py",
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/core/numbers.py",
+        "sympy/integrals/rubi/utility_function.py",
+        "sympy/core/function.py",
+        "sympy/functions/elementary/complexes.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-13971",
+      "base": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+      "old": [
+        "sympy/interactive/session.py",
+        "sympy/interactive/printing.py",
+        "sympy/physics/vector/dyadic.py",
+        "sympy/core/numbers.py",
+        "sympy/series/fourier.py",
+        "sympy/core/symbol.py"
+      ],
+      "new": [
+        "sympy/series/sequences.py",
+        "sympy/interactive/printing.py",
+        "sympy/interactive/session.py",
+        "sympy/physics/vector/dyadic.py",
+        "sympy/core/numbers.py",
+        "sympy/series/fourier.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-14308",
+      "base": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+      "old": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/pretty/stringpict.py",
+        "sympy/printing/pretty/pretty_symbology.py",
+        "sympy/printing/pretty/__init__.py",
+        "sympy/physics/vector/printing.py",
+        "sympy/interactive/printing.py"
+      ],
+      "new": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/pretty/stringpict.py",
+        "sympy/printing/pretty/pretty_symbology.py",
+        "sympy/vector/coordsysrect.py",
+        "sympy/printing/pretty/__init__.py",
+        "sympy/physics/vector/printing.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-14317",
+      "base": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+      "old": [
+        "sympy/printing/latex.py",
+        "sympy/printing/printer.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/polys/rings.py",
+        "sympy/polys/polytools.py",
+        "sympy/series/order.py"
+      ],
+      "new": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/polys/polytools.py",
+        "sympy/printing/latex.py",
+        "sympy/printing/printer.py",
+        "sympy/polys/rings.py",
+        "sympy/series/order.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-14396",
+      "base": "f35ad6411f86a15dd78db39c29d1e5291f66f9b5",
+      "old": [
+        "sympy/polys/polyoptions.py",
+        "sympy/polys/polytools.py",
+        "sympy/polys/domains/domain.py",
+        "sympy/solvers/solvers.py",
+        "sympy/core/expr.py",
+        "sympy/matrices/matrices.py"
+      ],
+      "new": [
+        "sympy/polys/polytools.py",
+        "sympy/polys/polyoptions.py",
+        "sympy/polys/polyerrors.py",
+        "sympy/polys/domains/domain.py",
+        "sympy/solvers/solvers.py",
+        "sympy/core/expr.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-14774",
+      "base": "8fc63c2d71752389a44367b8ef4aba8a91af6a45",
+      "old": [
+        "sympy/printing/latex.py",
+        "sympy/physics/vector/printing.py",
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/printing/printer.py",
+        "sympy/integrals/rubi/utility_function.py",
+        "sympy/printing/julia.py"
+      ],
+      "new": [
+        "sympy/functions/elementary/trigonometric.py",
+        "sympy/printing/latex.py",
+        "sympy/physics/vector/printing.py",
+        "sympy/printing/printer.py",
+        "sympy/integrals/rubi/utility_function.py",
+        "sympy/printing/julia.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-14817",
+      "base": "0dbdc0ea83d339936da175f8c3a97d0d6bafb9f8",
+      "old": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/core/sympify.py",
+        "sympy/parsing/sympy_parser.py",
+        "sympy/printing/printer.py",
+        "sympy/core/expr.py",
+        "sympy/printing/pretty/stringpict.py"
+      ],
+      "new": [
+        "sympy/core/sympify.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/parsing/sympy_parser.py",
+        "sympy/printing/printer.py",
+        "sympy/core/expr.py",
+        "sympy/printing/pretty/stringpict.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-15346",
+      "base": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+      "old": [
+        "sympy/simplify/simplify.py",
+        "sympy/matrices/common.py",
+        "sympy/matrices/dense.py",
+        "sympy/physics/vector/vector.py",
+        "sympy/simplify/trigsimp.py",
+        "sympy/simplify/fu.py"
+      ],
+      "new": [
+        "sympy/core/numbers.py",
+        "sympy/assumptions/handlers/sets.py",
+        "sympy/simplify/simplify.py",
+        "sympy/matrices/common.py",
+        "sympy/matrices/dense.py",
+        "sympy/physics/vector/vector.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-16106",
+      "base": "0e987498b00167fdd4a08a41c852a97cb70ce8f2",
+      "old": [
+        "sympy/printing/mathml.py",
+        "sympy/printing/printer.py",
+        "sympy/tensor/indexed.py",
+        "sympy/printing/codeprinter.py",
+        "sympy/core/function.py",
+        "sympy/codegen/ast.py"
+      ],
+      "new": [
+        "sympy/tensor/indexed.py",
+        "sympy/printing/mathml.py",
+        "sympy/printing/printer.py",
+        "sympy/printing/codeprinter.py",
+        "sympy/core/function.py",
+        "sympy/codegen/ast.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-16281",
+      "base": "41490b75f3621408e0468b0e7b6dc409601fc6ff",
+      "old": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/pretty/stringpict.py",
+        "sympy/matrices/matrices.py",
+        "sympy/core/function.py",
+        "sympy/core/basic.py",
+        "sympy/printing/pretty/pretty_symbology.py"
+      ],
+      "new": [
+        "sympy/concrete/products.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/pretty/stringpict.py",
+        "sympy/matrices/matrices.py",
+        "sympy/core/function.py",
+        "sympy/core/basic.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-16792",
+      "base": "09786a173e7a0a488f46dd6000177c23e5d24eed",
+      "old": [
+        "sympy/utilities/autowrap.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/tensor/tensor.py",
+        "sympy/utilities/codegen.py",
+        "sympy/utilities/lambdify.py"
+      ],
+      "new": [
+        "sympy/utilities/autowrap.py",
+        "sympy/codegen/fnodes.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/tensor/tensor.py",
+        "sympy/utilities/codegen.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-16988",
+      "base": "e727339af6dc22321b00f52d971cda39e4ce89fb",
+      "old": [
+        "sympy/geometry/polygon.py",
+        "sympy/sets/sets.py",
+        "sympy/calculus/util.py",
+        "sympy/functions/elementary/piecewise.py",
+        "sympy/logic/boolalg.py",
+        "sympy/core/function.py"
+      ],
+      "new": [
+        "sympy/sets/sets.py",
+        "sympy/geometry/polygon.py",
+        "sympy/calculus/util.py",
+        "sympy/functions/elementary/piecewise.py",
+        "sympy/logic/boolalg.py",
+        "sympy/core/function.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-17022",
+      "base": "f91de695585c1fbc7d4f49ee061f64fcb1c2c4d8",
+      "old": [
+        "sympy/utilities/lambdify.py",
+        "sympy/plotting/experimental_lambdify.py",
+        "sympy/core/function.py",
+        "sympy/core/sympify.py",
+        "sympy/matrices/common.py",
+        "sympy/utilities/runtests.py"
+      ],
+      "new": [
+        "sympy/utilities/lambdify.py",
+        "sympy/plotting/experimental_lambdify.py",
+        "sympy/core/function.py",
+        "sympy/codegen/fnodes.py",
+        "sympy/core/sympify.py",
+        "sympy/matrices/common.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-17139",
+      "base": "1d3327b8e90a186df6972991963a5ae87053259d",
+      "old": [
+        "sympy/simplify/trigsimp.py",
+        "sympy/simplify/fu.py",
+        "sympy/core/expr.py",
+        "sympy/simplify/simplify.py",
+        "sympy/strategies/core.py",
+        "sympy/codegen/ast.py"
+      ],
+      "new": [
+        "sympy/simplify/trigsimp.py",
+        "sympy/simplify/fu.py",
+        "sympy/core/expr.py",
+        "sympy/simplify/gammasimp.py",
+        "sympy/simplify/simplify.py",
+        "sympy/strategies/core.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-17630",
+      "base": "58e78209c8577b9890e957b624466e5beed7eb08",
+      "old": [
+        "sympy/matrices/expressions/blockmatrix.py",
+        "sympy/strategies/core.py",
+        "sympy/assumptions/handlers/matrices.py",
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/matrices/matrices.py",
+        "sympy/core/function.py"
+      ],
+      "new": [
+        "sympy/matrices/expressions/blockmatrix.py",
+        "sympy/assumptions/handlers/matrices.py",
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/strategies/core.py",
+        "sympy/core/numbers.py",
+        "sympy/simplify/gammasimp.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-17655",
+      "base": "f5e965947af2410ded92cfad987aaf45262ea434",
+      "old": [
+        "sympy/geometry/point.py",
+        "sympy/geometry/line.py",
+        "sympy/core/function.py",
+        "sympy/geometry/polygon.py",
+        "sympy/geometry/ellipse.py",
+        "sympy/geometry/entity.py"
+      ],
+      "new": [
+        "sympy/geometry/point.py",
+        "sympy/diffgeom/diffgeom.py",
+        "sympy/physics/vector/point.py",
+        "sympy/vector/point.py",
+        "sympy/geometry/exceptions.py",
+        "sympy/geometry/line.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-18057",
+      "base": "62000f37b8821573ba00280524ffb4ac4a380875",
+      "old": [
+        "sympy/parsing/sympy_parser.py",
+        "sympy/core/sympify.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/core/basic.py",
+        "sympy/matrices/matrices.py"
+      ],
+      "new": [
+        "sympy/core/sympify.py",
+        "sympy/parsing/sympy_parser.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/core/basic.py",
+        "sympy/matrices/matrices.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-18532",
+      "base": "74227f900b05009d4eed62e34a166228788a32ca",
+      "old": [
+        "sympy/core/basic.py",
+        "sympy/core/expr.py",
+        "sympy/matrices/common.py",
+        "sympy/combinatorics/permutations.py",
+        "sympy/core/function.py",
+        "sympy/polys/polytools.py"
+      ],
+      "new": [
+        "sympy/core/basic.py",
+        "sympy/matrices/common.py",
+        "sympy/combinatorics/permutations.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/polys/polytools.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-18621",
+      "base": "b17ef6effe278d5b861d65896cc53442a6370d8f",
+      "old": [
+        "sympy/matrices/expressions/blockmatrix.py",
+        "sympy/matrices/dense.py",
+        "sympy/matrices/matrices.py",
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/matrices/immutable.py",
+        "sympy/matrices/sparse.py"
+      ],
+      "new": [
+        "sympy/matrices/expressions/blockmatrix.py",
+        "sympy/matrices/matrices.py",
+        "sympy/matrices/dense.py",
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/matrices/immutable.py",
+        "sympy/matrices/sparse.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-18835",
+      "base": "516fa83e69caf1e68306cfc912a13f36c434d51c",
+      "old": [
+        "sympy/utilities/iterables.py",
+        "sympy/crypto/crypto.py",
+        "sympy/core/compatibility.py",
+        "sympy/utilities/autowrap.py",
+        "sympy/solvers/solvers.py",
+        "sympy/core/function.py"
+      ],
+      "new": [
+        "sympy/utilities/iterables.py",
+        "sympy/benchmarks/bench_symbench.py",
+        "sympy/combinatorics/permutations.py",
+        "sympy/crypto/crypto.py",
+        "sympy/core/compatibility.py",
+        "sympy/utilities/autowrap.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-20049",
+      "base": "d57aaf064041fe52c0fa357639b069100f8b28e1",
+      "old": [
+        "sympy/physics/vector/point.py",
+        "sympy/physics/mechanics/particle.py",
+        "sympy/core/function.py",
+        "sympy/geometry/point.py",
+        "sympy/physics/mechanics/functions.py",
+        "sympy/physics/mechanics/models.py"
+      ],
+      "new": [
+        "sympy/physics/vector/point.py",
+        "sympy/geometry/point.py",
+        "sympy/diffgeom/diffgeom.py",
+        "sympy/ntheory/ecm.py",
+        "sympy/vector/point.py",
+        "sympy/physics/vector/frame.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-20322",
+      "base": "ab864967e71c950a15771bb6c3723636026ba876",
+      "old": [
+        "sympy/simplify/simplify.py",
+        "sympy/core/sympify.py",
+        "sympy/core/basic.py",
+        "sympy/matrices/common.py",
+        "sympy/functions/special/delta_functions.py",
+        "sympy/matrices/dense.py"
+      ],
+      "new": [
+        "sympy/core/sympify.py",
+        "sympy/simplify/simplify.py",
+        "sympy/core/basic.py",
+        "sympy/matrices/common.py",
+        "sympy/functions/special/delta_functions.py",
+        "sympy/matrices/dense.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-20442",
+      "base": "1abbc0ac3e552cb184317194e5d5c5b9dd8fb640",
+      "old": [
+        "sympy/physics/units/util.py",
+        "sympy/physics/units/quantities.py",
+        "sympy/assumptions/ask.py",
+        "sympy/core/expr.py",
+        "sympy/physics/units/unitsystem.py",
+        "sympy/physics/units/__init__.py"
+      ],
+      "new": [
+        "sympy/physics/units/util.py",
+        "sympy/physics/units/quantities.py",
+        "sympy/polys/domainmatrix.py",
+        "sympy/assumptions/ask.py",
+        "sympy/core/expr.py",
+        "sympy/physics/units/unitsystem.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-20590",
+      "base": "cffd4e0f86fefd4802349a9f9b19ed70934ea354",
+      "old": [
+        "sympy/core/symbol.py",
+        "sympy/utilities/lambdify.py",
+        "sympy/core/function.py",
+        "sympy/solvers/solveset.py",
+        "sympy/codegen/ast.py",
+        "sympy/combinatorics/permutations.py"
+      ],
+      "new": [
+        "sympy/core/symbol.py",
+        "sympy/assumptions/handlers/calculus.py",
+        "sympy/assumptions/handlers/common.py",
+        "sympy/utilities/lambdify.py",
+        "sympy/core/function.py",
+        "sympy/solvers/solveset.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-21055",
+      "base": "748ce73479ee2cd5c861431091001cc18943c735",
+      "old": [
+        "sympy/assumptions/refine.py",
+        "sympy/core/basic.py",
+        "sympy/matrices/common.py",
+        "sympy/simplify/simplify.py",
+        "sympy/simplify/hyperexpand.py",
+        "sympy/simplify/sqrtdenest.py"
+      ],
+      "new": [
+        "sympy/assumptions/refine.py",
+        "sympy/core/basic.py",
+        "sympy/matrices/common.py",
+        "sympy/polys/rootisolation.py",
+        "sympy/integrals/integrals.py",
+        "sympy/assumptions/ask.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-21171",
+      "base": "aa22709cb7df2d7503803d4b2c0baa7aa21440b6",
+      "old": [
+        "sympy/printing/latex.py",
+        "sympy/printing/printer.py",
+        "sympy/interactive/printing.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/mathml.py",
+        "sympy/core/function.py"
+      ],
+      "new": [
+        "sympy/printing/latex.py",
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/mathml.py",
+        "sympy/interactive/printing.py",
+        "sympy/printing/printer.py",
+        "sympy/physics/continuum_mechanics/beam.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-21379",
+      "base": "624217179aaf8d094e6ff75b7493ad1ee47599b0",
+      "old": [
+        "sympy/core/function.py",
+        "sympy/core/basic.py",
+        "sympy/core/numbers.py",
+        "sympy/testing/runtests.py",
+        "sympy/integrals/risch.py",
+        "sympy/integrals/meijerint.py"
+      ],
+      "new": [
+        "sympy/polys/polyerrors.py",
+        "sympy/core/function.py",
+        "sympy/core/basic.py",
+        "sympy/functions/elementary/piecewise.py",
+        "sympy/core/numbers.py",
+        "sympy/core/cache.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-21614",
+      "base": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+      "old": [
+        "sympy/core/kind.py",
+        "sympy/tensor/array/ndim_array.py",
+        "sympy/matrices/matrices.py",
+        "sympy/core/symbol.py",
+        "sympy/codegen/fnodes.py",
+        "sympy/core/function.py"
+      ],
+      "new": [
+        "sympy/core/function.py",
+        "sympy/core/kind.py",
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/tensor/array/ndim_array.py",
+        "sympy/matrices/common.py",
+        "sympy/matrices/matrices.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-21627",
+      "base": "126f80578140e752ad5135aac77b8ff887eede3e",
+      "old": [
+        "sympy/calculus/util.py",
+        "sympy/core/exprtools.py",
+        "sympy/plotting/plot.py",
+        "sympy/functions/combinatorial/factorials.py",
+        "sympy/printing/dot.py",
+        "sympy/simplify/sqrtdenest.py"
+      ],
+      "new": [
+        "sympy/functions/elementary/hyperbolic.py",
+        "sympy/calculus/util.py",
+        "sympy/plotting/intervalmath/lib_interval.py",
+        "sympy/core/exprtools.py",
+        "sympy/plotting/plot.py",
+        "sympy/functions/combinatorial/factorials.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-21847",
+      "base": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+      "old": [
+        "sympy/polys/monomials.py",
+        "sympy/polys/multivariate_resultants.py",
+        "sympy/polys/polytools.py",
+        "sympy/core/expr.py",
+        "sympy/polys/polyclasses.py",
+        "sympy/integrals/risch.py"
+      ],
+      "new": [
+        "sympy/polys/monomials.py",
+        "sympy/polys/multivariate_resultants.py",
+        "sympy/polys/orderings.py",
+        "sympy/polys/polytools.py",
+        "sympy/core/mul.py",
+        "sympy/core/expr.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-22005",
+      "base": "2c83657ff1c62fc2761b639469fdac7f7561a72a",
+      "old": [
+        "sympy/solvers/polysys.py",
+        "sympy/solvers/solveset.py",
+        "sympy/solvers/solvers.py",
+        "sympy/core/relational.py",
+        "sympy/polys/rootoftools.py",
+        "sympy/solvers/ode/systems.py"
+      ],
+      "new": [
+        "sympy/solvers/polysys.py",
+        "sympy/solvers/solveset.py",
+        "sympy/polys/polyerrors.py",
+        "sympy/solvers/solvers.py",
+        "sympy/polys/polytools.py",
+        "sympy/testing/pytest.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-22714",
+      "base": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+      "old": [
+        "sympy/geometry/point.py",
+        "sympy/core/sympify.py",
+        "sympy/parsing/sympy_parser.py",
+        "sympy/assumptions/ask.py",
+        "sympy/geometry/ellipse.py",
+        "sympy/combinatorics/permutations.py"
+      ],
+      "new": [
+        "sympy/geometry/point.py",
+        "sympy/parsing/sympy_parser.py",
+        "sympy/core/parameters.py",
+        "sympy/polys/fields.py",
+        "sympy/polys/rings.py",
+        "sympy/core/sympify.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-22840",
+      "base": "d822fcba181155b85ff2b29fe525adbafb22b448",
+      "old": [
+        "sympy/codegen/ast.py",
+        "sympy/simplify/cse_main.py",
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/utilities/codegen.py",
+        "sympy/printing/codeprinter.py",
+        "sympy/stats/random_matrix_models.py"
+      ],
+      "new": [
+        "sympy/matrices/expressions/matexpr.py",
+        "sympy/printing/codeprinter.py",
+        "sympy/codegen/ast.py",
+        "sympy/simplify/cse_main.py",
+        "sympy/utilities/codegen.py",
+        "sympy/stats/random_matrix_models.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-23191",
+      "base": "fa9b4b140ec0eaf75a62c1111131626ef0f6f524",
+      "old": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/physics/vector/vector.py",
+        "sympy/vector/vector.py",
+        "sympy/vector/functions.py",
+        "sympy/interactive/session.py",
+        "sympy/interactive/printing.py"
+      ],
+      "new": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/interactive/printing.py",
+        "sympy/vector/coordsysrect.py",
+        "sympy/physics/vector/vector.py",
+        "sympy/vector/vector.py",
+        "sympy/vector/functions.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-24152",
+      "base": "b9af885473ad7e34b5b0826cb424dd26d8934670",
+      "old": [
+        "sympy/physics/quantum/tensorproduct.py",
+        "sympy/diffgeom/diffgeom.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/tensor/tensor.py",
+        "sympy/logic/boolalg.py"
+      ],
+      "new": [
+        "sympy/physics/quantum/tensorproduct.py",
+        "sympy/diffgeom/diffgeom.py",
+        "sympy/tensor/functions.py",
+        "sympy/core/expr.py",
+        "sympy/core/function.py",
+        "sympy/tensor/tensor.py"
+      ]
+    },
+    {
+      "id": "sympy__sympy-24213",
+      "base": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+      "old": [
+        "sympy/physics/units/unitsystem.py",
+        "sympy/physics/units/dimensions.py",
+        "sympy/logic/boolalg.py",
+        "sympy/utilities/lambdify.py",
+        "sympy/physics/control/lti.py",
+        "sympy/solvers/solvers.py"
+      ],
+      "new": [
+        "sympy/physics/units/dimensions.py",
+        "sympy/physics/units/unitsystem.py",
+        "sympy/physics/units/quantities.py",
+        "sympy/logic/boolalg.py",
+        "sympy/utilities/lambdify.py",
+        "sympy/physics/control/lti.py"
+      ]
+    }
+  ]
+}

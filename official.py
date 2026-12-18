@@ -78,7 +78,7 @@ def retry_missing(folder, previous, run):
     print("MERGED_RESULT " + json.dumps(merged))
 
 
-def grade(folder, run, workers=1, timeout=420):
+def grade(folder, run, workers=1, timeout=420, verified=False):
     raw = (folder / "repo.jsonl").read_bytes()
     manifest = json.loads((folder / "generation.json").read_text(encoding="utf8"))
     if sha256(raw).hexdigest() != manifest["sha256"]:
@@ -106,7 +106,7 @@ def grade(folder, run, workers=1, timeout=420):
             "-m",
             "swebench.harness.run_evaluation",
             "--dataset_name",
-            "SWE-bench/SWE-bench_Lite",
+            "SWE-bench/SWE-bench_Verified" if verified else "SWE-bench/SWE-bench_Lite",
             "--predictions_path",
             str(folder / "repo.jsonl"),
             "--max_workers",
@@ -139,8 +139,11 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, choices=[1, 2], default=1)
     parser.add_argument("--retry-missing", type=Path)
     parser.add_argument("--timeout", type=int, choices=[420, 1200, 1500], default=420)
+    parser.add_argument("--verified", action="store_true")
     args = parser.parse_args()
+    if args.verified and args.retry_missing:
+        parser.error("replay option is for Lite")
     if args.retry_missing:
         retry_missing(args.folder, args.retry_missing, args.run)
     else:
-        grade(args.folder, args.run, args.workers, args.timeout)
+        grade(args.folder, args.run, args.workers, args.timeout, args.verified)
