@@ -169,6 +169,16 @@ def test_keeps_only_strict_progress_across_different_files(tmp_path):
     assert b"x+1" in (tmp_path / "one.py").read_bytes()
 
 
+def test_cannot_shadow_existing_return_with_early_return(tmp_path):
+    (tmp_path / "one.py").write_bytes(b"def f(x):\n    return x+1\n")
+    model = scripted(
+        patch((0, 1, 1, "def f(x):\n    return x+2")), patch((0, 2, 2, "return x+2"))
+    )
+    diff, r = solve(tmp_path, "one.py:2", provider=model)
+    assert any("unreachable" in e.get("reason", "") for e in r["events"])
+    assert "-    return x+1" in diff
+
+
 def test_checkout_rejects_noncommit(tmp_path):
     with pytest.raises(ValueError):
         checkout(tmp_path, "owner/name", "../bad", tmp_path, False)

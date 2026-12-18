@@ -93,6 +93,25 @@ def compatible(old, new, rule):
     return added == 1 and before == layout(new)
 
 
+def unreachable(tree):
+    """Count direct unreachable statements, preserving pre-existing legacy code."""
+    from collections import Counter
+
+    result = Counter()
+    for node in ast.walk(tree):
+        for field in ("body", "orelse", "finalbody"):
+            statements = getattr(node, field, None)
+            if not isinstance(statements, list):
+                continue
+            terminated = False
+            for stmt in statements:
+                if terminated:
+                    result[ast.dump(stmt)] += 1
+                if isinstance(stmt, (ast.Return, ast.Raise, ast.Continue, ast.Break)):
+                    terminated = True
+    return result
+
+
 def review(root, proposal):
     """All offsets are against the unmodified base. Reject partial and overlapping transactions."""
     if not 1 <= len(proposal.edits) <= 12:
@@ -135,6 +154,8 @@ def review(root, proposal):
                 ast.parse(old), ast.parse(new), proposal.rule
             ):
                 raise ValueError("public function contract changed")
+            if unreachable(ast.parse(new)) - unreachable(ast.parse(old)):
+                raise ValueError("unreachable statements after terminator")
             compile(new, name, "exec", dont_inherit=True)
             if "\r\n" in original:
                 new = new.replace("\n", "\r\n")
