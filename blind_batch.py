@@ -67,7 +67,7 @@ def population_for(mode, folder, verified, download=False):
     return original
 
 
-def batch(mode, shard):
+def batch(mode, shard, retained=None):
     folder, out = Path("runs/data"), Path("runs/batch")
     if shard not in range(SHARDS[mode]):
         raise ValueError("invalid shard")
@@ -77,7 +77,26 @@ def batch(mode, shard):
     ]
     records = []
     predictions = []
+    carry = {}
+    frozen = {}
+    if retained is not None:
+        if mode != "lite":
+            raise ValueError("retention is only for Lite")
+        from lite_report import verify_batch
+
+        previous, _ = verify_batch(retained, [(key, sha) for key, _, sha, _ in rows])
+        carry = {r["id"]: r for r in previous}
+        for line in (retained / "repo.jsonl").read_bytes().splitlines():
+            frozen_row = json.loads(line)
+            frozen[frozen_row["instance_id"]] = frozen_row
     for key, repo, sha, issue in rows:
+        if key in frozen:
+            existing = carry[key]
+            existing.pop("verdict", None)
+            records.append(existing)
+            predictions.append(frozen[key])
+            freeze(out, records, predictions)
+            continue
         row = {"id": key, "base": sha, "status": "abstained"}
         try:
             with tempfile.TemporaryDirectory() as tmp:
@@ -125,5 +144,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=list(SHARDS))
     p.add_argument("shard", type=int)
+    p.add_argument("--retain", type=Path)
     args = p.parse_args()
-    batch(args.mode, args.shard)
+    batch(args.mode, args.shard, args.retain)

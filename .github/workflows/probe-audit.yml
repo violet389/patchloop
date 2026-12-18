@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [verified, lite, paired]
+        options: [verified, lite, paired, holdout]
         required: true
 permissions:
   contents: read
@@ -39,6 +39,7 @@ jobs:
             verified) source=50288564228 ;;
             lite) source=50288582456 ;;
             paired) source=50288915873 ;;
+            holdout) source=50289996838 ;;
           esac
           gh run download "$source" -R violet389/patchloop -p 'frozen-predictions-*' -D runs/input
       - name: Replay final scripts in isolated containers
