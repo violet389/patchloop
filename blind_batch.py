@@ -67,7 +67,7 @@ def population_for(mode, folder, verified, download=False):
     return original
 
 
-def batch(mode, shard, retained=None):
+def batch(mode, shard, retained=None, recover=None):
     folder, out = Path("runs/data"), Path("runs/batch")
     if shard not in range(SHARDS[mode]):
         raise ValueError("invalid shard")
@@ -75,6 +75,18 @@ def batch(mode, shard, retained=None):
     rows = population_for(mode, folder, folder / "verified.parquet", True)[
         shard :: SHARDS[mode]
     ]
+    if recover is not None:
+        from lite_report import verify_batch
+
+        prev, _ = verify_batch(recover, [(k, sha) for k, _, sha, _ in rows])
+        rows = [
+            item
+            for item, record in zip(rows, prev)
+            if record.get("error") == "URLError"
+            and record["status"] == "inference_error"
+        ]
+        if not rows:
+            raise ValueError("nothing to recover")
     records = []
     predictions = []
     carry = {}
@@ -98,11 +110,13 @@ def batch(mode, shard, retained=None):
             freeze(out, records, predictions)
             continue
         row = {"id": key, "base": sha, "status": "abstained"}
+        stage = "checkout"
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 checkout(folder, repo, sha, root, True)
                 root.chmod(0o755)
+                stage = "inference"
                 engine = solve
                 if mode == "paired":
                     from cooperative import solve as engine
@@ -123,7 +137,7 @@ def batch(mode, shard, retained=None):
                     )
         except Exception as exc:  # noqa: BLE001 - isolate and record failures
             row.update(
-                status="inference_error",
+                status=stage + "_error",
                 error=type(exc).__name__,
                 detail=str(exc)[:180],
             )
@@ -145,5 +159,6 @@ if __name__ == "__main__":
     p.add_argument("mode", choices=list(SHARDS))
     p.add_argument("shard", type=int)
     p.add_argument("--retain", type=Path)
+    p.add_argument("--recover", type=Path)
     args = p.parse_args()
-    batch(args.mode, args.shard, args.retain)
+    batch(args.mode, args.shard, args.retain, args.recover)

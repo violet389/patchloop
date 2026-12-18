@@ -35,6 +35,10 @@ def main():
         contextlib.redirect_stderr(sink),
     ):
         try:
+            if payload["package"] == "django":
+                import pymysql
+
+                pymysql.install_as_MySQLdb()
             if payload["package"] == "django" and "settings.configure" not in source:
                 from django.conf import settings
 
@@ -50,9 +54,6 @@ def main():
                     },
                 )
                 import django
-                import pymysql
-
-                pymysql.install_as_MySQLdb()
 
                 django.setup()
             sys.setprofile(observe)
