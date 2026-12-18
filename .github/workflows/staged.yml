@@ -1,0 +1,90 @@
+name: Staged 7B SWE-bench Lite
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Run every shard or one two-case smoke test
+        type: choice
+        options: [smoke, full]
+        default: smoke
+permissions:
+  contents: read
+concurrency:
+  group: patchloop-staged-${{ inputs.scope }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        shard: ${{ fromJSON(inputs.scope == 'full' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]' || '[0]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 290
+    env:
+      SHARD: ${{ matrix.shard }}
+      SCOPE: ${{ inputs.scope }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install verified CPU inference runtime
+        run: |
+          python -m pip install -q -r requirements.txt duckdb==1.5.6
+          mkdir -p runs/bin
+          curl -fsSL --retry 3 https://github.com/ggml-org/llama.cpp/releases/download/b13435/llama-b13435-bin-ubuntu-x64.tar.gz -o runs/llama.tar.gz
+          echo '019514439e3397a7c83686c3529132bfe75787e6fd9893214a1416b84763f045  runs/llama.tar.gz' | sha256sum -c -
+          tar xzf runs/llama.tar.gz -C runs/bin --strip-components=1
+          curl -fsSL --retry 3 https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf -o runs/model.gguf
+          echo '509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c  runs/model.gguf' | sha256sum -c -
+      - name: Explore and freeze autonomous predictions
+        run: |
+          export LD_LIBRARY_PATH="$PWD/runs/bin"
+          runs/bin/llama-server --host 127.0.0.1 --port 8089 -m runs/model.gguf -c 8192 -np 1 -t 4 --no-webui >runs/inference.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if curl -fs http://127.0.0.1:8089/health; then break; fi
+            if ! kill -0 "$pid"; then tail -15 runs/inference.log; exit 1; fi
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:8089/health
+          echo
+          flags=()
+          if [[ "$SCOPE" = smoke ]]; then flags+=(--limit 2); fi
+          python lite_full.py --shard "$SHARD" --download --staged "${flags[@]}"
+          sha256sum runs/batch/repo.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-predictions-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/repo.jsonl
+            runs/batch/coverage.json
+            runs/batch/generation.json
+      - name: Grade applicable predictions with the official harness
+        if: inputs.scope == 'full'
+        run: |
+          python -c "import json; rows=json.load(open('runs/batch/coverage.json')); assert len(rows)==20 and all(x['status'] in ('applicable','abstained') for x in rows)"
+          if ! test -s runs/batch/repo.jsonl; then echo 'No applicable candidates'; exit 0; fi
+          unlink runs/model.gguf
+          python -m venv .venv-eval
+          .venv-eval/bin/python -m pip install -q swebench==5.0.2
+          .venv-eval/bin/python official.py --folder runs/batch --workers 2 --timeout 1200 --run "agent-${{ github.run_id }}-$SHARD-${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.scope == 'full' || inputs.scope == 'smoke')
+        with:
+          name: autonomous-evidence-${{ matrix.shard }}
+          retention-days: 14
+          path: |
+            runs/batch/coverage.json
+            runs/batch/official.json
+            runs/batch/generation.json
+            patchloop-repo.*.json
