@@ -10,6 +10,21 @@ def record(**fields):
     }
 
 
+def render(payload):
+    """Preserve source indentation and real line breaks for the code model."""
+    import json
+
+    parts = ["Issue", payload["issue"], "File indexes", json.dumps(payload["files"])]
+    for i, view in payload["windows"].items():
+        parts.append(f"File {i} ({payload['files'][i]})")
+        parts.append(view)
+    if payload.get("staged"):
+        parts.append("Staged: " + json.dumps(payload["staged"]))
+    parts.append("Observation: " + str(payload["observation"]))
+    parts.append(f"Choose the next JSON action. Actions left: {payload['steps_left']}")
+    return "\n".join(parts)
+
+
 def action_schema(payload):
     visible = payload["windows"]
     ids = list(payload["files"])

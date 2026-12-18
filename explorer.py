@@ -138,6 +138,29 @@ class Browser:
             results.append((score(path) + min(best[0], 100) * 0.65, path, line))
         return [(p, n) for _, p, n in sorted(results, reverse=True)[:limit]]
 
+    def implementation(self, path, line):
+        """Move hits inside long documentation blocks to the first executable line."""
+        try:
+            tree = ast.parse(self.texts[path])
+        except (SyntaxError, RecursionError):
+            return line
+        for fn in ast.walk(tree):
+            if not isinstance(
+                fn, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+            ):
+                continue
+            first = fn.body[0]
+            if (
+                isinstance(first, ast.Expr)
+                and isinstance(first.value, ast.Constant)
+                and isinstance(first.value.value, str)
+                and len(fn.body) > 1
+                and fn.lineno <= line <= first.end_lineno
+                and first.end_lineno - fn.lineno >= 8
+            ):
+                return fn.body[1].lineno
+        return line
+
     def read(self, path, line, radius=14):
         if path not in self.texts or type(line) != int:
             raise ValueError("unknown location")
