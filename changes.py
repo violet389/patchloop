@@ -2,11 +2,11 @@
 
 import ast
 import difflib
-from dataclasses import dataclass
-from pathlib import Path
 import re
 import subprocess
 import tempfile
+from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -26,16 +26,21 @@ def source(root, name):
     if not isinstance(name, str) or not re.fullmatch(r"[\w/-]+\.py", name):
         raise ValueError("invalid module path")
     rel = Path(name)
-    if rel.is_absolute() or any(
-        x.startswith(("test_", "tests"))
-        or x in ("test", "conftest.py", "setup.py", "venv")
-        or x.endswith("_test.py")
-        for x in rel.parts
+    if (
+        rel.as_posix() != name
+        or rel.is_absolute()
+        or any(
+            x.startswith(("test_", "tests"))
+            or x in ("test", "conftest.py", "setup.py", "venv")
+            or x.endswith("_test.py")
+            for x in (part.lower() for part in rel.parts)
+        )
     ):
         raise ValueError("source modules only")
     target = root / rel
     if (
-        target.is_symlink()
+        not target.is_file()
+        or target.is_symlink()
         or not target.resolve().is_relative_to(root.resolve())
         or target.stat().st_size > 1_000_000
     ):
@@ -44,11 +49,48 @@ def source(root, name):
 
 
 def layout(tree):
-    return [
-        (n.name, ast.dump(n.args), [ast.dump(d) for d in n.decorator_list])
-        for n in ast.walk(tree)
-        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-    ]
+    def walk(node, owner=()):
+        for n in ast.iter_child_nodes(node):
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                here = owner + (n.name,)
+                decorators = tuple(ast.dump(d) for d in n.decorator_list)
+                if isinstance(n, ast.ClassDef):
+                    signature = tuple(ast.dump(b) for b in n.bases + n.keywords)
+                else:
+                    signature = (
+                        ast.dump(n.args),
+                        ast.dump(n.returns) if n.returns else None,
+                    )
+                yield (here, type(n), decorators, signature)
+                yield from walk(n, here)
+            else:
+                yield from walk(n, owner)
+
+    return list(walk(tree))
+
+
+def compatible(old, new, rule):
+    before = layout(old)
+    if rule != "binary-reader":
+        return before == layout(new)
+    # The only approved extension is the literal, optional read-only API.
+    added = 0
+    for node in ast.walk(new):
+        if not isinstance(node, ast.FunctionDef):
+            continue
+        args = node.args
+        if [a.arg for a in args.kwonlyargs] != ["text", "mode"]:
+            continue
+        if [ast.unparse(a) for a in args.kwonlyargs] != ["text: bool", "mode: str"]:
+            continue
+        if any(v is None for v in args.kw_defaults) or [
+            ast.unparse(v) for v in args.kw_defaults
+        ] != ["True", "''"]:
+            continue
+        args.kwonlyargs.clear()
+        args.kw_defaults.clear()
+        added += 1
+    return added == 1 and before == layout(new)
 
 
 def review(root, proposal):
@@ -66,7 +108,7 @@ def review(root, proposal):
         ):
             raise ValueError("invalid edit")
         grouped.setdefault(edit.path, []).append(edit)
-    if len(grouped) > 4:
+    if len(grouped) > 4 or len({p.casefold() for p in grouped}) != len(grouped):
         raise ValueError("file budget")
     updated = {}
     chunks = []
@@ -89,7 +131,9 @@ def review(root, proposal):
                     raise ValueError("overlapping anchors")
                 new = new[:a] + v + new[b:]
                 pos = a
-            if new == old or layout(ast.parse(new)) != layout(ast.parse(old)):
+            if new == old or not compatible(
+                ast.parse(old), ast.parse(new), proposal.rule
+            ):
                 raise ValueError("public function contract changed")
             compile(new, name, "exec", dont_inherit=True)
             if "\r\n" in original:

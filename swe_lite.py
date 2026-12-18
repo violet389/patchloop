@@ -24,9 +24,7 @@ DATA = "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/resolve/b0dde10
 DIGEST = "438e281d80587aa7be470896ce410557002fde02d2ceee3e099331d308f62dd3"
 
 
-def inputs(folder, download=False):
-    import duckdb
-
+def dataset(folder, download=False):
     folder.mkdir(parents=True, exist_ok=True)
     src = folder / "lite.parquet"
     if download and not src.exists():
@@ -34,6 +32,13 @@ def inputs(folder, download=False):
             src.write_bytes(r.read())
     if sha256(src.read_bytes()).hexdigest() != DIGEST:
         raise ValueError("unexpected dataset")
+    return src
+
+
+def inputs(folder, download=False):
+    import duckdb
+
+    src = dataset(folder, download)
     # Do not request reference patches, test patches, hints or grading metadata.
     rows = (
         duckdb.connect()

@@ -1,0 +1,30 @@
+{
+  "ranking_sha256": "3846473dcdd26db269019e94233e8667b5e04bdb0a8dbda0fc7b38c08705cf86",
+  "prediction_sha256": "0f88622a23ac22b9a4ed03d541717e5df8c825a6f0e3b746f41db7faa29846c9",
+  "file_hits": {
+    "pallets/flask": {
+      "total": 3,
+      "focused_top1": 1,
+      "focused_top3": 3,
+      "hybrid_top1": 0,
+      "hybrid_top3": 1,
+      "lexical_top1": 1,
+      "lexical_top3": 1
+    },
+    "mwaskom/seaborn": {
+      "total": 4,
+      "focused_top1": 2,
+      "focused_top3": 4,
+      "hybrid_top1": 1,
+      "hybrid_top3": 4,
+      "lexical_top1": 2,
+      "lexical_top3": 3
+    },
+    "psf/requests": {
+      "total": 6,
+      "hybrid_top1": 3,
+      "hybrid_top3": 5,
+      "changed_overlap": 6
+    }
+  }
+}

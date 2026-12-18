@@ -1,19 +1,19 @@
 """Local, non-executing repository planner. A proposed change still needs tests."""
 
 import argparse
-from dataclasses import asdict
 import json
-from pathlib import Path
 import re
+from dataclasses import asdict
+from pathlib import Path
 
 from changes import review, structured
 from code_index import Encoder, Index
 from recipes import proposals
 
 
-def locate(index, issue, budget):
+def locate(index, issue, budget, focused=True):
     """Rerank structural evidence while keeping full functions within the same token cap."""
-    ctx = index.select(issue, budget)
+    ctx = index.select(issue, budget, focused=focused)
     chosen = ctx["locations"]
     # Helper definitions and handlers provide evidence across the public API boundary.
     calls = set()
@@ -31,8 +31,33 @@ def locate(index, issue, budget):
     return ctx
 
 
-def propose(root, index, issue, budget=4096, provider=None):
-    context = locate(index, issue, budget)
+def docker_gate(base):
+    """Only for self-contained pytest projects supported by the local image."""
+    import tempfile
+
+    from patchloop import snapshot
+    from runner import run_tests
+    from strategy import verify_results
+
+    baseline = run_tests(base, docker=True)
+    if baseline["status"] != "fail" or not baseline["failed"]:
+        raise ValueError("no reproduced pytest failure")
+
+    def validate(updated):
+        with tempfile.TemporaryDirectory() as workspace:
+            trial = Path(workspace) / "candidate"
+            snapshot(base, trial)
+            for name, text in updated.items():
+                (trial / name).write_bytes(text.encode())
+            return verify_results(baseline, run_tests(trial, docker=True))
+
+    return validate
+
+
+def propose(
+    root, index, issue, budget=4096, provider=None, validator=None, focused=True
+):
+    context = locate(index, issue, budget, focused)
     selected = context["locations"]
     # Related files are searched locally. They are not appended to model messages.
     paths = list(dict.fromkeys(s["path"] for s in selected + context["related"]))
@@ -45,6 +70,8 @@ def propose(root, index, issue, budget=4096, provider=None):
         "model_tokens": 0,
     }
 
+    tried = set()
+
     def candidates():
         yield from proposals(root, issue, selected + context["related"])
         if provider:
@@ -54,6 +81,7 @@ def propose(root, index, issue, budget=4096, provider=None):
                     {
                         "issue": issue[:3000],
                         "functions": selected,
+                        "caller_to_callee": context["links"],
                         "feedback": report["attempts"][-2:],
                     },
                     1200,
@@ -77,25 +105,61 @@ def propose(root, index, issue, budget=4096, provider=None):
         except (ValueError, SyntaxError, TypeError):
             report["attempts"].append({"rule": p.rule, "result": "invalid patch"})
             continue
+        if diff in tried:
+            report["attempts"].append({"rule": p.rule, "result": "duplicate patch"})
+            continue
+        tried.add(diff)
+        if validator and not validator(updated):
+            report["attempts"].append({"rule": p.rule, "result": "regression rejected"})
+            continue
         report["attempts"].append({"rule": p.rule, "result": "checked"})
-        report.update(status="applicable", files=sorted(updated), edits=len(p.edits))
+        report.update(
+            status="regression_passed" if validator else "applicable",
+            files=sorted(updated),
+            edits=len(p.edits),
+        )
         return diff, report
     return "", report
 
 
-def benchmark(folder, model, out, download=False):
-    from swe_lite import inputs, materialize
+def benchmark(folder, model, out, download=False, suite="requests"):
     import tempfile
     from hashlib import sha256
+
+    from swe_lite import inputs, materialize
 
     encoder = Encoder(model)
     rows = []
     predictions = []
-    for instance, sha, issue, archive in inputs(folder, download):
+    from transfer import connect, extract
+
+    if suite == "flask":
+        # Reuse the pinned dataset downloader without accessing Requests archives.
+        from swe_lite import dataset
+
+        dataset(folder, download)
+        cases = (
+            connect(folder)
+            .filter("repo='pallets/flask'")
+            .select("instance_id,base_commit,problem_statement,repo")
+            .order("instance_id")
+            .fetchall()
+        )
+        if len(cases) != 3:
+            raise ValueError("unexpected suite size")
+    else:
+        cases = inputs(folder, download)
+    for instance, sha, issue, archive in cases:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            materialize(archive, sha, root)
-            diff, record = propose(root, Index(root, encoder), issue)
+            if suite == "flask":
+                extract(folder, download, root, archive, sha)
+            else:
+                materialize(archive, sha, root)
+            # Preserve the original benchmark configuration across ranking experiments.
+            diff, record = propose(
+                root, Index(root, encoder), issue, focused=suite != "requests"
+            )
             print(instance, record["ranked_files"], record["attempts"], flush=True)
             predictions.append(
                 {
@@ -123,25 +187,40 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("runs/repo"))
     parser.add_argument("--data", type=Path, default=Path("runs/data"))
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--suite", choices=["requests", "flask"], default="requests")
     parser.add_argument("--root", type=Path)
     parser.add_argument("--issue")
     parser.add_argument("--llm", action="store_true")
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="Require a failing baseline and passing pytest replay in Docker",
+    )
     args = parser.parse_args()
     if args.root:
         if not args.issue:
             parser.error("--issue required")
-        from model import ask
+        import tempfile
 
-        diff, result = propose(
-            args.root,
-            Index(args.root, Encoder(args.model)),
-            args.issue,
-            provider=ask if args.llm else None,
-        )
+        from model import ask
+        from patchloop import snapshot
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = args.root
+            if args.verify:
+                root = Path(tmp) / "base"
+                snapshot(args.root, root)
+            diff, result = propose(
+                root,
+                Index(root, Encoder(args.model)),
+                args.issue,
+                provider=ask if args.llm else None,
+                validator=docker_gate(root) if args.verify else None,
+            )
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "proposal.patch").write_bytes(diff.encode())
         print(json.dumps(result, indent=2))
-    elif args.llm:
+    elif args.llm or args.verify:
         parser.error("benchmark mode is offline")
     else:
-        benchmark(args.data, args.model, args.output, args.download)
+        benchmark(args.data, args.model, args.output, args.download, args.suite)

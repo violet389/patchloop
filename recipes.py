@@ -6,6 +6,7 @@ HTTP-client sources. No instance IDs, test patches or reference solutions are in
 
 import ast
 import re
+
 from changes import Edit, Proposal, source
 
 
@@ -250,3 +251,7 @@ def proposals(root, issue, locations):
     for path, text in files.items():
         yield from local_rules(path, text, issue)
     yield from exception_rules(files, issue)
+    from features import features
+
+    for path, text in files.items():
+        yield from features(path, text, issue)

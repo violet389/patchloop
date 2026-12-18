@@ -5,7 +5,7 @@ on:
       suite:
         description: Public development slice
         type: choice
-        options: [requests]
+        options: [requests, flask]
         default: requests
 permissions:
   contents: read
@@ -20,6 +20,7 @@ jobs:
     env:
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_DISABLE_XET: "1"
+      LITE_SUITE: ${{ inputs.suite }}
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "1"
     steps:
@@ -33,7 +34,7 @@ jobs:
         run: |
           python -m pip install -r requirements.txt -r requirements-bench.txt
           python code_index.py runs/bge
-          python repository.py --download
+          python repository.py --download --suite "$LITE_SUITE"
           sha256sum runs/repo/repo.jsonl
       - name: Run official isolated harness
         run: |
@@ -46,7 +47,7 @@ jobs:
         run: |
           df -h /
           if test -f runs/repo/official.json; then
-            echo '### SWE-bench Lite · Requests' >> "$GITHUB_STEP_SUMMARY"
+            echo "### SWE-bench Lite · $LITE_SUITE" >> "$GITHUB_STEP_SUMMARY"
             echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
             cat runs/repo/official.json >> "$GITHUB_STEP_SUMMARY"
             echo '~~~' >> "$GITHUB_STEP_SUMMARY"

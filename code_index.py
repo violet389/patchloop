@@ -1,12 +1,12 @@
 """Tree-sitter definitions, Python AST validation, stack frames and optional dense ranking."""
 
-from pathlib import Path
-from dataclasses import asdict
 import ast
 import hashlib
 import re
 from collections import Counter
+from dataclasses import asdict
 from math import log
+from pathlib import Path
 
 from engine import Span
 
@@ -25,8 +25,8 @@ def verify(name, data):
 
 class Encoder:
     def __init__(self, folder):
-        from tokenizers import Tokenizer
         import onnxruntime as ort
+        from tokenizers import Tokenizer
 
         def read(k):
             return verify(k, (Path(folder) / Path(k).name).read_bytes())
@@ -70,8 +70,8 @@ class Encoder:
 
 
 def symbols(root):
-    from tree_sitter import Language, Parser
     import tree_sitter_python
+    from tree_sitter import Language, Parser
 
     parser = Parser(Language(tree_sitter_python.language()))
     for file in sorted(root.rglob("*.py")):
@@ -129,6 +129,45 @@ def words(text):
     return set(re.findall("[a-zA-Z][a-zA-Z0-9]+", text.lower()))
 
 
+def imported_edges(rows, modules):
+    """Resolve direct imports statically, including relative imports and local aliases."""
+    top = {}
+    for path, tree in modules.items():
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                top[path, node.name] = node.lineno - 1
+    targets = {(s.path, s.start): i for i, (s, _) in enumerate(rows)}
+    imports = {}
+    for path, tree in modules.items():
+        for stmt in tree.body:
+            if not isinstance(stmt, ast.ImportFrom) or not stmt.module:
+                continue
+            suffix = stmt.module.replace(".", "/") + ".py"
+            if stmt.level:
+                parts = path.split("/")
+                if stmt.level >= len(parts):
+                    continue
+                suffix = "/".join(parts[: -stmt.level] + [suffix])
+                matches = [suffix] if suffix in modules else []
+            else:
+                matches = [
+                    f for f in modules if f == suffix or f.endswith("/" + suffix)
+                ]
+            if len(matches) != 1:
+                continue
+            for item in stmt.names:
+                dst = matches[0]
+                idx = targets.get((dst, top.get((dst, item.name))))
+                imports.setdefault((path, item.asname or item.name), set()).add(idx)
+    for i, (span, calls) in enumerate(rows):
+        for name in calls:
+            matches = imports.get((span.path, name), set())
+            if len(matches) == 1:
+                (target,) = matches
+                if target is not None and target != i:
+                    yield i, target
+
+
 class Index:
     def __init__(self, root, encoder):
         self.encoder = encoder
@@ -139,13 +178,16 @@ class Index:
         self.vectors = None
         self.df = Counter(k for keys in self.keys for k in keys)
         self.owners = {}
+        modules = {}
         for path in {s.path for s in self.spans}:
             module = ast.parse((root / path).read_text(encoding="utf8"))
+            modules[path] = module
             for cls in ast.walk(module):
                 if isinstance(cls, ast.ClassDef):
                     for fn in cls.body:
                         if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
                             self.owners[path, fn.lineno - 1] = cls.name
+        self.imported_edges = set(imported_edges(rows, modules))
         names = {}
         for i, s in enumerate(self.spans):
             names.setdefault(s.name, []).append(i)
@@ -156,7 +198,7 @@ class Index:
             if len(names.get(k, [])) == 1 and names[k][0] != i
         }
 
-    def select(self, signal, budget, symbol=None, hybrid=True):
+    def select(self, signal, budget, symbol=None, hybrid=True, focused=False):
         terms = words(signal)
         frames = re.findall(
             r'([\w./-]+\.py)(?::|", line )(\d+)', signal.replace("\\", "/")
@@ -181,6 +223,25 @@ class Index:
             for line in signal.splitlines()
             if 8 <= len(line.strip()) <= 190 and any(c in line for c in "(=.[")
         }
+
+        title = signal.strip().split("\n", 1)[0][:240]
+        title_ids = {x.lower() for x in re.findall(r"[A-Za-z_]\w{2,}", title)}
+        title_pairs = set(re.findall(r"(?=(\w+)\.(\w+))", title))
+
+        def focus(span, owner):
+            # API names in the title are less noisy than deep framework frames.
+            if (owner, span.name) in title_pairs:
+                return 155
+            if span.name.lower() in title_ids:
+                return 48
+            if owner and owner.lower() in title_ids:
+                return 48 if span.name in {"__init__", "__call__"} else 21
+            if (
+                span.name.endswith(("_command", "_cmd"))
+                and span.name.rsplit("_", 1)[0].lower() in title_ids
+            ):
+                return 58
+            return 0
 
         def score(i):
             s = self.spans[i]
@@ -208,6 +269,7 @@ class Index:
             )
             return (
                 250 * (symbol == s.name)
+                + (focus(s, owner) if focused else 0)
                 + 75 * stack
                 + 36 * exact
                 + 18 * filename
@@ -221,11 +283,12 @@ class Index:
             )
 
         ordered = sorted(range(len(self.spans)), key=score, reverse=True)
+        edges = self.edges | self.imported_edges if focused else self.edges
         if hybrid:
             roots = ordered[:2]
             near = [
                 j if i in roots else i
-                for i, j in sorted(self.edges)
+                for i, j in sorted(edges)
                 if i in roots or j in roots
             ]
             # Keep three direct matches before following one-hop neighbors.
@@ -242,7 +305,7 @@ class Index:
             "locations": [asdict(self.spans[i]) for i in chosen],
             "links": [
                 [chosen[a], chosen[b]]
-                for a, b in sorted(self.edges)
+                for a, b in sorted(edges)
                 if a in chosen and b in chosen
             ],
             "context_report": {
@@ -250,7 +313,7 @@ class Index:
                 "symbols": len(self.spans),
                 "budget": budget,
                 "tokens": used,
-                "edges": len(self.edges),
+                "edges": len(edges),
                 "frames": len(frames),
             },
         }
