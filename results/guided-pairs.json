@@ -1,0 +1,54 @@
+{
+  "compared": [
+    "https://github.com/violet389/patchloop/actions/runs/50223368723",
+    "https://github.com/violet389/patchloop/actions/runs/50230601365"
+  ],
+  "multi_file_candidates": {
+    "sympy__sympy-11897": "unresolved",
+    "sympy__sympy-13915": "unresolved",
+    "sympy__sympy-21055": "unresolved"
+  },
+  "net_solved": 9,
+  "non_submission_rejections": {
+    "Ambiguous": 23,
+    "IndentationError unexpected indent near line 180": 1,
+    "IndentationError unexpected indent near line 275": 2,
+    "IndentationError unexpected indent near line 381": 2,
+    "IndentationError unexpected indent near line 744": 2,
+    "IndentationError unexpected indent near line 88": 1,
+    "IndentationError unexpected indent near line 94": 2,
+    "IndentationError unindent does not match any outer indentation level near line 212": 2,
+    "JSONDecodeError": 5,
+    "SyntaxError unmatched ']' near line 133": 1,
+    "already read": 10,
+    "bad replacement": 4,
+    "before must match once; copy a unique exact snippet from the named file": 259,
+    "invalid search": 10,
+    "no behavior change in django/db/backends/base/schema.py": 2,
+    "no new matches": 3,
+    "overlapping edits": 2,
+    "public function contract changed": 12,
+    "unreachable statements after terminator": 4
+  },
+  "percentage_point_change": 3.0,
+  "population": 300,
+  "read_hits_gained": 25,
+  "read_hits_lost": 7,
+  "solved_both": [
+    "django__django-13658",
+    "django__django-14382",
+    "pytest-dev__pytest-5227"
+  ],
+  "solved_only_after": [
+    "django__django-11179",
+    "django__django-14855",
+    "django__django-15347",
+    "django__django-15814",
+    "django__django-16139",
+    "django__django-16255",
+    "sphinx-doc__sphinx-8595",
+    "sphinx-doc__sphinx-8713",
+    "sympy__sympy-22714"
+  ],
+  "solved_only_before": []
+}

@@ -1,10 +1,32 @@
 # PatchLoop
 
-[自主修复与复现](AUTONOMOUS.md) · [模型工具循环](autonomous.py) · [运行轨迹](results/docker-demo.json) · [全量逐题报告](results/second-pass.json)
+[7B 修复器](guided.py) · [复现指南](GUIDED.md) · [全量逐题报告](results/third-pass.json) · [配对比较](results/guided-pairs.json) · [跨文件演示](results/guided-demos.json)
 
-给定 Python 项目和缺陷描述，PatchLoop 可以查找源文件、沿调用关系定位实现、在多个窗口暂存修改，并在隔离副本中复测。默认不改源仓库。模型连接到本机 llama.cpp，SWE-bench 实验使用开源 Qwen2.5-Coder-1.5B-Instruct Q4_K_M。
+给定 Python 项目和缺陷描述，PatchLoop 可以查找源文件、沿调用关系定位实现、在多个窗口暂存修改，并在隔离副本中复测。默认不改源仓库。模型连接到本机 llama.cpp，SWE-bench 实验对比了 Qwen2.5-Coder-Instruct 的 1.5B 和 7B 量化版本。
 
-## SWE-bench Lite 全量尝试
+## SWE-bench Lite 7B 全量评测
+
+[15 组生成与官方工具评分](https://github.com/violet389/patchloop/actions/runs/50230601365) · [本轮固定生成版本](https://github.com/violet389/patchloop/tree/39895a8)
+
+| 指标 | 1.5B 第二轮 | 7B 第三轮 |
+| --- | ---: | ---: |
+| 完成模型推理 | 300 | 300 |
+| 模型主动补查的题数 | 0 | 259 |
+| 模型主动跨文件读取的题数 | 0 | 172 |
+| 读到参考补丁涉及的文件 | 170 | 188 |
+| 有可应用补丁且获得评分 | 102 | 138 |
+| 修改过参考补丁涉及的文件 | 45 | 82 |
+| 跨文件候选 / 其中解决 | 0 / 0 | 3 / 0 |
+| 解决题数 | 3 | **12** |
+| 全量解决率（含弃答） | 1.0% | **4.0%** |
+
+保留上轮 3 题，新解决 Django 6 题、Sphinx 2 题、SymPy 1 题。本轮 126 份补丁未通过，162 题没有合格补丁。没有待评分的非空补丁。两轮初始检索 Top-1、Top-3 都是 150 和 201 题。模型、提示、编辑协议、预算和评分超时设置有变化。结果为使用 SWE-bench Harness 5.0.2 自行评测，未提交榜单，未做独立盲测。
+
+全量实验采用单次导航和原文定位。后续的多跳探索、原生 Python 函数生成、部分修复组合在合成项目上单独验证。[订单](https://github.com/violet389/patchloop/actions/runs/50231052260) 和 [商品目录](https://github.com/violet389/patchloop/actions/runs/50240314237) 均由 7B 模型生成双文件补丁，通过 Docker 回归和独立验收。真实基准中三份跨文件补丁均未解决对应问题。
+
+## 1.5B 两轮基线
+
+[基线复现](AUTONOMOUS.md) · [原版执行循环](autonomous.py)
 
 [首轮生成](https://github.com/violet389/patchloop/actions/runs/50221767866) · [首轮复评](https://github.com/violet389/patchloop/actions/runs/50223205611) · [第二轮生成和评分](https://github.com/violet389/patchloop/actions/runs/50223368723)
 

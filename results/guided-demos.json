@@ -1,0 +1,1179 @@
+[
+  {
+    "scenario": "orders",
+    "run": 50229102969,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "stock.py",
+          "line": 1,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "price.py",
+          "line": 1,
+          "source": "search"
+        },
+        {
+          "tool": "reject",
+          "reason": "no new matches"
+        },
+        {
+          "tool": "reject",
+          "reason": "no new matches"
+        },
+        {
+          "tool": "edit",
+          "hash": "1bd53139d061f57091ebb7516a835a6b0c1366c5b2b8b0000043774fd35252ad",
+          "files": [
+            "price.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        }
+      ],
+      "prompt_tokens": 885,
+      "completion_tokens": 154
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "orders",
+    "run": 50230615882,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "stock.py",
+          "line": 1,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "price.py",
+          "line": 1,
+          "source": "search"
+        },
+        {
+          "tool": "edit",
+          "hash": "1bd53139d061f57091ebb7516a835a6b0c1366c5b2b8b0000043774fd35252ad",
+          "files": [
+            "price.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        }
+      ],
+      "prompt_tokens": 1907,
+      "completion_tokens": 329
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "orders",
+    "run": 50231052260,
+    "trace": {
+      "status": "regression_passed",
+      "events": [
+        {
+          "tool": "read",
+          "file": "stock.py",
+          "line": 1,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "price.py",
+          "line": 1,
+          "source": "search"
+        },
+        {
+          "tool": "edit",
+          "hash": "1bd53139d061f57091ebb7516a835a6b0c1366c5b2b8b0000043774fd35252ad",
+          "files": [
+            "price.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "retain",
+          "files": [
+            "price.py"
+          ],
+          "fixed_count": 1
+        },
+        {
+          "tool": "edit",
+          "hash": "dbc8cf156942574207a4004a00eefff00981d740fa3f118651473c0aed58c7f7",
+          "files": [
+            "price.py",
+            "stock.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": true
+        }
+      ],
+      "prompt_tokens": 822,
+      "completion_tokens": 155,
+      "files": [
+        "price.py",
+        "stock.py"
+      ],
+      "edits": 2
+    },
+    "diff": "--- a/price.py\n+++ b/price.py\n@@ -1,2 +1,2 @@\n def line_total(unit_price, units):\n-    return unit_price + units\n+    return unit_price * units\n--- a/stock.py\n+++ b/stock.py\n@@ -1,2 +1,2 @@\n def enough(stock, units):\n-    return stock > units\n+    return stock >= units\n"
+  },
+  {
+    "scenario": "catalog",
+    "run": 50231065673,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "reject",
+          "reason": "no new matches"
+        },
+        {
+          "tool": "reject",
+          "reason": "no new matches"
+        },
+        {
+          "tool": "reject",
+          "reason": "no new matches"
+        },
+        {
+          "tool": "edit",
+          "hash": "b3c1ff4250aee3d9c830dd587856d118671bcdcc0296f2468413bb5e27f96f4a",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "edit",
+          "hash": "d102fd4ebddfadaafc6ecf20e0f30e81085fc2bedbb2d3fef687038b855b2b65",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        }
+      ],
+      "prompt_tokens": 2954,
+      "completion_tokens": 821
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50231653812,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "prompt_tokens": 3128,
+      "completion_tokens": 1422
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50232972300,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "reject",
+          "reason": "write only body statements"
+        },
+        {
+          "tool": "reject",
+          "reason": "write only body statements"
+        },
+        {
+          "tool": "reject",
+          "reason": "write only body statements"
+        },
+        {
+          "tool": "reject",
+          "reason": "write only body statements"
+        },
+        {
+          "tool": "reject",
+          "reason": "write only body statements"
+        }
+      ],
+      "prompt_tokens": 2687,
+      "completion_tokens": 1215
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50233845461,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "40400dc2df0d754f9eae9838240462034740c59e22156397c267d7c3f9e6a977",
+          "files": [
+            "catalog.py",
+            "reader.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "07eacf7196f62a4ba5f94ed17635920d6263ccf0da13b46de63bb6431faf3222",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "e33463a848c31ba83687aacf30a3501740eb4a0dc8dd46fceeabd93ac8369924",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        }
+      ],
+      "prompt_tokens": 2642,
+      "completion_tokens": 1181
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50234750779,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        }
+      ],
+      "prompt_tokens": 2700,
+      "completion_tokens": 991
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50235783890,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.15,
+          "seed": 45
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9",
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in reader.py"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.3,
+          "seed": 46
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unmatched ')' near line 2"
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.44999999999999996,
+          "seed": 47
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9",
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in reader.py"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.6,
+          "seed": 48
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unterminated string literal (detected at line 3) near line 3"
+        }
+      ],
+      "prompt_tokens": 2425,
+      "completion_tokens": 1040
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50236940397,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "unknown or ambiguous function"
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.15,
+          "seed": 45
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "0b91a364db6063e057ecd4a7c27e971bca8659e29efcbffa48a68ac462857bb6",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "public"
+        },
+        {
+          "tool": "retain",
+          "files": [
+            "catalog.py"
+          ],
+          "fixed_count": 1
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.3,
+          "seed": 46
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "dd7a65247200146f14114ef454e3a95743182e8d6dc0dcb72dc24392f03089be",
+          "files": [
+            "catalog.py",
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "discard"
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.44999999999999996,
+          "seed": 47
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9",
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "ae87b100764bdc648ed78162e47264aad7b3f036a772a4b5f1f8cff4ff8c6d3f",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.6,
+          "seed": 48
+        },
+        {
+          "tool": "reject",
+          "reason": "unknown or ambiguous function"
+        }
+      ],
+      "prompt_tokens": 2286,
+      "completion_tokens": 487
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50237899690,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "f33a99b331a04a46bbc8c47f80fe40a33e6bc68958abd9b7d01dc6fd2072a5a8",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.15,
+          "seed": 45
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9",
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "f2e1462fa095df48359be900fcb80b6d2f1d5a8fb94272029d56732cf45ada06",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "public"
+        },
+        {
+          "tool": "retain",
+          "files": [
+            "catalog.py"
+          ],
+          "fixed_count": 1
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.3,
+          "seed": 46
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "166f860678c4d98c0ac2923213b60a125ae160bdbd4b0be4adf379dde4ce984a",
+          "files": [
+            "catalog.py",
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "discard"
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.45,
+          "seed": 47
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "d95b626e79ec540375c16d9a9e426a7c8f2345bca9304f2a512d8c6db6cd0246",
+          "files": [
+            "catalog.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.6,
+          "seed": 48
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "94c84f22d46a878564905df13bea078bc19d3abf1582793afced6a4537a1f060",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        }
+      ],
+      "prompt_tokens": 1756,
+      "completion_tokens": 467
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50239008171,
+    "trace": {
+      "status": "abstained",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "builtin_docs",
+          "methods": [
+            "str.casefold",
+            "str.format",
+            "str.strip"
+          ]
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "f33a99b331a04a46bbc8c47f80fe40a33e6bc68958abd9b7d01dc6fd2072a5a8",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "builtin_docs",
+          "methods": [
+            "str.casefold",
+            "str.format",
+            "str.strip"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.15,
+          "seed": 45
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "catalog.py:export_record@5",
+            "catalog.py:import_record@9",
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "d2fdaf597710a63ddbb2d2daa8ec45290b55ec0867447ac11a73bed05fcdb6b2",
+          "files": [
+            "catalog.py",
+            "reader.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "builtin_docs",
+          "methods": [
+            "str.casefold",
+            "str.format",
+            "str.strip"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.3,
+          "seed": 46
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "reject",
+          "reason": "duplicate rejected candidate"
+        },
+        {
+          "tool": "builtin_docs",
+          "methods": [
+            "str.casefold",
+            "str.format",
+            "str.strip"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.45,
+          "seed": 47
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near line 1"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "builtin_docs",
+          "methods": [
+            "str.casefold",
+            "str.format",
+            "str.strip"
+          ]
+        },
+        {
+          "tool": "retry",
+          "temperature": 0.6,
+          "seed": 48
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "94c84f22d46a878564905df13bea078bc19d3abf1582793afced6a4537a1f060",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": false,
+          "stage": "independent"
+        }
+      ],
+      "prompt_tokens": 2056,
+      "completion_tokens": 513
+    },
+    "diff": ""
+  },
+  {
+    "scenario": "catalog",
+    "run": 50240314237,
+    "trace": {
+      "status": "regression_passed",
+      "events": [
+        {
+          "tool": "read",
+          "file": "catalog.py",
+          "line": 5,
+          "source": "initial"
+        },
+        {
+          "tool": "read",
+          "file": "writer.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "read",
+          "file": "reader.py",
+          "line": 1,
+          "source": "callee"
+        },
+        {
+          "tool": "focus",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "builtin_docs",
+          "methods": [
+            "str.casefold",
+            "str.format",
+            "str.strip"
+          ]
+        },
+        {
+          "tool": "rewrite",
+          "targets": [
+            "writer.py:encode_row@1",
+            "reader.py:decode_row@1"
+          ]
+        },
+        {
+          "tool": "edit",
+          "hash": "f33a99b331a04a46bbc8c47f80fe40a33e6bc68958abd9b7d01dc6fd2072a5a8",
+          "files": [
+            "reader.py",
+            "writer.py"
+          ]
+        },
+        {
+          "tool": "test",
+          "passed": true
+        }
+      ],
+      "prompt_tokens": 710,
+      "completion_tokens": 102,
+      "files": [
+        "reader.py",
+        "writer.py"
+      ],
+      "edits": 2
+    },
+    "diff": "--- a/reader.py\n+++ b/reader.py\n@@ -1,3 +1,5 @@\n def decode_row(line):\n-    sku, name = line.split(\":\")\n-    return sku, name\n+    if \":\" not in line:\n+        raise ValueError(\"Row lacks separator\")\n+    sku, name = line.split(\":\", 1)\n+    return sku.strip().casefold(), name\n--- a/writer.py\n+++ b/writer.py\n@@ -1,2 +1,2 @@\n def encode_row(sku, name):\n-    return f\"{sku}:{name}\"\n+    return f\"{sku.strip().casefold()}:{name}\"\n"
+  }
+]
