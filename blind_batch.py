@@ -1,0 +1,112 @@
+"""Cohort assignment uses public metadata only. No grading files or reference fields."""
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+from induction import solve
+from lite_full import checkout, population
+from portfolio import digest, freeze
+from transfer import paths
+
+SHARDS = {"verified": 15, "lite": 16}
+QUOTAS = {"django/django": 40, "sympy/sympy": 16, "psf/requests": 4}
+
+
+def select(rows, excluded):
+    chosen = []
+    for repo, n in QUOTAS.items():
+        pool = [t for t in rows if t[1] == repo and t[0] not in excluded]
+        chosen.extend(
+            sorted(pool, key=lambda t: digest(("repro-v1:" + t[0]).encode()))[:n]
+        )
+    if len(chosen) != 60 or len({r[0] for r in chosen}) != 60:
+        raise ValueError("unexpected cohort")
+    return chosen
+
+
+def population_for(mode, folder, verified, download=False):
+    lite = population(folder, download)
+    if mode == "lite":
+        ids = json.loads(Path("lite-open.json").read_bytes())
+        selected = [r for r in lite if r[0] in ids]
+        if len(ids) != 80 or [t[0] for t in selected] != ids:
+            raise ValueError("unexpected fill set")
+        return selected
+    import duckdb
+
+    from verified_pairs import dataset
+
+    rows = (
+        duckdb.connect()
+        .execute(
+            "select instance_id,repo,base_commit,problem_statement from read_parquet(?) order by instance_id",
+            [dataset(verified, download)],
+        )
+        .fetchall()
+    )
+    return select(
+        rows,
+        {row[0] for row in lite}
+        | set(json.loads(Path("verified-ids.json").read_bytes())),
+    )
+
+
+def batch(mode, shard):
+    folder, out = Path("runs/data"), Path("runs/batch")
+    if shard not in range(SHARDS[mode]):
+        raise ValueError("invalid shard")
+    folder.mkdir(exist_ok=True, parents=True)
+    rows = population_for(mode, folder, folder / "verified.parquet", True)[
+        shard :: SHARDS[mode]
+    ]
+    records = []
+    predictions = []
+    for key, repo, sha, issue in rows:
+        row = {"id": key, "base": sha, "status": "abstained"}
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                checkout(folder, repo, sha, root, True)
+                root.chmod(0o755)
+                diff, trace = solve(root, issue, repo.split("/")[-1])
+                row["trace"] = trace
+                if diff:
+                    predictions.append(
+                        {
+                            "instance_id": key,
+                            "model_name_or_path": "patchloop-repo",
+                            "model_patch": diff,
+                        }
+                    )
+                    row.update(
+                        status="applicable",
+                        sha256=digest(diff.encode()),
+                        files=sorted(paths(diff)),
+                    )
+        except Exception as exc:  # noqa: BLE001 - isolate and record failures
+            row.update(
+                status="inference_error",
+                error=type(exc).__name__,
+                detail=str(exc)[:180],
+            )
+        records.append(row)
+        freeze(out, records, predictions)
+        print(
+            "CASE",
+            key,
+            row["status"],
+            row.get("trace", {}).get("probe_status"),
+            row.get("error", ""),
+            row.get("detail", ""),
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("mode", choices=list(SHARDS))
+    p.add_argument("shard", type=int)
+    args = p.parse_args()
+    batch(args.mode, args.shard)
