@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from guided import locate, repair
+from explorer import Browser
+from guided import functions, locate, repair, rewrites
 from lite_report import guided_counts
 
 
@@ -69,6 +70,28 @@ def test_retaining_partial_fix_hides_it_and_rechecks_both(tmp_path):
     assert any(e["tool"] == "retain" for e in r["events"])
     assert "return calc" not in model.inputs[-1] and "return x*3" in model.inputs[-1]
     assert diff.count("+++ b/") == 2 and r["edits"] == 2
+
+
+def test_visible_body_anchors_protect_signature_and_docstring(tmp_path):
+    (tmp_path / "job.py").write_text('def fee(x):\n    """price"""\n    return x + 1\n')
+    browser = Browser(tmp_path)
+    w = browser.read("job.py", 1)
+    assert not functions(browser, [{**w, "end": 2}])
+    targets = functions(browser, [w])
+    target = "job.py:fee@1"
+    assert targets[target] == ("job.py", "    return x + 1")
+    with pytest.raises(ValueError):
+        rewrites(targets, [{"target": target, "body": "def fee(): pass"}])
+    model = scripted(
+        {
+            "updates": [
+                {"target": target, "body": "if x < 0:\n    return 0\nreturn x * 2"}
+            ]
+        }
+    )
+    diff, r = repair(tmp_path, "job.py:3 fee", provider=model, bodies=True)
+    assert "+        return 0" in diff and '-    """price"""' not in diff
+    assert r["status"] == "applicable"
 
 
 def test_planner_can_follow_two_hops_before_transaction(tmp_path):
