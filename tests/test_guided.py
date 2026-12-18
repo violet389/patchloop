@@ -100,6 +100,29 @@ def test_visible_body_anchors_protect_signature_and_docstring(tmp_path):
     assert r["status"] == "applicable"
 
 
+def test_rejected_implementation_reopens_caller(tmp_path):
+    first = {"target": "tax.py:fee@1", "body": "return x * 2"}
+    second = {"target": "api.py:price@2", "body": "return calc(x)"}
+    model = scripted(
+        {"inspect": "tax.py:1"}, {"updates": [first]}, {"updates": [first, second]}
+    )
+    diff, r = repair(
+        program(tmp_path),
+        "api.py:3 price",
+        provider=model,
+        validator=lambda files: len(files) == 2,
+        bodies=True,
+    )
+
+    def choices(index):
+        return model.schemas[index]["properties"]["updates"]["items"]["properties"][
+            "target"
+        ]["enum"]
+
+    assert choices(1) == ["tax.py:fee@1"] and "api.py:price@2" in choices(2)
+    assert diff.count("+++ b/") == 2 and r["status"] == "regression_passed"
+
+
 def test_planner_can_follow_two_hops_before_transaction(tmp_path):
     program(tmp_path)
     (tmp_path / "tax.py").write_text(
