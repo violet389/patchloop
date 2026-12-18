@@ -31,7 +31,7 @@ def locate(index, issue, budget, focused=True):
     return ctx
 
 
-def docker_gate(base, diagnostics=False):
+def docker_gate(base, diagnostics=False, validation=None):
     """Only for self-contained pytest projects supported by the local image."""
     import tempfile
 
@@ -43,6 +43,17 @@ def docker_gate(base, diagnostics=False):
     if baseline["status"] != "fail" or not baseline["failed"]:
         raise ValueError("no reproduced pytest failure")
 
+    if validation:
+        import validation_gate as private
+
+        private.check_paths(base, validation, True)
+        if any(p.is_symlink() for p in [validation, *validation.rglob("*")]):
+            raise ValueError("validation must not contain links")
+        with tempfile.TemporaryDirectory() as workspace:
+            original = private.run_suite(Path(workspace), base, validation, True)
+            if not private.complete(original):
+                raise ValueError("incomplete independent baseline")
+
     def validate(updated):
         with tempfile.TemporaryDirectory() as workspace:
             trial = Path(workspace) / "candidate"
@@ -51,6 +62,16 @@ def docker_gate(base, diagnostics=False):
                 (trial / name).write_bytes(text.encode())
             result = run_tests(trial, docker=True)
             passed = verify_results(baseline, result)
+            if passed and validation:
+                independent = private.run_suite(
+                    Path(workspace), trial, validation, True
+                )
+                passed = private.assess(original, independent)["accepted"]
+                if diagnostics:
+                    return {
+                        "passed": passed,
+                        "failure": "" if passed else "independent acceptance rejected",
+                    }
             if diagnostics:
                 return {
                     "passed": passed,

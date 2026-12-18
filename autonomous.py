@@ -108,6 +108,7 @@ def solve(
     budget=1800,
     validator=None,
     browser=None,
+    interactive=False,
 ):
     """The caller supplies a trusted validator. No model-supplied commands are executed."""
     if not 1 <= steps <= 12 or not 1 <= budget <= 6000:
@@ -127,6 +128,11 @@ def solve(
     files = list(report["ranked"])
     views = {}
     attempted = set()
+    pending = ()
+    prompt = SYSTEM
+    if interactive:
+        prompt += """
+You may use "stage" with the same edits schema to remember an edit across reads. Staged edits use the unchanged original lines, even after their windows leave context. Use {"action":"commit"} to test all staged edits together, {"action":"discard"} to drop them. An edit action also commits any staged edits. A failed test clears staged edits."""
 
     def show(path, line):
         window = browser.read(path, line, 12)
@@ -171,7 +177,16 @@ def solve(
             "observation": feedback,
             "steps_left": steps - step,
         }
-        response, usage = provider(SYSTEM, payload, cap)
+        if interactive and pending:
+            payload["staged"] = [
+                {
+                    "path": item.path,
+                    "before": item.before[:90],
+                    "after": item.after[:90],
+                }
+                for item in pending
+            ]
+        response, usage = provider(prompt, payload, cap)
         used = usage.get("completion_tokens")
         if type(used) != int or not 0 < used <= cap:
             raise ValueError("invalid model usage")
@@ -208,8 +223,30 @@ def solve(
                     events.append({"tool": "follow"})
                 show(*target)
                 feedback = "Updated source windows. Make the minimal repair."
-            elif kind == "edit":
-                proposal = compile_edits(browser, visible, action["edits"])
+            elif interactive and kind == "discard":
+                pending = ()
+                events.append({"tool": "discard"})
+                feedback = "All staged changes dropped."
+            elif interactive and kind == "stage":
+                part = compile_edits(browser, visible, action["edits"])
+                if (
+                    len(pending) + len(part.edits) > 12
+                    or len({e.path for e in pending + part.edits}) > 4
+                ):
+                    raise ValueError("staging limit reached")
+                pending += part.edits
+                events.append({"tool": "stage", "edits": len(pending)})
+                feedback = (
+                    "Staged but not applied. Continue reading the original or commit."
+                )
+            elif kind == "edit" or (interactive and kind == "commit"):
+                extra = (
+                    compile_edits(browser, visible, action["edits"]).edits
+                    if kind == "edit"
+                    else ()
+                )
+                proposal = Proposal("agent", pending + extra)
+                pending = ()
                 diff, changed = review(root, proposal)
                 if all(
                     ast.dump(ast.parse(v)) == ast.dump(ast.parse(browser.texts[p]))
@@ -234,7 +271,7 @@ def solve(
                         feedback = {
                             "result": "rejected, clean base restored",
                             "failure": str(verdict.get("failure", ""))[:360],
-                            "last_edit": str(action["edits"])[:420],
+                            "last_edit": str(action.get("edits", proposal.edits))[:420],
                         }
                         continue
                 report.update(
@@ -267,9 +304,19 @@ if __name__ == "__main__":
     cli.add_argument("--issue", required=True)
     cli.add_argument("--output", type=Path, default=Path("runs/agent"))
     cli.add_argument("--verify", action="store_true")
+    cli.add_argument(
+        "--validation",
+        type=Path,
+        help="Private independent pytest suite outside the project",
+    )
     cli.add_argument("--steps", type=int, default=6)
     cli.add_argument("--budget", type=int, default=1800)
     args = cli.parse_args()
+    if args.validation:
+        from validation_gate import check_paths
+
+        check_paths(args.root, args.validation, True)
+        args.verify = True
     with tempfile.TemporaryDirectory() as tmp:
         root = args.root
         gate = None
@@ -279,9 +326,14 @@ if __name__ == "__main__":
 
             root = Path(tmp) / "base"
             snapshot(args.root, root)
-            gate = docker_gate(root, diagnostics=True)
+            gate = docker_gate(root, diagnostics=True, validation=args.validation)
         diff, report = solve(
-            root, args.issue, steps=args.steps, budget=args.budget, validator=gate
+            root,
+            args.issue,
+            steps=args.steps,
+            budget=args.budget,
+            validator=gate,
+            interactive=True,
         )
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "proposal.patch").write_bytes(diff.encode())
