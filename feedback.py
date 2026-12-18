@@ -149,7 +149,13 @@ def solve(root, texts, issue, run, provider=chat):
             if edit is None or edit in pools[i]:
                 continue
             metrics = test([edit], origin)
-            if metrics is not None and not metrics["regressions"] and metrics["fixed"]:
+            # A forwarding wrapper can remain red until its implementation
+            # changes. Require improvement over *each* ablation at join time.
+            if (
+                metrics is not None
+                and not metrics["regressions"]
+                and metrics["failing"]
+            ):
                 pools[i][edit] = (origin, metrics)
         for a, b in itertools.product(*pools):
             method = "+".join([pools[0][a][0], pools[1][b][0]])
@@ -168,7 +174,7 @@ def solve(root, texts, issue, run, provider=chat):
     def model_round(index):
         proposals = []
         for i, (w, node) in enumerate(pair):
-            if pools[i]:
+            if pools[i] and index == 0:
                 proposals.append(None)
                 continue
             numbered, schema = format_request(w)
@@ -208,10 +214,14 @@ def solve(root, texts, issue, run, provider=chat):
         model_round(1)
     if not passed:
         return "", report
-    rank, diff, _, _ = min(passed, key=lambda x: x[0])
+    rank, diff, left, right = min(passed, key=lambda x: x[0])
     report["selected"] = {
         "method": rank[2],
         "eligible": len(passed),
+        "failures_if_omitted": {
+            left.path: pools[1][right][1]["failing"],
+            right.path: pools[0][left][1]["failing"],
+        },
         "sha256": hashlib.sha256(diff.encode()).hexdigest(),
     }
     return diff, report

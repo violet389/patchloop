@@ -156,16 +156,16 @@ def optional_edit(w, node, parameter):
         if not isinstance(stmt, ast.Return) or not isinstance(stmt.value, ast.Call):
             continue
         call = stmt.value
-        if (
-            not call.args
-            or not isinstance(call.args[0], ast.Constant)
-            or not isinstance(call.args[0].value, str)
-        ):
+        if not call.args:
             continue
-        fmt = call.args[0].value
+        method = isinstance(call.func, ast.Attribute) and call.func.attr == "format"
+        literal = call.func.value if method else call.args[0]
+        if not isinstance(literal, ast.Constant) or not isinstance(literal.value, str):
+            continue
+        fmt = literal.value
         attrs = list(re.finditer(r"""\s+[\w:-]+=(["'])\{\}\1""", fmt))
         for m in attrs:
-            i = 1 + fmt[: m.start()].count("{}")
+            i = int(not method) + fmt[: m.start()].count("{}")
             if (
                 i >= len(call.args)
                 or not isinstance(call.args[i], ast.Name)
@@ -173,7 +173,8 @@ def optional_edit(w, node, parameter):
             ):
                 continue
             alternate = ast.parse(ast.unparse(call), mode="eval").body
-            alternate.args[0].value = fmt[: m.start()] + fmt[m.end() :]
+            template = alternate.func.value if method else alternate.args[0]
+            template.value = fmt[: m.start()] + fmt[m.end() :]
             del alternate.args[i]
             original = w["view"].splitlines()[
                 stmt.lineno - w["start"] : stmt.end_lineno - w["start"] + 1
