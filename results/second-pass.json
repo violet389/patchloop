@@ -21,11 +21,11 @@
     "generation_errors": 0,
     "abstained": 198,
     "submitted": 102,
-    "scored": 101,
-    "unscored_predictions": 1,
-    "unresolved": 98,
+    "scored": 102,
+    "unscored_predictions": 0,
+    "unresolved": 99,
     "resolved": 3,
-    "resolution_rate_including_abstentions": null
+    "resolution_rate_including_abstentions": 0.01
   },
   "excluding_prior_development_and_pilot": {
     "tasks": 285,
@@ -46,11 +46,11 @@
     "generation_errors": 0,
     "abstained": 190,
     "submitted": 95,
-    "scored": 94,
-    "unscored_predictions": 1,
-    "unresolved": 91,
+    "scored": 95,
+    "unscored_predictions": 0,
+    "unresolved": 92,
     "resolved": 3,
-    "resolution_rate_including_abstentions": null
+    "resolution_rate_including_abstentions": 0.010526
   },
   "by_repo": {
     "astropy/astropy": {
@@ -347,11 +347,11 @@
       "generation_errors": 0,
       "abstained": 54,
       "submitted": 23,
-      "scored": 22,
-      "unscored_predictions": 1,
-      "unresolved": 22,
+      "scored": 23,
+      "unscored_predictions": 0,
+      "unresolved": 23,
       "resolved": 0,
-      "resolution_rate_including_abstentions": null
+      "resolution_rate_including_abstentions": 0.0
     }
   },
   "shards": [
@@ -428,7 +428,7 @@
     {
       "shard": 14,
       "sha256": "5a8d7d4c75e6282380246f485479d8c7aa1c77e163bd8fb40f8c250686684949",
-      "grading_run": "agent-50223368723-14-1"
+      "grading_run": "agent-50223368723-14-replay-50226221466-1"
     }
   ],
   "cases": [
@@ -8516,7 +8516,7 @@
         "sympy/integrals/rubi/rules/exponential.py"
       ],
       "sha256": "b314af1db498e01fe95b69e407585227e5841a960920b587339098ada9d2612d",
-      "verdict": "unscored",
+      "verdict": "unresolved",
       "repo": "sympy/sympy",
       "previously_used": false,
       "first_hit": 2,

@@ -85,11 +85,12 @@ python -m venv .venv-eval
 gh run download 50221767866 -p 'frozen-predictions-*' -D runs/official-50221767866
 gh run download 50223205611 -p 'autonomous-evidence-*' -D runs/official-50221767866
 gh run download 50223368723 -D runs/official-50223368723
+gh run download 50226221466 -p 'autonomous-evidence-*' -D runs/timeout-replay
 python -c "from pathlib import Path; from swe_lite import dataset; dataset(Path('runs/data'), True)"
 python lite_report.py runs/official-50221767866 --run 50221767866 --out runs/first.json
-python lite_report.py runs/official-50223368723 --run 50223368723 --out runs/second.json
+python lite_report.py runs/official-50223368723 --replay runs/timeout-replay --run 50223368723 --out runs/second.json
 ```
 
-首轮的生成工作流中调用评分工具时携带了 5.0.2 未接受的缓存参数。移除该选项后，[复评任务](https://github.com/violet389/patchloop/actions/runs/50223205611) 只下载首轮已冻结的文件并评分，未重新推理。第二轮使用新预测和新评分，全程独立。原始工件在 GitHub 上保留 14 天，仓库长期保留逐题统计和摘要。哈希便于核对同一轮工件，重新运行模型可能受不同 CPU 环境影响。
+首轮的生成工作流中调用评分工具时携带了 5.0.2 未接受的缓存参数。移除该选项后，[复评任务](https://github.com/violet389/patchloop/actions/runs/50223205611) 只下载首轮已冻结的文件并评分，未重新推理。第二轮重新生成预测并评分。其中 `sympy__sympy-11870` 首次评分超时，[单题复评](https://github.com/violet389/patchloop/actions/runs/50226221466) 沿用同一份预测并将时限延长至 1500 秒，最终判定未解决。合并后，102 份非空预测均有判定。原始工件在 GitHub 上保留 14 天，仓库长期保留逐题统计和摘要。哈希便于核对同一轮工件，重新运行模型可能受不同 CPU 环境影响。
 
 评分脚本核对题号、基线版本、预测文件以及每份补丁的哈希。完成核验后才读取参考补丁的路径，统计定位命中。公开开发样本 13 题和试跑样本 2 题另行标记。其余 285 题仍可能受到基础模型预训练数据影响。第二轮的改动考虑了首轮全量结果，不能视为独立盲测。生成错误、弃答和官方工具未能评分的非空预测分开统计。全量成功率只有在无生成错误且所有非空预测评分完毕时才给出。结果属于自行运行的评测，未向排行榜提交。
