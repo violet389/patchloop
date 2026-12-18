@@ -79,7 +79,13 @@ def test_visible_body_anchors_protect_signature_and_docstring(tmp_path):
     assert not functions(browser, [{**w, "end": 2}])
     targets = functions(browser, [w])
     target = "job.py:fee@1"
-    assert targets[target] == ("job.py", "    return x + 1")
+    assert targets[target][:2] == ("job.py", "    return x + 1")
+    entire = rewrites(
+        targets, [{"target": target, "body": "def fee(x):\n    return x * 2"}]
+    )
+    assert entire[0]["after"] == "return x * 2"
+    with pytest.raises(ValueError):
+        rewrites(targets, [{"target": target, "body": "def fee(x): return x\na = 3"}])
     with pytest.raises(ValueError):
         rewrites(targets, [{"target": target, "body": "def fee(): pass"}])
     model = scripted(
