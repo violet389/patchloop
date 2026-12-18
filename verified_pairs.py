@@ -71,6 +71,7 @@ if __name__ == "__main__":
     cli = p.add_mutually_exclusive_group(required=True)
     cli.add_argument("--select", action="store_true")
     cli.add_argument("--part", type=int, choices=range(PARTS))
+    p.add_argument("--sites", action="store_true")
     args = p.parse_args()
     if args.select:
         picked = select(args.data)
@@ -89,5 +90,6 @@ if __name__ == "__main__":
             args.part,
             True,
             staged=True,
+            sites=args.sites,
             cohort=tasks(args.data, True)[args.part :: PARTS],
         )

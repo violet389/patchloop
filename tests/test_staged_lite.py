@@ -113,6 +113,30 @@ def test_verified_symbol_routes_do_not_trust_docstrings(tmp_path):
     assert rerank(b, "unrelated request", old) == old
 
 
+def test_linked_multi_site_rechecks_complete_changes(tmp_path):
+    setup(tmp_path)
+    (tmp_path / "tax.py").write_text("def fee(x):\n    y = x * 2\n    return y + 3\n")
+    plan = scripted("")
+
+    def model(prompt, content, schema, cap):
+        if "edits" not in schema["properties"]:
+            return plan(prompt, content, schema, cap)
+        edits = (
+            [{"line": "3", "code": "return total(x)"}]
+            if "Target: entry.py" in content
+            else [{"line": "2", "code": "y = x * 4"}, {"line": "3", "code": "return y"}]
+        )
+        return json.dumps({"edits": edits}), {
+            "completion_tokens": 20,
+            "prompt_tokens": 80,
+        }
+
+    diff, r = repair(tmp_path, "entry.py:3 run", provider=model, sites=True)
+    assert r["events"][-1]["tool"] == "compose"
+    assert "+    y = x * 4" in diff and "+    return y" in diff.splitlines()
+    assert (tmp_path / "tax.py").read_text().endswith("return y + 3\n")
+
+
 def test_globals_and_visibility(tmp_path):
     setup(tmp_path)
     assert unresolved("from math import sqrt\ndef f(a): return sqrt(a)+max(0,b)") == {

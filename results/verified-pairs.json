@@ -1,0 +1,6791 @@
+{
+  "dataset": "SWE-bench/SWE-bench_Verified",
+  "protocol": "Diagnostic cohort selected by reference footprint, two existing Python files. Linked exploration. No reference paths or test patches in prompts. Not a full Verified run.",
+  "workflow": "https://github.com/violet389/patchloop/actions/runs/50254761659",
+  "shards": [
+    {
+      "shard": 0,
+      "sha256": "1dd77f9e7dbb5f9f95ca11b4f791f0d7b399d9433dea09d1a0848f6c7c5b0e2f",
+      "grading_run": "agent-50254761659-0-1"
+    },
+    {
+      "shard": 1,
+      "sha256": "1893a770b739bcab3fc5b599d00f9bd90a990d8ce56b906ab8fd8650096f7cd8",
+      "grading_run": "agent-50254761659-1-1"
+    },
+    {
+      "shard": 2,
+      "sha256": "51138f7d2282e595ceb423ca00d7f25f07fb18ae643b17add3e15ed590c44fd1",
+      "grading_run": "agent-50254761659-2-1"
+    },
+    {
+      "shard": 3,
+      "sha256": "3f7cad047fb92ad954061c2476d32be8d93c19c58d3f81c5bf10def7b5e3fc3d",
+      "grading_run": "agent-50254761659-3-1"
+    },
+    {
+      "shard": 4,
+      "sha256": "ecdf773aad1e3196085bd22bc20d62630d5bdc4a7e462768310e8f222eef8605",
+      "grading_run": "agent-50254761659-4-1"
+    },
+    {
+      "shard": 5,
+      "sha256": "b115e10a5d76ae76a60a5a3b8f34c10958a94c0917788b960ce48af21b15208b",
+      "grading_run": "agent-50254761659-5-1"
+    },
+    {
+      "shard": 6,
+      "sha256": "47a8d640b5034fca987073822c88981d02166694e39c0246fd043e77fba22352",
+      "grading_run": "agent-50254761659-6-1"
+    },
+    {
+      "shard": 7,
+      "sha256": "6d9fe2f9c8995cf3db6d6e667c576fd0603ff8739931c6ff3b781a10d473a3fb",
+      "grading_run": "agent-50254761659-7-1"
+    },
+    {
+      "shard": 8,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "grading_run": null
+    },
+    {
+      "shard": 9,
+      "sha256": "d5ac3667a246feea311919b1c1e204c8adb82e7fee9f2b9dbbc2f8a626d92d81",
+      "grading_run": "agent-50254761659-9-1"
+    },
+    {
+      "shard": 10,
+      "sha256": "b455de2eed085ddffa89b26b249782431fba0d446825711e52ed370811f557ef",
+      "grading_run": "agent-50254761659-10-1"
+    },
+    {
+      "shard": 11,
+      "sha256": "8258f5789e9cbe25372e42b12e800c92e0ce3d2168d7ba3a9767f7775134c3b7",
+      "grading_run": "agent-50254761659-11-1"
+    }
+  ],
+  "overall": {
+    "guided": {
+      "selected_match": 48,
+      "selected_definition": 0,
+      "selected_callee": 4,
+      "selected_search": 0,
+      "selected_caller": 10,
+      "model_read_other_file": 48,
+      "resolved_after_navigation": 1,
+      "multi_file_resolved": 0
+    },
+    "staged": {
+      "two_additional_reads": 47,
+      "multiple_modules_read": 48,
+      "native_attempted": 23,
+      "native_in_final": 5,
+      "native_solved": 1,
+      "planned_pair": 45,
+      "second_attempted": 16,
+      "composed": 4,
+      "composed_solved": 0,
+      "rolled_back": 12,
+      "new_global_rejected": 1,
+      "read_two_reference_files": 9,
+      "changed_two_reference_files": 2
+    },
+    "tasks": 48,
+    "indexed": 48,
+    "top1": 29,
+    "top3": 39,
+    "top6": 45,
+    "read_hit": 38,
+    "changed_file_hit": 11,
+    "model_completed": 48,
+    "non_initial_exploration": 48,
+    "model_requested_navigation": 48,
+    "automatic_replan": 0,
+    "inspected_multiple_files": 48,
+    "multi_file": 4,
+    "input_tokens_reported": 203351,
+    "output_tokens_reported": 13053,
+    "generation_errors": 0,
+    "abstained": 31,
+    "submitted": 17,
+    "scored": 17,
+    "unscored_predictions": 0,
+    "unresolved": 16,
+    "resolved": 1,
+    "resolution_rate_including_abstentions": 0.020833
+  },
+  "by_repo": {
+    "astropy/astropy": {
+      "guided": {
+        "selected_match": 2,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 0,
+        "model_read_other_file": 2,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 2,
+        "multiple_modules_read": 2,
+        "native_attempted": 0,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 2,
+        "second_attempted": 1,
+        "composed": 0,
+        "composed_solved": 0,
+        "rolled_back": 1,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 0,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 2,
+      "indexed": 2,
+      "top1": 2,
+      "top3": 2,
+      "top6": 2,
+      "read_hit": 2,
+      "changed_file_hit": 1,
+      "model_completed": 2,
+      "non_initial_exploration": 2,
+      "model_requested_navigation": 2,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 2,
+      "multi_file": 0,
+      "input_tokens_reported": 9854,
+      "output_tokens_reported": 401,
+      "generation_errors": 0,
+      "abstained": 1,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "django/django": {
+      "guided": {
+        "selected_match": 23,
+        "selected_definition": 0,
+        "selected_callee": 3,
+        "selected_search": 0,
+        "selected_caller": 4,
+        "model_read_other_file": 23,
+        "resolved_after_navigation": 1,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 23,
+        "multiple_modules_read": 23,
+        "native_attempted": 10,
+        "native_in_final": 3,
+        "native_solved": 1,
+        "planned_pair": 23,
+        "second_attempted": 7,
+        "composed": 1,
+        "composed_solved": 0,
+        "rolled_back": 6,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 4,
+        "changed_two_reference_files": 1
+      },
+      "tasks": 23,
+      "indexed": 23,
+      "top1": 13,
+      "top3": 18,
+      "top6": 22,
+      "read_hit": 17,
+      "changed_file_hit": 5,
+      "model_completed": 23,
+      "non_initial_exploration": 23,
+      "model_requested_navigation": 23,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 23,
+      "multi_file": 1,
+      "input_tokens_reported": 91594,
+      "output_tokens_reported": 5795,
+      "generation_errors": 0,
+      "abstained": 16,
+      "submitted": 7,
+      "scored": 7,
+      "unscored_predictions": 0,
+      "unresolved": 6,
+      "resolved": 1,
+      "resolution_rate_including_abstentions": 0.043478
+    },
+    "matplotlib/matplotlib": {
+      "guided": {
+        "selected_match": 2,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 0,
+        "model_read_other_file": 2,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 2,
+        "multiple_modules_read": 2,
+        "native_attempted": 2,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 2,
+        "second_attempted": 1,
+        "composed": 0,
+        "composed_solved": 0,
+        "rolled_back": 1,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 0,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 2,
+      "indexed": 2,
+      "top1": 0,
+      "top3": 1,
+      "top6": 2,
+      "read_hit": 2,
+      "changed_file_hit": 0,
+      "model_completed": 2,
+      "non_initial_exploration": 2,
+      "model_requested_navigation": 2,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 2,
+      "multi_file": 0,
+      "input_tokens_reported": 10834,
+      "output_tokens_reported": 708,
+      "generation_errors": 0,
+      "abstained": 1,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "mwaskom/seaborn": {
+      "guided": {
+        "selected_match": 1,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 0,
+        "model_read_other_file": 1,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 1,
+        "multiple_modules_read": 1,
+        "native_attempted": 1,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 1,
+        "second_attempted": 1,
+        "composed": 1,
+        "composed_solved": 0,
+        "rolled_back": 0,
+        "new_global_rejected": 1,
+        "read_two_reference_files": 1,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 1,
+      "indexed": 1,
+      "top1": 1,
+      "top3": 1,
+      "top6": 1,
+      "read_hit": 1,
+      "changed_file_hit": 1,
+      "model_completed": 1,
+      "non_initial_exploration": 1,
+      "model_requested_navigation": 1,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 1,
+      "multi_file": 1,
+      "input_tokens_reported": 4171,
+      "output_tokens_reported": 295,
+      "generation_errors": 0,
+      "abstained": 0,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "pydata/xarray": {
+      "guided": {
+        "selected_match": 5,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 1,
+        "model_read_other_file": 5,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 5,
+        "multiple_modules_read": 5,
+        "native_attempted": 2,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 3,
+        "second_attempted": 1,
+        "composed": 0,
+        "composed_solved": 0,
+        "rolled_back": 1,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 1,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 5,
+      "indexed": 5,
+      "top1": 3,
+      "top3": 5,
+      "top6": 5,
+      "read_hit": 5,
+      "changed_file_hit": 1,
+      "model_completed": 5,
+      "non_initial_exploration": 5,
+      "model_requested_navigation": 5,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 5,
+      "multi_file": 0,
+      "input_tokens_reported": 22457,
+      "output_tokens_reported": 1778,
+      "generation_errors": 0,
+      "abstained": 3,
+      "submitted": 2,
+      "scored": 2,
+      "unscored_predictions": 0,
+      "unresolved": 2,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "pylint-dev/pylint": {
+      "guided": {
+        "selected_match": 2,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 0,
+        "model_read_other_file": 2,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 2,
+        "multiple_modules_read": 2,
+        "native_attempted": 1,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 1,
+        "second_attempted": 1,
+        "composed": 0,
+        "composed_solved": 0,
+        "rolled_back": 1,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 0,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 2,
+      "indexed": 2,
+      "top1": 0,
+      "top3": 1,
+      "top6": 2,
+      "read_hit": 1,
+      "changed_file_hit": 0,
+      "model_completed": 2,
+      "non_initial_exploration": 2,
+      "model_requested_navigation": 2,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 2,
+      "multi_file": 0,
+      "input_tokens_reported": 7835,
+      "output_tokens_reported": 455,
+      "generation_errors": 0,
+      "abstained": 1,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "pytest-dev/pytest": {
+      "guided": {
+        "selected_match": 2,
+        "selected_definition": 0,
+        "selected_callee": 1,
+        "selected_search": 0,
+        "selected_caller": 1,
+        "model_read_other_file": 2,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 2,
+        "multiple_modules_read": 2,
+        "native_attempted": 2,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 2,
+        "second_attempted": 1,
+        "composed": 0,
+        "composed_solved": 0,
+        "rolled_back": 1,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 1,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 2,
+      "indexed": 2,
+      "top1": 2,
+      "top3": 2,
+      "top6": 2,
+      "read_hit": 2,
+      "changed_file_hit": 1,
+      "model_completed": 2,
+      "non_initial_exploration": 2,
+      "model_requested_navigation": 2,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 2,
+      "multi_file": 0,
+      "input_tokens_reported": 8097,
+      "output_tokens_reported": 687,
+      "generation_errors": 0,
+      "abstained": 1,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "scikit-learn/scikit-learn": {
+      "guided": {
+        "selected_match": 2,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 1,
+        "model_read_other_file": 2,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 2,
+        "multiple_modules_read": 2,
+        "native_attempted": 1,
+        "native_in_final": 1,
+        "native_solved": 0,
+        "planned_pair": 2,
+        "second_attempted": 1,
+        "composed": 0,
+        "composed_solved": 0,
+        "rolled_back": 1,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 0,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 2,
+      "indexed": 2,
+      "top1": 1,
+      "top3": 1,
+      "top6": 1,
+      "read_hit": 1,
+      "changed_file_hit": 0,
+      "model_completed": 2,
+      "non_initial_exploration": 2,
+      "model_requested_navigation": 2,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 2,
+      "multi_file": 0,
+      "input_tokens_reported": 8446,
+      "output_tokens_reported": 829,
+      "generation_errors": 0,
+      "abstained": 1,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "sphinx-doc/sphinx": {
+      "guided": {
+        "selected_match": 5,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 2,
+        "model_read_other_file": 5,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 5,
+        "multiple_modules_read": 5,
+        "native_attempted": 2,
+        "native_in_final": 1,
+        "native_solved": 0,
+        "planned_pair": 5,
+        "second_attempted": 1,
+        "composed": 1,
+        "composed_solved": 0,
+        "rolled_back": 0,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 2,
+        "changed_two_reference_files": 1
+      },
+      "tasks": 5,
+      "indexed": 5,
+      "top1": 4,
+      "top3": 5,
+      "top6": 5,
+      "read_hit": 4,
+      "changed_file_hit": 1,
+      "model_completed": 5,
+      "non_initial_exploration": 5,
+      "model_requested_navigation": 5,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 5,
+      "multi_file": 1,
+      "input_tokens_reported": 21025,
+      "output_tokens_reported": 1191,
+      "generation_errors": 0,
+      "abstained": 4,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    },
+    "sympy/sympy": {
+      "guided": {
+        "selected_match": 4,
+        "selected_definition": 0,
+        "selected_callee": 0,
+        "selected_search": 0,
+        "selected_caller": 1,
+        "model_read_other_file": 4,
+        "resolved_after_navigation": 0,
+        "multi_file_resolved": 0
+      },
+      "staged": {
+        "two_additional_reads": 3,
+        "multiple_modules_read": 4,
+        "native_attempted": 2,
+        "native_in_final": 0,
+        "native_solved": 0,
+        "planned_pair": 4,
+        "second_attempted": 1,
+        "composed": 1,
+        "composed_solved": 0,
+        "rolled_back": 0,
+        "new_global_rejected": 0,
+        "read_two_reference_files": 0,
+        "changed_two_reference_files": 0
+      },
+      "tasks": 4,
+      "indexed": 4,
+      "top1": 3,
+      "top3": 3,
+      "top6": 3,
+      "read_hit": 3,
+      "changed_file_hit": 1,
+      "model_completed": 4,
+      "non_initial_exploration": 4,
+      "model_requested_navigation": 4,
+      "automatic_replan": 0,
+      "inspected_multiple_files": 4,
+      "multi_file": 1,
+      "input_tokens_reported": 19038,
+      "output_tokens_reported": 914,
+      "generation_errors": 0,
+      "abstained": 3,
+      "submitted": 1,
+      "scored": 1,
+      "unscored_predictions": 0,
+      "unresolved": 1,
+      "resolved": 0,
+      "resolution_rate_including_abstentions": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "astropy__astropy-14369",
+      "base": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+      "paths": [
+        "astropy/units/format/cds.py",
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/io/fits/hdu/table.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/table/table.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "astropy/units/format/cds.py",
+          "line": 36,
+          "source": "initial",
+          "start": 12,
+          "end": 60
+        },
+        {
+          "tool": "read",
+          "file": "astropy/io/ascii/mrt.py",
+          "line": 679,
+          "source": "match",
+          "start": 655,
+          "end": 699
+        },
+        {
+          "tool": "read",
+          "file": "astropy/table/table.py",
+          "line": 610,
+          "source": "match",
+          "start": 586,
+          "end": 634
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "astropy/units/format/cds.py",
+          "line": 36,
+          "source": "initial",
+          "start": 12,
+          "end": 60
+        },
+        {
+          "tool": "read",
+          "file": "astropy/io/ascii/mrt.py",
+          "line": 679,
+          "source": "match",
+          "start": 655,
+          "end": 699
+        },
+        {
+          "tool": "read",
+          "file": "astropy/table/table.py",
+          "line": 610,
+          "source": "match",
+          "start": 586,
+          "end": 634
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "astropy/units/format/cds.py"
+          ],
+          "hash": "f5cfdc7cffb4f6e67c92ec727cc54d3fc89047218c380e902abcdfea5b009c42"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in astropy/io/ascii/mrt.py"
+        },
+        {
+          "tool": "rollback",
+          "to": "f5cfdc7cffb4f6e67c92ec727cc54d3fc89047218c380e902abcdfea5b009c42"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "no behavior change in astropy/io/ascii/mrt.py"
+      ],
+      "inspected": [
+        "astropy/units/format/cds.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/table/table.py"
+      ],
+      "input_tokens": 5864,
+      "output_tokens": 210,
+      "files": [
+        "astropy/units/format/cds.py"
+      ],
+      "sha256": "f5cfdc7cffb4f6e67c92ec727cc54d3fc89047218c380e902abcdfea5b009c42",
+      "verdict": "unresolved",
+      "repo": "astropy/astropy",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "astropy__astropy-8707",
+      "base": "a85a0747c54bac75e9c3b2fe436b105ea029d6cf",
+      "paths": [
+        "astropy/io/fits/header.py",
+        "astropy/io/fits/hdu/hdulist.py",
+        "astropy/io/fits/hdu/base.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/compressed.py",
+        "astropy/io/fits/hdu/image.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "astropy/io/fits/header.py",
+          "line": 351,
+          "source": "initial",
+          "start": 330,
+          "end": 397
+        },
+        {
+          "tool": "read",
+          "file": "astropy/io/fits/hdu/hdulist.py",
+          "line": 421,
+          "source": "match",
+          "start": 393,
+          "end": 434
+        },
+        {
+          "tool": "read",
+          "file": "astropy/io/fits/hdu/base.py",
+          "line": 282,
+          "source": "match",
+          "start": 248,
+          "end": 284
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "astropy/io/fits/header.py",
+          "line": 351,
+          "source": "initial",
+          "start": 330,
+          "end": 397
+        },
+        {
+          "tool": "read",
+          "file": "astropy/io/fits/hdu/hdulist.py",
+          "line": 421,
+          "source": "match",
+          "start": 393,
+          "end": 434
+        },
+        {
+          "tool": "read",
+          "file": "astropy/io/fits/hdu/base.py",
+          "line": 282,
+          "source": "match",
+          "start": 248,
+          "end": 284
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near 330"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in astropy/io/fits/header.py"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "SyntaxError invalid syntax near 330",
+        "no behavior change in astropy/io/fits/header.py"
+      ],
+      "inspected": [
+        "astropy/io/fits/header.py",
+        "astropy/io/fits/hdu/hdulist.py",
+        "astropy/io/fits/hdu/base.py"
+      ],
+      "input_tokens": 3990,
+      "output_tokens": 191,
+      "repo": "astropy/astropy",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-10554",
+      "base": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+      "paths": [
+        "django/db/models/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/backends/utils.py",
+        "django/db/utils.py",
+        "django/db/models/sql/query.py",
+        "django/contrib/gis/geos/geometry.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 53,
+          "source": "initial",
+          "start": 51,
+          "end": 95
+        },
+        {
+          "tool": "read",
+          "file": "django/db/utils.py",
+          "line": 89,
+          "source": "match",
+          "start": 68,
+          "end": 89
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/query.py",
+          "line": 105,
+          "source": "match",
+          "start": 105,
+          "end": 115
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 53,
+          "source": "initial",
+          "start": 51,
+          "end": 95
+        },
+        {
+          "tool": "read",
+          "file": "django/db/utils.py",
+          "line": 89,
+          "source": "match",
+          "start": 68,
+          "end": 89
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/query.py",
+          "line": 105,
+          "source": "match",
+          "start": 105,
+          "end": 115
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "JSONDecodeError"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "JSONDecodeError",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/query.py",
+        "django/db/utils.py",
+        "django/db/models/sql/query.py"
+      ],
+      "input_tokens": 5172,
+      "output_tokens": 404,
+      "repo": "django/django",
+      "first_hit": 2,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-11333",
+      "base": "55b68de643b5c2d5f0a8ea7587ab3b2966021ccc",
+      "paths": [
+        "django/urls/resolvers.py",
+        "django/contrib/admin/options.py",
+        "django/urls/base.py",
+        "django/conf/urls/i18n.py",
+        "django/core/handlers/base.py",
+        "django/urls/__init__.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/urls/resolvers.py",
+          "line": 67,
+          "source": "initial",
+          "start": 67,
+          "end": 70
+        },
+        {
+          "tool": "read",
+          "file": "django/conf/urls/i18n.py",
+          "line": 4,
+          "source": "match",
+          "start": 1,
+          "end": 28
+        },
+        {
+          "tool": "read",
+          "file": "django/urls/__init__.py",
+          "line": 19,
+          "source": "match",
+          "start": 1,
+          "end": 23
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/urls/resolvers.py",
+          "line": 67,
+          "source": "initial",
+          "start": 67,
+          "end": 70
+        },
+        {
+          "tool": "read",
+          "file": "django/conf/urls/i18n.py",
+          "line": 4,
+          "source": "match",
+          "start": 1,
+          "end": 28
+        },
+        {
+          "tool": "read",
+          "file": "django/urls/__init__.py",
+          "line": 19,
+          "source": "match",
+          "start": 1,
+          "end": 23
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "only Python definitions may be returned"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unreachable statements after terminator"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "only Python definitions may be returned",
+        "unreachable statements after terminator"
+      ],
+      "inspected": [
+        "django/urls/resolvers.py",
+        "django/conf/urls/i18n.py",
+        "django/urls/__init__.py"
+      ],
+      "input_tokens": 3403,
+      "output_tokens": 326,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-11885",
+      "base": "04ac9b45a34440fa447feb6ae934687aacbfc5f4",
+      "paths": [
+        "django/db/models/sql/query.py",
+        "django/db/models/query.py",
+        "django/db/models/deletion.py",
+        "django/db/models/base.py",
+        "django/db/backends/base/base.py",
+        "django/contrib/auth/models.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/query.py",
+          "line": 553,
+          "source": "initial",
+          "start": 529,
+          "end": 577
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 321,
+          "source": "caller",
+          "start": 313,
+          "end": 322
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/base.py",
+          "line": 928,
+          "source": "match",
+          "start": 928,
+          "end": 937
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/query.py",
+          "line": 553,
+          "source": "initial",
+          "start": 529,
+          "end": 577
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 321,
+          "source": "caller",
+          "start": 313,
+          "end": 322
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/base.py",
+          "line": 928,
+          "source": "match",
+          "start": 928,
+          "end": 937
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/sql/query.py",
+        "django/db/models/query.py",
+        "django/db/models/base.py"
+      ],
+      "input_tokens": 3945,
+      "output_tokens": 212,
+      "repo": "django/django",
+      "first_hit": 3,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-12155",
+      "base": "e8fcdaad5c428878d0a5d6ba820d957013f75595",
+      "paths": [
+        "django/contrib/admindocs/utils.py",
+        "django/template/base.py",
+        "django/contrib/gis/geos/geometry.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/gis/gdal/geometries.py",
+        "django/template/defaultfilters.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/contrib/admindocs/utils.py",
+          "line": 37,
+          "source": "initial",
+          "start": 27,
+          "end": 39
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/gis/gdal/raster/band.py",
+          "line": 107,
+          "source": "callee",
+          "start": 107,
+          "end": 111
+        },
+        {
+          "tool": "read",
+          "file": "django/template/base.py",
+          "line": 507,
+          "source": "match",
+          "start": 507,
+          "end": 518
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/contrib/admindocs/utils.py",
+          "line": 37,
+          "source": "initial",
+          "start": 27,
+          "end": 39
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/gis/gdal/raster/band.py",
+          "line": 107,
+          "source": "callee",
+          "start": 107,
+          "end": 111
+        },
+        {
+          "tool": "read",
+          "file": "django/template/base.py",
+          "line": 507,
+          "source": "match",
+          "start": 507,
+          "end": 518
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/contrib/admindocs/utils.py"
+          ],
+          "hash": "b80bfa1730561ccba6bde5ed084a3ed62937b6d541432719e79a0dccdb5624bb"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "b80bfa1730561ccba6bde5ed084a3ed62937b6d541432719e79a0dccdb5624bb"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/contrib/admindocs/utils.py",
+        "django/contrib/gis/gdal/raster/band.py",
+        "django/template/base.py"
+      ],
+      "input_tokens": 3089,
+      "output_tokens": 352,
+      "files": [
+        "django/contrib/admindocs/utils.py"
+      ],
+      "sha256": "b80bfa1730561ccba6bde5ed084a3ed62937b6d541432719e79a0dccdb5624bb",
+      "verdict": "resolved",
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "django__django-12325",
+      "base": "29c126bb349526b5f1cd78facbe9f25906f18563",
+      "paths": [
+        "django/db/models/fields/related_descriptors.py",
+        "django/views/generic/base.py",
+        "django/db/models/base.py",
+        "django/db/models/query.py",
+        "django/views/generic/dates.py",
+        "django/db/models/options.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related_descriptors.py",
+          "line": 14,
+          "source": "initial",
+          "start": 1,
+          "end": 38
+        },
+        {
+          "tool": "read",
+          "file": "django/views/generic/base.py",
+          "line": 82,
+          "source": "match",
+          "start": 82,
+          "end": 88
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related.py",
+          "line": 994,
+          "source": "match",
+          "start": 970,
+          "end": 1018
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related_descriptors.py",
+          "line": 14,
+          "source": "initial",
+          "start": 1,
+          "end": 38
+        },
+        {
+          "tool": "read",
+          "file": "django/views/generic/base.py",
+          "line": 82,
+          "source": "match",
+          "start": 82,
+          "end": 88
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related.py",
+          "line": 994,
+          "source": "match",
+          "start": 970,
+          "end": 1018
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in django/db/models/fields/related_descriptors.py"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "no behavior change in django/db/models/fields/related_descriptors.py"
+      ],
+      "inspected": [
+        "django/db/models/fields/related_descriptors.py",
+        "django/views/generic/base.py",
+        "django/db/models/fields/related.py"
+      ],
+      "input_tokens": 3440,
+      "output_tokens": 176,
+      "repo": "django/django",
+      "first_hit": 3,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-12406",
+      "base": "335c9c94acf263901fb023404408880245b0c4b4",
+      "paths": [
+        "django/forms/models.py",
+        "django/forms/widgets.py",
+        "django/db/models/base.py",
+        "django/db/models/fields/__init__.py",
+        "django/contrib/admin/options.py",
+        "django/db/models/fields/related.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/forms/models.py",
+          "line": 470,
+          "source": "initial",
+          "start": 446,
+          "end": 494
+        },
+        {
+          "tool": "read",
+          "file": "django/forms/widgets.py",
+          "line": 757,
+          "source": "match",
+          "start": 733,
+          "end": 781
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 918,
+          "source": "match",
+          "start": 888,
+          "end": 924
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/forms/models.py",
+          "line": 470,
+          "source": "initial",
+          "start": 446,
+          "end": 494
+        },
+        {
+          "tool": "read",
+          "file": "django/forms/widgets.py",
+          "line": 757,
+          "source": "match",
+          "start": 733,
+          "end": 781
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 918,
+          "source": "match",
+          "start": 888,
+          "end": 924
+        },
+        {
+          "tool": "plan",
+          "primary": 1,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 1,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError '{' was never closed near 728"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "SyntaxError '{' was never closed near 728"
+      ],
+      "inspected": [
+        "django/forms/models.py",
+        "django/forms/widgets.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "input_tokens": 4136,
+      "output_tokens": 224,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-12741",
+      "base": "537d422942b53bc0a2b6a51968f379c0de07793c",
+      "paths": [
+        "django/db/backends/base/operations.py",
+        "django/db/backends/oracle/operations.py",
+        "django/db/backends/postgresql/operations.py",
+        "django/db/backends/mysql/operations.py",
+        "django/db/backends/dummy/base.py",
+        "django/db/backends/sqlite3/operations.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/operations.py",
+          "line": 403,
+          "source": "initial",
+          "start": 403,
+          "end": 408
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/postgresql/operations.py",
+          "line": 7,
+          "source": "match",
+          "start": 1,
+          "end": 31
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/oracle/operations.py",
+          "line": 21,
+          "source": "match",
+          "start": 1,
+          "end": 45
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/operations.py",
+          "line": 403,
+          "source": "initial",
+          "start": 403,
+          "end": 408
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/postgresql/operations.py",
+          "line": 7,
+          "source": "match",
+          "start": 1,
+          "end": 31
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/oracle/operations.py",
+          "line": 21,
+          "source": "match",
+          "start": 1,
+          "end": 45
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "function header mismatch or extra statements"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "public function contract changed"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "function header mismatch or extra statements",
+        "public function contract changed"
+      ],
+      "inspected": [
+        "django/db/backends/base/operations.py",
+        "django/db/backends/postgresql/operations.py",
+        "django/db/backends/oracle/operations.py"
+      ],
+      "input_tokens": 2700,
+      "output_tokens": 193,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-13212",
+      "base": "f4e93919e4608cfc50849a1f764fd856e0917401",
+      "paths": [
+        "django/db/models/fields/__init__.py",
+        "django/urls/conf.py",
+        "django/contrib/postgres/validators.py",
+        "django/core/validators.py",
+        "django/core/management/base.py",
+        "django/contrib/auth/validators.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 590,
+          "source": "initial",
+          "start": 590,
+          "end": 595
+        },
+        {
+          "tool": "read",
+          "file": "django/core/exceptions.py",
+          "line": 99,
+          "source": "match",
+          "start": 75,
+          "end": 123
+        },
+        {
+          "tool": "read",
+          "file": "django/core/validators.py",
+          "line": 302,
+          "source": "match",
+          "start": 300,
+          "end": 312
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 590,
+          "source": "initial",
+          "start": 590,
+          "end": 595
+        },
+        {
+          "tool": "read",
+          "file": "django/core/exceptions.py",
+          "line": 99,
+          "source": "match",
+          "start": 75,
+          "end": 123
+        },
+        {
+          "tool": "read",
+          "file": "django/core/validators.py",
+          "line": 302,
+          "source": "match",
+          "start": 300,
+          "end": 312
+        },
+        {
+          "tool": "plan",
+          "primary": 1,
+          "secondary": 0
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "public function contract changed"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 1,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "public function contract changed",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/fields/__init__.py",
+        "django/core/exceptions.py",
+        "django/core/validators.py"
+      ],
+      "input_tokens": 2703,
+      "output_tokens": 146,
+      "repo": "django/django",
+      "first_hit": 4,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-13512",
+      "base": "b79088306513d5ed76d31ac40ab3c15f858946ea",
+      "paths": [
+        "django/utils/jslex.py",
+        "django/contrib/admin/models.py",
+        "django/contrib/admin/checks.py",
+        "django/template/defaultfilters.py",
+        "django/contrib/admin/sites.py",
+        "django/contrib/admin/utils.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/utils/jslex.py",
+          "line": 100,
+          "source": "initial",
+          "start": 76,
+          "end": 124
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/admin/sites.py",
+          "line": 499,
+          "source": "match",
+          "start": 497,
+          "end": 513
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/admin/checks.py",
+          "line": 280,
+          "source": "match",
+          "start": 279,
+          "end": 292
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/utils/jslex.py",
+          "line": 100,
+          "source": "initial",
+          "start": 76,
+          "end": 124
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/admin/sites.py",
+          "line": 499,
+          "source": "match",
+          "start": 497,
+          "end": 513
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/admin/checks.py",
+          "line": 280,
+          "source": "match",
+          "start": 279,
+          "end": 292
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near 113"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "SyntaxError invalid syntax near 113"
+      ],
+      "inspected": [
+        "django/utils/jslex.py",
+        "django/contrib/admin/sites.py",
+        "django/contrib/admin/checks.py"
+      ],
+      "input_tokens": 3468,
+      "output_tokens": 328,
+      "repo": "django/django",
+      "first_hit": 6,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-14011",
+      "base": "e4430f22c8e3d29ce5d9d0263fba57121938d06d",
+      "paths": [
+        "django/core/servers/basehttp.py",
+        "django/db/backends/base/base.py",
+        "django/db/backends/oracle/base.py",
+        "django/http/multipartparser.py",
+        "django/db/models/fields/files.py",
+        "django/utils/autoreload.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/core/servers/basehttp.py",
+          "line": 80,
+          "source": "initial",
+          "start": 56,
+          "end": 104
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/base.py",
+          "line": 283,
+          "source": "match",
+          "start": 283,
+          "end": 300
+        },
+        {
+          "tool": "read",
+          "file": "django/db/utils.py",
+          "line": 213,
+          "source": "caller",
+          "start": 207,
+          "end": 213
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/core/servers/basehttp.py",
+          "line": 80,
+          "source": "initial",
+          "start": 56,
+          "end": 104
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/base.py",
+          "line": 283,
+          "source": "match",
+          "start": 283,
+          "end": 300
+        },
+        {
+          "tool": "read",
+          "file": "django/db/utils.py",
+          "line": 213,
+          "source": "caller",
+          "start": 207,
+          "end": 213
+        },
+        {
+          "tool": "plan",
+          "primary": 1,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 1,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/db/backends/base/base.py"
+          ],
+          "hash": "922b86232a7a7a55d7044947c20ddba95837f27540c0ebd5b31b07bcdbdfacd6"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "only Python definitions may be returned"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "922b86232a7a7a55d7044947c20ddba95837f27540c0ebd5b31b07bcdbdfacd6"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "only Python definitions may be returned",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/core/servers/basehttp.py",
+        "django/db/backends/base/base.py",
+        "django/db/utils.py"
+      ],
+      "input_tokens": 4411,
+      "output_tokens": 309,
+      "files": [
+        "django/db/backends/base/base.py"
+      ],
+      "sha256": "922b86232a7a7a55d7044947c20ddba95837f27540c0ebd5b31b07bcdbdfacd6",
+      "verdict": "unresolved",
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-14170",
+      "base": "6efc35b4fe3009666e56a60af0675d7d532bf4ff",
+      "paths": [
+        "django/db/models/sql/query.py",
+        "django/db/models/lookups.py",
+        "django/db/models/query.py",
+        "django/contrib/admin/options.py",
+        "django/db/models/sql/compiler.py",
+        "django/template/defaultfilters.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/query.py",
+          "line": 140,
+          "source": "initial",
+          "start": 116,
+          "end": 164
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/lookups.py",
+          "line": 540,
+          "source": "match",
+          "start": 516,
+          "end": 564
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/functions/datetime.py",
+          "line": 93,
+          "source": "match",
+          "start": 69,
+          "end": 117
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/query.py",
+          "line": 140,
+          "source": "initial",
+          "start": 116,
+          "end": 164
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/lookups.py",
+          "line": 540,
+          "source": "match",
+          "start": 516,
+          "end": 564
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/functions/datetime.py",
+          "line": 93,
+          "source": "match",
+          "start": 69,
+          "end": 117
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near 118"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "SyntaxError invalid syntax near 118"
+      ],
+      "inspected": [
+        "django/db/models/sql/query.py",
+        "django/db/models/lookups.py",
+        "django/db/models/functions/datetime.py"
+      ],
+      "input_tokens": 5005,
+      "output_tokens": 171,
+      "repo": "django/django",
+      "first_hit": 2,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-14315",
+      "base": "187118203197801c6cb72dc8b06b714b23b6dd3d",
+      "paths": [
+        "django/db/backends/base/client.py",
+        "django/db/backends/postgresql/client.py",
+        "django/utils/autoreload.py",
+        "django/contrib/sessions/backends/base.py",
+        "django/db/models/query.py",
+        "django/core/management/commands/dbshell.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/client.py",
+          "line": 22,
+          "source": "initial",
+          "start": 22,
+          "end": 26
+        },
+        {
+          "tool": "read",
+          "file": "django/core/management/commands/dbshell.py",
+          "line": 26,
+          "source": "match",
+          "start": 23,
+          "end": 43
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/postgresql/client.py",
+          "line": 56,
+          "source": "callee",
+          "start": 56,
+          "end": 64
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/client.py",
+          "line": 22,
+          "source": "initial",
+          "start": 22,
+          "end": 26
+        },
+        {
+          "tool": "read",
+          "file": "django/core/management/commands/dbshell.py",
+          "line": 26,
+          "source": "match",
+          "start": 23,
+          "end": 43
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/postgresql/client.py",
+          "line": 56,
+          "source": "callee",
+          "start": 56,
+          "end": 64
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/db/backends/base/client.py"
+          ],
+          "hash": "f4b8737fa3d813b7aec9c3e8caf6cf6c45ed660d12d58eb3ab9cc454a3934096"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in django/core/management/commands/dbshell.py"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "f4b8737fa3d813b7aec9c3e8caf6cf6c45ed660d12d58eb3ab9cc454a3934096"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "unchanged function bodies",
+        "no behavior change in django/core/management/commands/dbshell.py",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/backends/base/client.py",
+        "django/core/management/commands/dbshell.py",
+        "django/db/backends/postgresql/client.py"
+      ],
+      "input_tokens": 4090,
+      "output_tokens": 380,
+      "files": [
+        "django/db/backends/base/client.py"
+      ],
+      "sha256": "f4b8737fa3d813b7aec9c3e8caf6cf6c45ed660d12d58eb3ab9cc454a3934096",
+      "verdict": "unresolved",
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "django__django-14376",
+      "base": "d06c5b358149c02a62da8a5469264d05f29ac659",
+      "paths": [
+        "django/db/backends/mysql/base.py",
+        "django/contrib/gis/db/backends/mysql/operations.py",
+        "django/db/backends/mysql/operations.py",
+        "django/db/backends/mysql/client.py",
+        "django/db/backends/base/base.py",
+        "django/db/backends/mysql/validation.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/base.py",
+          "line": 205,
+          "source": "initial",
+          "start": 194,
+          "end": 229
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/operations.py",
+          "line": 250,
+          "source": "match",
+          "start": 237,
+          "end": 251
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/client.py",
+          "line": 15,
+          "source": "match",
+          "start": 8,
+          "end": 57
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/base.py",
+          "line": 205,
+          "source": "initial",
+          "start": 194,
+          "end": 229
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/operations.py",
+          "line": 250,
+          "source": "match",
+          "start": 237,
+          "end": 251
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/client.py",
+          "line": 15,
+          "source": "match",
+          "start": 8,
+          "end": 57
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/db/backends/mysql/base.py"
+          ],
+          "hash": "1d1cba569dc03d3c7a8c9d5026f7d3cf26795a5bcf856041950bd00ac0ad5f09"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "compose",
+          "files": [
+            "django/db/backends/mysql/base.py",
+            "django/db/backends/mysql/client.py"
+          ],
+          "hash": "ed063f47b1ce819cb0bb1a9786a2447fe05720f6bdf2fb990ce5b0fe1ef44b92"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "compose"
+      ],
+      "rejects": [],
+      "inspected": [
+        "django/db/backends/mysql/base.py",
+        "django/db/backends/mysql/operations.py",
+        "django/db/backends/mysql/client.py"
+      ],
+      "input_tokens": 4430,
+      "output_tokens": 169,
+      "files": [
+        "django/db/backends/mysql/base.py",
+        "django/db/backends/mysql/client.py"
+      ],
+      "sha256": "ed063f47b1ce819cb0bb1a9786a2447fe05720f6bdf2fb990ce5b0fe1ef44b92",
+      "verdict": "unresolved",
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 2,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "django__django-14631",
+      "base": "84400d2e9db7c51fee4e9bb04c028f665b8e7624",
+      "paths": [
+        "django/forms/forms.py",
+        "django/forms/boundfield.py",
+        "django/db/models/query.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/fields/related.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/forms/forms.py",
+          "line": 438,
+          "source": "initial",
+          "start": 438,
+          "end": 459
+        },
+        {
+          "tool": "read",
+          "file": "django/forms/boundfield.py",
+          "line": 15,
+          "source": "match",
+          "start": 1,
+          "end": 39
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/auth/forms.py",
+          "line": 438,
+          "source": "match",
+          "start": 438,
+          "end": 443
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/forms/forms.py",
+          "line": 438,
+          "source": "initial",
+          "start": 438,
+          "end": 459
+        },
+        {
+          "tool": "read",
+          "file": "django/forms/boundfield.py",
+          "line": 15,
+          "source": "match",
+          "start": 1,
+          "end": 39
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/auth/forms.py",
+          "line": 438,
+          "source": "match",
+          "start": 438,
+          "end": 443
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/forms/forms.py"
+          ],
+          "hash": "d50da96a275c0c94c8dd4d39604784c33b92f5b8e187ca6feccfff0a817a2612"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "IndentationError unexpected indent near 38"
+        },
+        {
+          "tool": "rollback",
+          "to": "d50da96a275c0c94c8dd4d39604784c33b92f5b8e187ca6feccfff0a817a2612"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "IndentationError unexpected indent near 38"
+      ],
+      "inspected": [
+        "django/forms/forms.py",
+        "django/forms/boundfield.py",
+        "django/contrib/auth/forms.py"
+      ],
+      "input_tokens": 4906,
+      "output_tokens": 234,
+      "files": [
+        "django/forms/forms.py"
+      ],
+      "sha256": "d50da96a275c0c94c8dd4d39604784c33b92f5b8e187ca6feccfff0a817a2612",
+      "verdict": "unresolved",
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "django__django-15103",
+      "base": "dd528cb2cefc0db8b91a7ff0a2bc87305b976597",
+      "paths": [
+        "django/utils/html.py",
+        "django/template/defaultfilters.py",
+        "django/template/base.py",
+        "django/db/models/expressions.py",
+        "django/db/models/sql/query.py",
+        "django/utils/functional.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/utils/html.py",
+          "line": 64,
+          "source": "initial",
+          "start": 64,
+          "end": 75
+        },
+        {
+          "tool": "read",
+          "file": "django/template/defaultfilters.py",
+          "line": 86,
+          "source": "match",
+          "start": 86,
+          "end": 91
+        },
+        {
+          "tool": "read",
+          "file": "django/template/base.py",
+          "line": 140,
+          "source": "match",
+          "start": 116,
+          "end": 164
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/utils/html.py",
+          "line": 64,
+          "source": "initial",
+          "start": 64,
+          "end": 75
+        },
+        {
+          "tool": "read",
+          "file": "django/template/defaultfilters.py",
+          "line": 86,
+          "source": "match",
+          "start": 86,
+          "end": 91
+        },
+        {
+          "tool": "read",
+          "file": "django/template/base.py",
+          "line": 140,
+          "source": "match",
+          "start": 116,
+          "end": 164
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "function header mismatch or extra statements"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "public function contract changed"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "function header mismatch or extra statements",
+        "public function contract changed"
+      ],
+      "inspected": [
+        "django/utils/html.py",
+        "django/template/defaultfilters.py",
+        "django/template/base.py"
+      ],
+      "input_tokens": 2230,
+      "output_tokens": 324,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-15561",
+      "base": "6991880109e35c879b71b7d9d9c154baeec12b89",
+      "paths": [
+        "django/db/backends/base/schema.py",
+        "django/db/models/sql/query.py",
+        "django/forms/models.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/models/query.py",
+        "django/db/backends/oracle/schema.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/schema.py",
+          "line": 71,
+          "source": "initial",
+          "start": 47,
+          "end": 95
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/sqlite3/schema.py",
+          "line": 113,
+          "source": "match",
+          "start": 100,
+          "end": 121
+        },
+        {
+          "tool": "read",
+          "file": "django/forms/models.py",
+          "line": 775,
+          "source": "match",
+          "start": 773,
+          "end": 789
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/backends/base/schema.py",
+          "line": 71,
+          "source": "initial",
+          "start": 47,
+          "end": 95
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/sqlite3/schema.py",
+          "line": 113,
+          "source": "match",
+          "start": 100,
+          "end": 121
+        },
+        {
+          "tool": "read",
+          "file": "django/forms/models.py",
+          "line": 775,
+          "source": "match",
+          "start": 773,
+          "end": 789
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "IndentationError unexpected indent near 61"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "IndentationError unexpected indent near 61"
+      ],
+      "inspected": [
+        "django/db/backends/base/schema.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/forms/models.py"
+      ],
+      "input_tokens": 3401,
+      "output_tokens": 218,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-15563",
+      "base": "9ffd4eae2ce7a7100c98f681e2b6ab818df384a4",
+      "paths": [
+        "django/db/models/query.py",
+        "django/core/serializers/base.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/utils/translation/trans_real.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 214,
+          "source": "initial",
+          "start": 190,
+          "end": 238
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 2742,
+          "source": "match",
+          "start": 2718,
+          "end": 2763
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related_descriptors.py",
+          "line": 17,
+          "source": "match",
+          "start": 1,
+          "end": 41
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 214,
+          "source": "initial",
+          "start": 190,
+          "end": 238
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 2742,
+          "source": "match",
+          "start": 2718,
+          "end": 2763
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related_descriptors.py",
+          "line": 17,
+          "source": "match",
+          "start": 1,
+          "end": 41
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/db/models/query.py"
+          ],
+          "hash": "0492951f38da8cc345dea2ccb7a537a9a0de57a9461c3cb67f0ba5c16a100e05"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near 2"
+        },
+        {
+          "tool": "rollback",
+          "to": "0492951f38da8cc345dea2ccb7a537a9a0de57a9461c3cb67f0ba5c16a100e05"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "SyntaxError invalid syntax near 2"
+      ],
+      "inspected": [
+        "django/db/models/query.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/fields/related_descriptors.py"
+      ],
+      "input_tokens": 6006,
+      "output_tokens": 192,
+      "files": [
+        "django/db/models/query.py"
+      ],
+      "sha256": "0492951f38da8cc345dea2ccb7a537a9a0de57a9461c3cb67f0ba5c16a100e05",
+      "verdict": "unresolved",
+      "repo": "django/django",
+      "first_hit": 0,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-16032",
+      "base": "0c3981eb5094419fe200eb46c71b5376a2266166",
+      "paths": [
+        "django/db/models/query.py",
+        "django/db/models/fields/related_descriptors.py",
+        "django/contrib/contenttypes/fields.py",
+        "django/contrib/admin/filters.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/query_utils.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 1578,
+          "source": "initial",
+          "start": 1578,
+          "end": 1584
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/expressions.py",
+          "line": 1138,
+          "source": "caller",
+          "start": 1114,
+          "end": 1162
+        },
+        {
+          "tool": "read",
+          "file": "django/db/utils.py",
+          "line": 33,
+          "source": "match",
+          "start": 9,
+          "end": 57
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 1578,
+          "source": "initial",
+          "start": 1578,
+          "end": 1584
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/expressions.py",
+          "line": 1138,
+          "source": "caller",
+          "start": 1114,
+          "end": 1162
+        },
+        {
+          "tool": "read",
+          "file": "django/db/utils.py",
+          "line": 33,
+          "source": "match",
+          "start": 9,
+          "end": 57
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unknown or ambiguous function"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "unknown or ambiguous function",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/query.py",
+        "django/db/models/expressions.py",
+        "django/db/utils.py"
+      ],
+      "input_tokens": 3103,
+      "output_tokens": 263,
+      "repo": "django/django",
+      "first_hit": 5,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-16256",
+      "base": "76e37513e22f4d9a01c7f15eee36fe44388e6670",
+      "paths": [
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/query.py",
+        "django/db/models/options.py",
+        "django/contrib/contenttypes/fields.py",
+        "django/db/models/base.py",
+        "django/db/models/fields/related.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related_descriptors.py",
+          "line": 941,
+          "source": "initial",
+          "start": 939,
+          "end": 987
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/manager.py",
+          "line": 136,
+          "source": "match",
+          "start": 136,
+          "end": 140
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/options.py",
+          "line": 442,
+          "source": "match",
+          "start": 442,
+          "end": 459
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/related_descriptors.py",
+          "line": 941,
+          "source": "initial",
+          "start": 939,
+          "end": 987
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/manager.py",
+          "line": 136,
+          "source": "match",
+          "start": 136,
+          "end": 140
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/options.py",
+          "line": 442,
+          "source": "match",
+          "start": 442,
+          "end": 459
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/fields/related_descriptors.py",
+        "django/db/models/manager.py",
+        "django/db/models/options.py"
+      ],
+      "input_tokens": 5019,
+      "output_tokens": 211,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-16315",
+      "base": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+      "paths": [
+        "django/db/models/query.py",
+        "django/db/models/expressions.py",
+        "django/db/backends/postgresql/operations.py",
+        "django/db/backends/mysql/operations.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/models/base.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 774,
+          "source": "initial",
+          "start": 750,
+          "end": 798
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/postgresql/operations.py",
+          "line": 352,
+          "source": "match",
+          "start": 352,
+          "end": 370
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/operations.py",
+          "line": 436,
+          "source": "match",
+          "start": 436,
+          "end": 464
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 774,
+          "source": "initial",
+          "start": 750,
+          "end": 798
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/postgresql/operations.py",
+          "line": 352,
+          "source": "match",
+          "start": 352,
+          "end": 370
+        },
+        {
+          "tool": "read",
+          "file": "django/db/backends/mysql/operations.py",
+          "line": 436,
+          "source": "match",
+          "start": 436,
+          "end": 464
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax. Maybe you meant '==' or ':=' instead of '='? near 789"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "SyntaxError invalid syntax. Maybe you meant '==' or ':=' instead of '='? near 789"
+      ],
+      "inspected": [
+        "django/db/models/query.py",
+        "django/db/backends/postgresql/operations.py",
+        "django/db/backends/mysql/operations.py"
+      ],
+      "input_tokens": 4555,
+      "output_tokens": 216,
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-16560",
+      "base": "51c9bb7cd16081133af4f0ab6d06572660309730",
+      "paths": [
+        "django/db/models/constraints.py",
+        "django/db/models/fields/__init__.py",
+        "django/forms/models.py",
+        "django/forms/fields.py",
+        "django/contrib/postgres/constraints.py",
+        "django/db/models/fields/related.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/constraints.py",
+          "line": 19,
+          "source": "initial",
+          "start": 1,
+          "end": 43
+        },
+        {
+          "tool": "read",
+          "file": "django/core/exceptions.py",
+          "line": 133,
+          "source": "match",
+          "start": 109,
+          "end": 157
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 739,
+          "source": "match",
+          "start": 739,
+          "end": 768
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/constraints.py",
+          "line": 19,
+          "source": "initial",
+          "start": 1,
+          "end": 43
+        },
+        {
+          "tool": "read",
+          "file": "django/core/exceptions.py",
+          "line": 133,
+          "source": "match",
+          "start": 109,
+          "end": 157
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/fields/__init__.py",
+          "line": 739,
+          "source": "match",
+          "start": 739,
+          "end": 768
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "django/db/models/constraints.py"
+          ],
+          "hash": "1e4ed40227ff6a41bd9cfb35d4bb6c329449bdc4af6a5c19684dade390a20575"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "1e4ed40227ff6a41bd9cfb35d4bb6c329449bdc4af6a5c19684dade390a20575"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/constraints.py",
+        "django/core/exceptions.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "input_tokens": 4937,
+      "output_tokens": 486,
+      "files": [
+        "django/db/models/constraints.py"
+      ],
+      "sha256": "1e4ed40227ff6a41bd9cfb35d4bb6c329449bdc4af6a5c19684dade390a20575",
+      "verdict": "unresolved",
+      "repo": "django/django",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "django__django-16631",
+      "base": "9b224579875e30203d079cc2fee83b116d98eb78",
+      "paths": [
+        "django/contrib/sessions/backends/base.py",
+        "django/contrib/auth/__init__.py",
+        "django/template/defaulttags.py",
+        "django/db/models/fields/__init__.py",
+        "django/conf/global_settings.py",
+        "django/db/models/query.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/contrib/sessions/backends/base.py",
+          "line": 122,
+          "source": "initial",
+          "start": 122,
+          "end": 123
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/auth/base_user.py",
+          "line": 56,
+          "source": "match",
+          "start": 32,
+          "end": 80
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/auth/password_validation.py",
+          "line": 60,
+          "source": "callee",
+          "start": 60,
+          "end": 69
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/contrib/sessions/backends/base.py",
+          "line": 122,
+          "source": "initial",
+          "start": 122,
+          "end": 123
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/auth/base_user.py",
+          "line": 56,
+          "source": "match",
+          "start": 32,
+          "end": 80
+        },
+        {
+          "tool": "read",
+          "file": "django/contrib/auth/password_validation.py",
+          "line": 60,
+          "source": "callee",
+          "start": 60,
+          "end": 69
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/contrib/sessions/backends/base.py",
+        "django/contrib/auth/base_user.py",
+        "django/contrib/auth/password_validation.py"
+      ],
+      "input_tokens": 2671,
+      "output_tokens": 126,
+      "repo": "django/django",
+      "first_hit": 2,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "django__django-16938",
+      "base": "1136aa5005f0ae70fea12796b7e37d6f027b9263",
+      "paths": [
+        "django/db/models/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/query_utils.py",
+        "django/core/serializers/python.py",
+        "django/core/serializers/__init__.py",
+        "django/core/serializers/base.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 91,
+          "source": "initial",
+          "start": 84,
+          "end": 143
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/query_utils.py",
+          "line": 347,
+          "source": "match",
+          "start": 315,
+          "end": 351
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/compiler.py",
+          "line": 1211,
+          "source": "caller",
+          "start": 1187,
+          "end": 1235
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "django/db/models/query.py",
+          "line": 91,
+          "source": "initial",
+          "start": 84,
+          "end": 143
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/query_utils.py",
+          "line": 347,
+          "source": "match",
+          "start": 315,
+          "end": 351
+        },
+        {
+          "tool": "read",
+          "file": "django/db/models/sql/compiler.py",
+          "line": 1211,
+          "source": "caller",
+          "start": 1187,
+          "end": 1235
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "django/db/models/query.py",
+        "django/db/models/query_utils.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "input_tokens": 4774,
+      "output_tokens": 135,
+      "repo": "django/django",
+      "first_hit": 4,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "matplotlib__matplotlib-24870",
+      "base": "6091437be9776139d3672cde28a19cbe6c09dcd5",
+      "paths": [
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/contour.py",
+        "lib/matplotlib/backend_bases.py",
+        "lib/matplotlib/figure.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/axes/_axes.py",
+          "line": 6458,
+          "source": "initial",
+          "start": 6449,
+          "end": 6461
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/contour.py",
+          "line": 1585,
+          "source": "match",
+          "start": 1561,
+          "end": 1609
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/pyplot.py",
+          "line": 2515,
+          "source": "match",
+          "start": 2515,
+          "end": 2520
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/axes/_axes.py",
+          "line": 6458,
+          "source": "initial",
+          "start": 6449,
+          "end": 6461
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/contour.py",
+          "line": 1585,
+          "source": "match",
+          "start": 1561,
+          "end": 1609
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/pyplot.py",
+          "line": 2515,
+          "source": "match",
+          "start": 2515,
+          "end": 2520
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "function header mismatch or extra statements"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "lib/matplotlib/axes/_axes.py"
+          ],
+          "hash": "0d275a3ae49f1a28f3a123252db075f299aaf86974ddab1d90e93e5685c7767b"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "0d275a3ae49f1a28f3a123252db075f299aaf86974ddab1d90e93e5685c7767b"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "function header mismatch or extra statements",
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/contour.py",
+        "lib/matplotlib/pyplot.py"
+      ],
+      "input_tokens": 5455,
+      "output_tokens": 426,
+      "files": [
+        "lib/matplotlib/axes/_axes.py"
+      ],
+      "sha256": "0d275a3ae49f1a28f3a123252db075f299aaf86974ddab1d90e93e5685c7767b",
+      "verdict": "unresolved",
+      "repo": "matplotlib/matplotlib",
+      "first_hit": 4,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "matplotlib__matplotlib-25479",
+      "base": "7fdf772201e4c9bafbc16dfac23b5472d6a53fa2",
+      "paths": [
+        "lib/matplotlib/_cm.py",
+        "lib/matplotlib/pyplot.py",
+        "lib/matplotlib/colors.py",
+        "lib/matplotlib/image.py",
+        "lib/matplotlib/axes/_axes.py",
+        "lib/matplotlib/__init__.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/_cm.py",
+          "line": 102,
+          "source": "initial",
+          "start": 66,
+          "end": 104
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/cm.py",
+          "line": 251,
+          "source": "match",
+          "start": 223,
+          "end": 263
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/image.py",
+          "line": 260,
+          "source": "match",
+          "start": 247,
+          "end": 274
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/_cm.py",
+          "line": 102,
+          "source": "initial",
+          "start": 66,
+          "end": 104
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/cm.py",
+          "line": 251,
+          "source": "match",
+          "start": 223,
+          "end": 263
+        },
+        {
+          "tool": "read",
+          "file": "lib/matplotlib/image.py",
+          "line": 260,
+          "source": "match",
+          "start": 247,
+          "end": 274
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unknown or ambiguous function"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "unknown or ambiguous function",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "lib/matplotlib/_cm.py",
+        "lib/matplotlib/cm.py",
+        "lib/matplotlib/image.py"
+      ],
+      "input_tokens": 5379,
+      "output_tokens": 282,
+      "repo": "matplotlib/matplotlib",
+      "first_hit": 3,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "mwaskom__seaborn-3187",
+      "base": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+      "paths": [
+        "seaborn/_core/scales.py",
+        "seaborn/axisgrid.py",
+        "seaborn/utils.py",
+        "seaborn/regression.py",
+        "seaborn/relational.py",
+        "seaborn/_core/plot.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "seaborn/_core/scales.py",
+          "line": 71,
+          "source": "initial",
+          "start": 71,
+          "end": 72
+        },
+        {
+          "tool": "read",
+          "file": "seaborn/utils.py",
+          "line": 573,
+          "source": "match",
+          "start": 549,
+          "end": 597
+        },
+        {
+          "tool": "read",
+          "file": "seaborn/axisgrid.py",
+          "line": 275,
+          "source": "match",
+          "start": 275,
+          "end": 280
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "seaborn/_core/scales.py",
+          "line": 71,
+          "source": "initial",
+          "start": 71,
+          "end": 72
+        },
+        {
+          "tool": "read",
+          "file": "seaborn/utils.py",
+          "line": 573,
+          "source": "match",
+          "start": 549,
+          "end": 597
+        },
+        {
+          "tool": "read",
+          "file": "seaborn/axisgrid.py",
+          "line": 275,
+          "source": "match",
+          "start": 275,
+          "end": 280
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "seaborn/_core/scales.py"
+          ],
+          "hash": "20569bf76caa37bc926e42e920ef2ed927db5f2a0e5252e368a7b1aa9c235501"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "unbound global: ScalarFormatter"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "compose",
+          "files": [
+            "seaborn/_core/scales.py",
+            "seaborn/axisgrid.py"
+          ],
+          "hash": "ce5dce45cf05241da3cc5db41250262617fdf7b484ad65cb0fc3f6692cb755b0"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "compose"
+      ],
+      "rejects": [
+        "unbound global: ScalarFormatter"
+      ],
+      "inspected": [
+        "seaborn/_core/scales.py",
+        "seaborn/utils.py",
+        "seaborn/axisgrid.py"
+      ],
+      "input_tokens": 4171,
+      "output_tokens": 295,
+      "files": [
+        "seaborn/_core/scales.py",
+        "seaborn/axisgrid.py"
+      ],
+      "sha256": "ce5dce45cf05241da3cc5db41250262617fdf7b484ad65cb0fc3f6692cb755b0",
+      "verdict": "unresolved",
+      "repo": "mwaskom/seaborn",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "pydata__xarray-3095",
+      "base": "1757dffac2fa493d7b9a074b84cf8c830a706688",
+      "paths": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/alignment.py",
+        "xarray/backends/api.py",
+        "xarray/core/common.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 935,
+          "source": "initial",
+          "start": 911,
+          "end": 959
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/variable.py",
+          "line": 800,
+          "source": "match",
+          "start": 776,
+          "end": 824
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/alignment.py",
+          "line": 536,
+          "source": "match",
+          "start": 463,
+          "end": 546
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 935,
+          "source": "initial",
+          "start": 911,
+          "end": 959
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/variable.py",
+          "line": 800,
+          "source": "match",
+          "start": 776,
+          "end": 824
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/alignment.py",
+          "line": 536,
+          "source": "match",
+          "start": 463,
+          "end": 546
+        },
+        {
+          "tool": "reject",
+          "reason": "JSONDecodeError"
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": null
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "IndentationError unexpected indent near 937"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "reject",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "JSONDecodeError",
+        "before must match once; copy a unique exact snippet from the named file",
+        "IndentationError unexpected indent near 937"
+      ],
+      "inspected": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py",
+        "xarray/core/alignment.py"
+      ],
+      "input_tokens": 4353,
+      "output_tokens": 257,
+      "repo": "pydata/xarray",
+      "first_hit": 2,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "pydata__xarray-3305",
+      "base": "69c7e01e5167a3137c285cb50d1978252bb8bcbf",
+      "paths": [
+        "xarray/util/print_versions.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py",
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py",
+        "xarray/core/computation.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "xarray/util/print_versions.py",
+          "line": 152,
+          "source": "initial",
+          "start": 128,
+          "end": 152
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/groupby.py",
+          "line": 703,
+          "source": "match",
+          "start": 665,
+          "end": 728
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/variable.py",
+          "line": 1633,
+          "source": "match",
+          "start": 1595,
+          "end": 1661
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "xarray/util/print_versions.py",
+          "line": 152,
+          "source": "initial",
+          "start": 128,
+          "end": 152
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/groupby.py",
+          "line": 703,
+          "source": "match",
+          "start": 665,
+          "end": 728
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/variable.py",
+          "line": 1633,
+          "source": "match",
+          "start": 1595,
+          "end": 1661
+        },
+        {
+          "tool": "reject",
+          "reason": "JSONDecodeError"
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": null
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "xarray/util/print_versions.py"
+          ],
+          "hash": "2ec1fe140cd961be76e48d638409fce97c1728e55d28b7c38cc5eea2788fe9be"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "reject",
+        "plan",
+        "generate",
+        "stage"
+      ],
+      "rejects": [
+        "JSONDecodeError"
+      ],
+      "inspected": [
+        "xarray/util/print_versions.py",
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py"
+      ],
+      "input_tokens": 2851,
+      "output_tokens": 186,
+      "files": [
+        "xarray/util/print_versions.py"
+      ],
+      "sha256": "2ec1fe140cd961be76e48d638409fce97c1728e55d28b7c38cc5eea2788fe9be",
+      "verdict": "unresolved",
+      "repo": "pydata/xarray",
+      "first_hit": 3,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "pydata__xarray-3993",
+      "base": "8cc34cb412ba89ebca12fc84f76a9e452628f1bc",
+      "paths": [
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/computation.py",
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py",
+        "xarray/core/rolling.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 6018,
+          "source": "initial",
+          "start": 5966,
+          "end": 6023
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/computation.py",
+          "line": 1603,
+          "source": "match",
+          "start": 1586,
+          "end": 1615
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/rolling.py",
+          "line": 154,
+          "source": "match",
+          "start": 149,
+          "end": 167
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 6018,
+          "source": "initial",
+          "start": 5966,
+          "end": 6023
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/computation.py",
+          "line": 1603,
+          "source": "match",
+          "start": 1586,
+          "end": 1615
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/rolling.py",
+          "line": 154,
+          "source": "match",
+          "start": 149,
+          "end": 167
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError unterminated triple-quoted string literal (detected at line 48) near 3"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "SyntaxError unterminated triple-quoted string literal (detected at line 48) near 3",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "xarray/core/dataset.py",
+        "xarray/core/computation.py",
+        "xarray/core/rolling.py"
+      ],
+      "input_tokens": 3867,
+      "output_tokens": 555,
+      "repo": "pydata/xarray",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "pydata__xarray-6938",
+      "base": "c4e40d991c28be51de9ac560ce895ac7f9b14924",
+      "paths": [
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/util/print_versions.py",
+        "xarray/backends/api.py",
+        "xarray/core/common.py",
+        "xarray/core/variable.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 3752,
+          "source": "initial",
+          "start": 3728,
+          "end": 3776
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/dataarray.py",
+          "line": 2099,
+          "source": "match",
+          "start": 2044,
+          "end": 2101
+        },
+        {
+          "tool": "read",
+          "file": "xarray/backends/api.py",
+          "line": 24,
+          "source": "match",
+          "start": 1,
+          "end": 48
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 3752,
+          "source": "initial",
+          "start": 3728,
+          "end": 3776
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/dataarray.py",
+          "line": 2099,
+          "source": "match",
+          "start": 2044,
+          "end": 2101
+        },
+        {
+          "tool": "read",
+          "file": "xarray/backends/api.py",
+          "line": 24,
+          "source": "match",
+          "start": 1,
+          "end": 48
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "xarray/core/dataset.py"
+          ],
+          "hash": "ead70209ce7bfe8eb9fc8d8913d470ec9b8a47170657d09fea2e2ced1b8cf331"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near 1"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "ead70209ce7bfe8eb9fc8d8913d470ec9b8a47170657d09fea2e2ced1b8cf331"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "SyntaxError invalid syntax near 1",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/backends/api.py"
+      ],
+      "input_tokens": 6595,
+      "output_tokens": 604,
+      "files": [
+        "xarray/core/dataset.py"
+      ],
+      "sha256": "ead70209ce7bfe8eb9fc8d8913d470ec9b8a47170657d09fea2e2ced1b8cf331",
+      "verdict": "unresolved",
+      "repo": "pydata/xarray",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "pydata__xarray-6992",
+      "base": "45c0a114e2b7b27b83c9618bc05b36afac82183c",
+      "paths": [
+        "xarray/core/dataset.py",
+        "xarray/core/indexes.py",
+        "xarray/core/accessor_str.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/coordinates.py",
+        "xarray/core/groupby.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 555,
+          "source": "initial",
+          "start": 531,
+          "end": 579
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/indexes.py",
+          "line": 34,
+          "source": "match",
+          "start": 10,
+          "end": 58
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/groupby.py",
+          "line": 1028,
+          "source": "caller",
+          "start": 1021,
+          "end": 1030
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "xarray/core/dataset.py",
+          "line": 555,
+          "source": "initial",
+          "start": 531,
+          "end": 579
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/indexes.py",
+          "line": 34,
+          "source": "match",
+          "start": 10,
+          "end": 58
+        },
+        {
+          "tool": "read",
+          "file": "xarray/core/groupby.py",
+          "line": 1028,
+          "source": "caller",
+          "start": 1021,
+          "end": 1030
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "Ambiguous"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "Ambiguous"
+      ],
+      "inspected": [
+        "xarray/core/dataset.py",
+        "xarray/core/indexes.py",
+        "xarray/core/groupby.py"
+      ],
+      "input_tokens": 4791,
+      "output_tokens": 176,
+      "repo": "pydata/xarray",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "pylint-dev__pylint-4604",
+      "base": "1e55ae64624d28c5fe8b63ad7979880ee2e6ef3f",
+      "paths": [
+        "pylint/checkers/format.py",
+        "pylint/lint/pylinter.py",
+        "pylint/checkers/spelling.py",
+        "pylint/checkers/variables.py",
+        "pylint/checkers/classes.py",
+        "pylint/utils/utils.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "pylint/checkers/format.py",
+          "line": 218,
+          "source": "initial",
+          "start": 218,
+          "end": 219
+        },
+        {
+          "tool": "read",
+          "file": "pylint/lint/pylinter.py",
+          "line": 1278,
+          "source": "match",
+          "start": 1261,
+          "end": 1286
+        },
+        {
+          "tool": "read",
+          "file": "pylint/checkers/variables.py",
+          "line": 1263,
+          "source": "match",
+          "start": 1262,
+          "end": 1263
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "pylint/checkers/format.py",
+          "line": 218,
+          "source": "initial",
+          "start": 218,
+          "end": 219
+        },
+        {
+          "tool": "read",
+          "file": "pylint/lint/pylinter.py",
+          "line": 1278,
+          "source": "match",
+          "start": 1261,
+          "end": 1286
+        },
+        {
+          "tool": "read",
+          "file": "pylint/checkers/variables.py",
+          "line": 1263,
+          "source": "match",
+          "start": 1262,
+          "end": 1263
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "pylint/checkers/format.py"
+          ],
+          "hash": "b33096708fd22cba529fa8bcdb2652ddb96609ebe8af8734b683e142c2aed0d2"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "function header mismatch or extra statements"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "b33096708fd22cba529fa8bcdb2652ddb96609ebe8af8734b683e142c2aed0d2"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "unchanged function bodies",
+        "function header mismatch or extra statements",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "pylint/checkers/format.py",
+        "pylint/lint/pylinter.py",
+        "pylint/checkers/variables.py"
+      ],
+      "input_tokens": 3447,
+      "output_tokens": 242,
+      "files": [
+        "pylint/checkers/format.py"
+      ],
+      "sha256": "b33096708fd22cba529fa8bcdb2652ddb96609ebe8af8734b683e142c2aed0d2",
+      "verdict": "unresolved",
+      "repo": "pylint-dev/pylint",
+      "first_hit": 4,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "pylint-dev__pylint-6528",
+      "base": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "paths": [
+        "pylint/lint/base_options.py",
+        "pylint/lint/pylinter.py",
+        "pylint/pyreverse/main.py",
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/checkers/unicode.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "pylint/lint/base_options.py",
+          "line": 60,
+          "source": "initial",
+          "start": 36,
+          "end": 84
+        },
+        {
+          "tool": "read",
+          "file": "pylint/pyreverse/main.py",
+          "line": 179,
+          "source": "match",
+          "start": 155,
+          "end": 203
+        },
+        {
+          "tool": "read",
+          "file": "pylint/checkers/base/name_checker/checker.py",
+          "line": 453,
+          "source": "match",
+          "start": 452,
+          "end": 458
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "pylint/lint/base_options.py",
+          "line": 60,
+          "source": "initial",
+          "start": 36,
+          "end": 84
+        },
+        {
+          "tool": "read",
+          "file": "pylint/pyreverse/main.py",
+          "line": 179,
+          "source": "match",
+          "start": 155,
+          "end": 203
+        },
+        {
+          "tool": "read",
+          "file": "pylint/checkers/base/name_checker/checker.py",
+          "line": 453,
+          "source": "match",
+          "start": 452,
+          "end": 458
+        },
+        {
+          "tool": "reject",
+          "reason": "JSONDecodeError"
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": null
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "SyntaxError invalid syntax near 41"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "reject",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "JSONDecodeError",
+        "before must match once; copy a unique exact snippet from the named file",
+        "SyntaxError invalid syntax near 41"
+      ],
+      "inspected": [
+        "pylint/lint/base_options.py",
+        "pylint/pyreverse/main.py",
+        "pylint/checkers/base/name_checker/checker.py"
+      ],
+      "input_tokens": 4388,
+      "output_tokens": 213,
+      "repo": "pylint-dev/pylint",
+      "first_hit": 2,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "pytest-dev__pytest-5840",
+      "base": "73c5b7f4b11a81e971f7d1bb18072e06a87060f4",
+      "paths": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/python.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/main.py",
+        "src/_pytest/capture.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "src/_pytest/config/__init__.py",
+          "line": 64,
+          "source": "initial",
+          "start": 47,
+          "end": 85
+        },
+        {
+          "tool": "read",
+          "file": "src/pytest.py",
+          "line": 101,
+          "source": "caller",
+          "start": 77,
+          "end": 106
+        },
+        {
+          "tool": "read",
+          "file": "src/_pytest/python.py",
+          "line": 356,
+          "source": "match",
+          "start": 356,
+          "end": 379
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "src/_pytest/config/__init__.py",
+          "line": 64,
+          "source": "initial",
+          "start": 47,
+          "end": 85
+        },
+        {
+          "tool": "read",
+          "file": "src/pytest.py",
+          "line": 101,
+          "source": "caller",
+          "start": 77,
+          "end": 106
+        },
+        {
+          "tool": "read",
+          "file": "src/_pytest/python.py",
+          "line": 356,
+          "source": "match",
+          "start": 356,
+          "end": 379
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "src/_pytest/config/__init__.py",
+        "src/pytest.py",
+        "src/_pytest/python.py"
+      ],
+      "input_tokens": 3442,
+      "output_tokens": 417,
+      "repo": "pytest-dev/pytest",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "pytest-dev__pytest-8399",
+      "base": "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe",
+      "paths": [
+        "src/_pytest/unittest.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/_code/code.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "src/_pytest/unittest.py",
+          "line": 34,
+          "source": "initial",
+          "start": 10,
+          "end": 58
+        },
+        {
+          "tool": "read",
+          "file": "src/_pytest/python.py",
+          "line": 763,
+          "source": "callee",
+          "start": 763,
+          "end": 765
+        },
+        {
+          "tool": "read",
+          "file": "src/_pytest/mark/structures.py",
+          "line": 88,
+          "source": "match",
+          "start": 64,
+          "end": 112
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "src/_pytest/unittest.py",
+          "line": 34,
+          "source": "initial",
+          "start": 10,
+          "end": 58
+        },
+        {
+          "tool": "read",
+          "file": "src/_pytest/python.py",
+          "line": 763,
+          "source": "callee",
+          "start": 763,
+          "end": 765
+        },
+        {
+          "tool": "read",
+          "file": "src/_pytest/mark/structures.py",
+          "line": 88,
+          "source": "match",
+          "start": 64,
+          "end": 112
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "src/_pytest/unittest.py"
+          ],
+          "hash": "f5797c9dc7f70c3febbea3832eceef8d9c091ebd453a9f1b1b64676b8c30c005"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "f5797c9dc7f70c3febbea3832eceef8d9c091ebd453a9f1b1b64676b8c30c005"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "src/_pytest/unittest.py",
+        "src/_pytest/python.py",
+        "src/_pytest/mark/structures.py"
+      ],
+      "input_tokens": 4655,
+      "output_tokens": 270,
+      "files": [
+        "src/_pytest/unittest.py"
+      ],
+      "sha256": "f5797c9dc7f70c3febbea3832eceef8d9c091ebd453a9f1b1b64676b8c30c005",
+      "verdict": "unresolved",
+      "repo": "pytest-dev/pytest",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "scikit-learn__scikit-learn-12682",
+      "base": "d360ffa7c5896a91ae498b3fb9cf464464ce8f34",
+      "paths": [
+        "sklearn/decomposition/dict_learning.py",
+        "sklearn/linear_model/coordinate_descent.py",
+        "sklearn/linear_model/least_angle.py",
+        "sklearn/linear_model/huber.py",
+        "sklearn/cluster/k_means_.py",
+        "sklearn/linear_model/stochastic_gradient.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sklearn/decomposition/dict_learning.py",
+          "line": 990,
+          "source": "initial",
+          "start": 966,
+          "end": 1014
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/linear_model/least_angle.py",
+          "line": 1338,
+          "source": "match",
+          "start": 1338,
+          "end": 1350
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/linear_model/huber.py",
+          "line": 225,
+          "source": "match",
+          "start": 225,
+          "end": 232
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sklearn/decomposition/dict_learning.py",
+          "line": 990,
+          "source": "initial",
+          "start": 966,
+          "end": 1014
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/linear_model/least_angle.py",
+          "line": 1338,
+          "source": "match",
+          "start": 1338,
+          "end": 1350
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/linear_model/huber.py",
+          "line": 225,
+          "source": "match",
+          "start": 225,
+          "end": 232
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "IndentationError unexpected indent near 996"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "IndentationError unexpected indent near 996"
+      ],
+      "inspected": [
+        "sklearn/decomposition/dict_learning.py",
+        "sklearn/linear_model/least_angle.py",
+        "sklearn/linear_model/huber.py"
+      ],
+      "input_tokens": 3375,
+      "output_tokens": 205,
+      "repo": "scikit-learn/scikit-learn",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "scikit-learn__scikit-learn-25102",
+      "base": "f9a1cf072da9d7375d6c2163f68a6038b13b310f",
+      "paths": [
+        "sklearn/utils/_set_output.py",
+        "sklearn/utils/validation.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/datasets/_base.py",
+        "sklearn/datasets/_openml.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sklearn/utils/_set_output.py",
+          "line": 124,
+          "source": "initial",
+          "start": 99,
+          "end": 134
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/utils/_array_api.py",
+          "line": 66,
+          "source": "match",
+          "start": 66,
+          "end": 68
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/utils/validation.py",
+          "line": 254,
+          "source": "caller",
+          "start": 198,
+          "end": 254
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sklearn/utils/_set_output.py",
+          "line": 124,
+          "source": "initial",
+          "start": 99,
+          "end": 134
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/utils/_array_api.py",
+          "line": 66,
+          "source": "match",
+          "start": 66,
+          "end": 68
+        },
+        {
+          "tool": "read",
+          "file": "sklearn/utils/validation.py",
+          "line": 254,
+          "source": "caller",
+          "start": 198,
+          "end": 254
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "sklearn/utils/_set_output.py"
+          ],
+          "hash": "a686455cd90f5830fef5fd9e92770457313b81c95c12c30ddc0cf432762a4fed"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "unknown or ambiguous function"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 2,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "rollback",
+          "to": "a686455cd90f5830fef5fd9e92770457313b81c95c12c30ddc0cf432762a4fed"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "reject",
+        "rollback"
+      ],
+      "rejects": [
+        "unknown or ambiguous function",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sklearn/utils/_set_output.py",
+        "sklearn/utils/_array_api.py",
+        "sklearn/utils/validation.py"
+      ],
+      "input_tokens": 5071,
+      "output_tokens": 624,
+      "files": [
+        "sklearn/utils/_set_output.py"
+      ],
+      "sha256": "a686455cd90f5830fef5fd9e92770457313b81c95c12c30ddc0cf432762a4fed",
+      "verdict": "unresolved",
+      "repo": "scikit-learn/scikit-learn",
+      "first_hit": 0,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "sphinx-doc__sphinx-7462",
+      "base": "b3e26a6c851133b82b50f4b68b53692076574d13",
+      "paths": [
+        "sphinx/domains/python.py",
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/application.py",
+        "sphinx/ext/apidoc.py",
+        "sphinx/cmd/quickstart.py",
+        "sphinx/transforms/i18n.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sphinx/domains/python.py",
+          "line": 112,
+          "source": "initial",
+          "start": 91,
+          "end": 124
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/pycode/parser.py",
+          "line": 270,
+          "source": "caller",
+          "start": 260,
+          "end": 270
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/apidoc.py",
+          "line": 489,
+          "source": "match",
+          "start": 444,
+          "end": 516
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sphinx/domains/python.py",
+          "line": 112,
+          "source": "initial",
+          "start": 91,
+          "end": 124
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/pycode/parser.py",
+          "line": 270,
+          "source": "caller",
+          "start": 260,
+          "end": 270
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/apidoc.py",
+          "line": 489,
+          "source": "match",
+          "start": 444,
+          "end": 516
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "Ambiguous"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "Ambiguous",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sphinx/domains/python.py",
+        "sphinx/pycode/parser.py",
+        "sphinx/ext/apidoc.py"
+      ],
+      "input_tokens": 4278,
+      "output_tokens": 144,
+      "repo": "sphinx-doc/sphinx",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "sphinx-doc__sphinx-8120",
+      "base": "795747bdb6b8fb7d717d5bbfc2c3316869e66a73",
+      "paths": [
+        "sphinx/application.py",
+        "sphinx/domains/cpp.py",
+        "sphinx/transforms/i18n.py",
+        "sphinx/locale/__init__.py",
+        "sphinx/domains/c.py",
+        "sphinx/cmd/quickstart.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sphinx/application.py",
+          "line": 128,
+          "source": "initial",
+          "start": 104,
+          "end": 152
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/locale/__init__.py",
+          "line": 176,
+          "source": "match",
+          "start": 169,
+          "end": 181
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/domains/cpp.py",
+          "line": 4771,
+          "source": "match",
+          "start": 4771,
+          "end": 4772
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sphinx/application.py",
+          "line": 128,
+          "source": "initial",
+          "start": 104,
+          "end": 152
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/locale/__init__.py",
+          "line": 176,
+          "source": "match",
+          "start": 169,
+          "end": 181
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/domains/cpp.py",
+          "line": 4771,
+          "source": "match",
+          "start": 4771,
+          "end": 4772
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "sphinx/application.py"
+          ],
+          "hash": "d07b67a57dfe0832e8fe3e2ff339e0f2832810a92ed9e2041edde6b3a5d6ebeb"
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "compose",
+          "files": [
+            "sphinx/application.py",
+            "sphinx/locale/__init__.py"
+          ],
+          "hash": "fa2390cf2cb9203155013ee34d496503410e1fb9f708db017274ce53546897f5"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "compose"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sphinx/application.py",
+        "sphinx/locale/__init__.py",
+        "sphinx/domains/cpp.py"
+      ],
+      "input_tokens": 5875,
+      "output_tokens": 341,
+      "files": [
+        "sphinx/application.py",
+        "sphinx/locale/__init__.py"
+      ],
+      "sha256": "fa2390cf2cb9203155013ee34d496503410e1fb9f708db017274ce53546897f5",
+      "verdict": "unresolved",
+      "repo": "sphinx-doc/sphinx",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 2,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "sphinx-doc__sphinx-8548",
+      "base": "dd1615c59dc6fff633e27dbb3861f2d27e1fb976",
+      "paths": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/locale/__init__.py",
+        "sphinx/ext/autodoc/directive.py",
+        "sphinx/ext/autodoc/importer.py",
+        "sphinx/ext/apidoc.py",
+        "sphinx/ext/autodoc/deprecated.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/__init__.py",
+          "line": 970,
+          "source": "initial",
+          "start": 946,
+          "end": 994
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/directive.py",
+          "line": 35,
+          "source": "match",
+          "start": 11,
+          "end": 59
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/importer.py",
+          "line": 182,
+          "source": "match",
+          "start": 180,
+          "end": 241
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/__init__.py",
+          "line": 970,
+          "source": "initial",
+          "start": 946,
+          "end": 994
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/directive.py",
+          "line": 35,
+          "source": "match",
+          "start": 11,
+          "end": 59
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/importer.py",
+          "line": 182,
+          "source": "match",
+          "start": 180,
+          "end": 241
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/ext/autodoc/directive.py",
+        "sphinx/ext/autodoc/importer.py"
+      ],
+      "input_tokens": 3663,
+      "output_tokens": 181,
+      "repo": "sphinx-doc/sphinx",
+      "first_hit": 1,
+      "reference_read_count": 2,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "sphinx-doc__sphinx-8551",
+      "base": "57ed10c68057c96491acbd3e62254ccfaf9e3861",
+      "paths": [
+        "sphinx/ext/autosummary/__init__.py",
+        "sphinx/domains/cpp.py",
+        "sphinx/domains/python.py",
+        "sphinx/domains/c.py",
+        "sphinx/domains/__init__.py",
+        "sphinx/domains/std.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autosummary/__init__.py",
+          "line": 450,
+          "source": "initial",
+          "start": 450,
+          "end": 453
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/application.py",
+          "line": 364,
+          "source": "caller",
+          "start": 341,
+          "end": 390
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/domains/cpp.py",
+          "line": 683,
+          "source": "match",
+          "start": 683,
+          "end": 684
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autosummary/__init__.py",
+          "line": 450,
+          "source": "initial",
+          "start": 450,
+          "end": 453
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/application.py",
+          "line": 364,
+          "source": "caller",
+          "start": 341,
+          "end": 390
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/domains/cpp.py",
+          "line": 683,
+          "source": "match",
+          "start": 683,
+          "end": 684
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unknown or ambiguous function"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "unknown or ambiguous function",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sphinx/ext/autosummary/__init__.py",
+        "sphinx/application.py",
+        "sphinx/domains/cpp.py"
+      ],
+      "input_tokens": 3933,
+      "output_tokens": 334,
+      "repo": "sphinx-doc/sphinx",
+      "first_hit": 3,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    },
+    {
+      "id": "sphinx-doc__sphinx-8593",
+      "base": "07983a5a8704ad91ae855218ecbda1c8598200ca",
+      "paths": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/addnodes.py",
+        "sphinx/application.py",
+        "sphinx/ext/autosummary/generate.py",
+        "sphinx/util/nodes.py",
+        "sphinx/ext/autodoc/typehints.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/__init__.py",
+          "line": 2,
+          "source": "initial",
+          "start": 1,
+          "end": 26
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/typehints.py",
+          "line": 2,
+          "source": "match",
+          "start": 1,
+          "end": 26
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/addnodes.py",
+          "line": 327,
+          "source": "match",
+          "start": 303,
+          "end": 351
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/__init__.py",
+          "line": 2,
+          "source": "initial",
+          "start": 1,
+          "end": 26
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/ext/autodoc/typehints.py",
+          "line": 2,
+          "source": "match",
+          "start": 1,
+          "end": 26
+        },
+        {
+          "tool": "read",
+          "file": "sphinx/addnodes.py",
+          "line": 327,
+          "source": "match",
+          "start": 303,
+          "end": 351
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sphinx/ext/autodoc/__init__.py",
+        "sphinx/ext/autodoc/typehints.py",
+        "sphinx/addnodes.py"
+      ],
+      "input_tokens": 3276,
+      "output_tokens": 191,
+      "repo": "sphinx-doc/sphinx",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "sympy__sympy-13877",
+      "base": "1659712001810f5fc563a443949f8e3bb38af4bd",
+      "paths": [
+        "sympy/matrices/matrices.py",
+        "sympy/core/expr.py",
+        "sympy/matrices/expressions/determinant.py",
+        "sympy/matrices/immutable.py",
+        "sympy/polys/polytools.py",
+        "sympy/core/exprtools.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sympy/matrices/matrices.py",
+          "line": 208,
+          "source": "initial",
+          "start": 208,
+          "end": 212
+        },
+        {
+          "tool": "read",
+          "file": "sympy/matrices/expressions/determinant.py",
+          "line": 37,
+          "source": "match",
+          "start": 35,
+          "end": 39
+        },
+        {
+          "tool": "read",
+          "file": "sympy/core/expr.py",
+          "line": 2685,
+          "source": "caller",
+          "start": 2661,
+          "end": 2709
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sympy/matrices/matrices.py",
+          "line": 208,
+          "source": "initial",
+          "start": 208,
+          "end": 212
+        },
+        {
+          "tool": "read",
+          "file": "sympy/matrices/expressions/determinant.py",
+          "line": 37,
+          "source": "match",
+          "start": 35,
+          "end": 39
+        },
+        {
+          "tool": "read",
+          "file": "sympy/core/expr.py",
+          "line": 2685,
+          "source": "caller",
+          "start": 2661,
+          "end": 2709
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 2
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "unchanged function bodies"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "unchanged function bodies",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sympy/matrices/matrices.py",
+        "sympy/matrices/expressions/determinant.py",
+        "sympy/core/expr.py"
+      ],
+      "input_tokens": 4096,
+      "output_tokens": 215,
+      "repo": "sympy/sympy",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "sympy__sympy-17318",
+      "base": "d4e0231b08147337745dcf601e62de7eefe2fb2d",
+      "paths": [
+        "sympy/simplify/sqrtdenest.py",
+        "sympy/simplify/radsimp.py",
+        "sympy/utilities/pytest.py",
+        "sympy/solvers/solveset.py",
+        "sympy/sets/fancysets.py",
+        "sympy/solvers/solvers.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sympy/simplify/sqrtdenest.py",
+          "line": 159,
+          "source": "initial",
+          "start": 140,
+          "end": 215
+        },
+        {
+          "tool": "read",
+          "file": "sympy/solvers/solveset.py",
+          "line": 1852,
+          "source": "match",
+          "start": 1815,
+          "end": 1875
+        },
+        {
+          "tool": "read",
+          "file": "sympy/sets/fancysets.py",
+          "line": 508,
+          "source": "match",
+          "start": 484,
+          "end": 532
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sympy/simplify/sqrtdenest.py",
+          "line": 159,
+          "source": "initial",
+          "start": 140,
+          "end": 215
+        },
+        {
+          "tool": "read",
+          "file": "sympy/solvers/solveset.py",
+          "line": 1852,
+          "source": "match",
+          "start": 1815,
+          "end": 1875
+        },
+        {
+          "tool": "read",
+          "file": "sympy/sets/fancysets.py",
+          "line": 508,
+          "source": "match",
+          "start": 484,
+          "end": 532
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "IndentationError expected an indented block after 'if' statement on line 160 near 161"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "IndentationError expected an indented block after 'if' statement on line 160 near 161"
+      ],
+      "inspected": [
+        "sympy/simplify/sqrtdenest.py",
+        "sympy/solvers/solveset.py",
+        "sympy/sets/fancysets.py"
+      ],
+      "input_tokens": 7330,
+      "output_tokens": 198,
+      "repo": "sympy/sympy",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 0,
+      "read_hit": true,
+      "changed_hit": false
+    },
+    {
+      "id": "sympy__sympy-19783",
+      "base": "586a43201d0357e92e8c93548d69a9f42bf548f4",
+      "paths": [
+        "sympy/physics/quantum/operator.py",
+        "sympy/physics/quantum/dagger.py",
+        "sympy/physics/secondquant.py",
+        "sympy/physics/quantum/tensorproduct.py",
+        "sympy/physics/quantum/qapply.py",
+        "sympy/physics/quantum/represent.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sympy/physics/quantum/operator.py",
+          "line": 268,
+          "source": "initial",
+          "start": 268,
+          "end": 269
+        },
+        {
+          "tool": "read",
+          "file": "sympy/physics/quantum/qapply.py",
+          "line": 13,
+          "source": "match",
+          "start": 1,
+          "end": 37
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sympy/physics/quantum/operator.py",
+          "line": 268,
+          "source": "initial",
+          "start": 268,
+          "end": 269
+        },
+        {
+          "tool": "read",
+          "file": "sympy/physics/quantum/qapply.py",
+          "line": 13,
+          "source": "match",
+          "start": 1,
+          "end": 37
+        },
+        {
+          "tool": "ready"
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "native",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "only Python definitions may be returned"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "stage",
+          "files": [
+            "sympy/physics/quantum/operator.py"
+          ],
+          "hash": "ceefbd7c9a026da5c018834dd450969e6913056e6bb2a7291579f2bf53a5e9c6"
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 1,
+          "phase": 2
+        },
+        {
+          "tool": "compose",
+          "files": [
+            "sympy/physics/quantum/operator.py",
+            "sympy/physics/quantum/qapply.py"
+          ],
+          "hash": "e37ae4fa06dfa26f7828ca17baa4ec821fb1018d11d9fc1643218796ec84c5c7"
+        }
+      ],
+      "status": "applicable",
+      "actions": [
+        "read",
+        "read",
+        "ready",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "stage",
+        "generate",
+        "reject",
+        "generate",
+        "compose"
+      ],
+      "rejects": [
+        "only Python definitions may be returned",
+        "before must match once; copy a unique exact snippet from the named file"
+      ],
+      "inspected": [
+        "sympy/physics/quantum/operator.py",
+        "sympy/physics/quantum/qapply.py"
+      ],
+      "input_tokens": 3456,
+      "output_tokens": 297,
+      "files": [
+        "sympy/physics/quantum/operator.py",
+        "sympy/physics/quantum/qapply.py"
+      ],
+      "sha256": "e37ae4fa06dfa26f7828ca17baa4ec821fb1018d11d9fc1643218796ec84c5c7",
+      "verdict": "unresolved",
+      "repo": "sympy/sympy",
+      "first_hit": 1,
+      "reference_read_count": 1,
+      "reference_changed_count": 1,
+      "read_hit": true,
+      "changed_hit": true
+    },
+    {
+      "id": "sympy__sympy-22080",
+      "base": "3f8c8c2377cb8e0daaf8073e8d03ac7d87580813",
+      "paths": [
+        "sympy/utilities/lambdify.py",
+        "sympy/core/mod.py",
+        "sympy/plotting/experimental_lambdify.py",
+        "sympy/core/function.py",
+        "sympy/printing/pycode.py",
+        "sympy/matrices/common.py"
+      ],
+      "engine": "staged-7b",
+      "mode": "linked",
+      "reads": [
+        {
+          "tool": "read",
+          "file": "sympy/utilities/lambdify.py",
+          "line": 754,
+          "source": "initial",
+          "start": 730,
+          "end": 778
+        },
+        {
+          "tool": "read",
+          "file": "sympy/core/mod.py",
+          "line": 35,
+          "source": "match",
+          "start": 11,
+          "end": 59
+        },
+        {
+          "tool": "read",
+          "file": "sympy/core/function.py",
+          "line": 447,
+          "source": "match",
+          "start": 447,
+          "end": 448
+        }
+      ],
+      "trace": [
+        {
+          "tool": "read",
+          "file": "sympy/utilities/lambdify.py",
+          "line": 754,
+          "source": "initial",
+          "start": 730,
+          "end": 778
+        },
+        {
+          "tool": "read",
+          "file": "sympy/core/mod.py",
+          "line": 35,
+          "source": "match",
+          "start": 11,
+          "end": 59
+        },
+        {
+          "tool": "read",
+          "file": "sympy/core/function.py",
+          "line": 447,
+          "source": "match",
+          "start": 447,
+          "end": 448
+        },
+        {
+          "tool": "plan",
+          "primary": 0,
+          "secondary": 1
+        },
+        {
+          "tool": "generate",
+          "format": "snippet",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "before must match once; copy a unique exact snippet from the named file"
+        },
+        {
+          "tool": "generate",
+          "format": "line",
+          "window": 0,
+          "phase": 1
+        },
+        {
+          "tool": "reject",
+          "reason": "no behavior change in sympy/utilities/lambdify.py"
+        }
+      ],
+      "status": "abstained",
+      "actions": [
+        "read",
+        "read",
+        "read",
+        "plan",
+        "generate",
+        "reject",
+        "generate",
+        "reject"
+      ],
+      "rejects": [
+        "before must match once; copy a unique exact snippet from the named file",
+        "no behavior change in sympy/utilities/lambdify.py"
+      ],
+      "inspected": [
+        "sympy/utilities/lambdify.py",
+        "sympy/core/mod.py",
+        "sympy/core/function.py"
+      ],
+      "input_tokens": 4156,
+      "output_tokens": 204,
+      "repo": "sympy/sympy",
+      "first_hit": 0,
+      "reference_read_count": 0,
+      "reference_changed_count": 0,
+      "read_hit": false,
+      "changed_hit": false
+    }
+  ]
+}

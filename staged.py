@@ -162,7 +162,13 @@ def one_file(browser, w, raw, native):
     return [{"file": w["path"], "before": before, "after": after}]
 
 
-def repair(root, issue, browser=None, provider=chat, symbols=False, linked=False):
+def repair(
+    root, issue, browser=None, provider=chat, symbols=False, linked=False, sites=False
+):
+    if sites:
+        from sites import check_modules, compile_module, focus, format_request
+
+        linked = True
     browser = browser or Browser(root)
     ranked = browser.search(issue[:12000])
     if symbols or linked:
@@ -200,6 +206,8 @@ def repair(root, issue, browser=None, provider=chat, symbols=False, linked=False
 
     def show(path, line, source):
         w = window(browser, path, line)
+        if sites:
+            w = focus(browser, w, issue)
         if any(
             (x["path"], x["start"], x["end"]) == (path, w["start"], w["end"])
             for x in windows
@@ -337,7 +345,16 @@ def repair(root, issue, browser=None, provider=chat, symbols=False, linked=False
             and e.get("format") == "native"
             for e in events
         )
-        if line_mode:
+        if sites:
+            native = False
+            line_mode = True
+            view, schema = format_request(w)
+            prompt = prefix + "\nTarget: " + w["path"] + "\n" + view + "\n" + feedback
+            instruction = (
+                CODE
+                + " Review this module for ALL affected locations. Change each related line once, using original line numbers. Each code field replaces that whole line, with no leading indentation or line number. You may replace one line with a small multiline block. Include consistent changes across all affected keys, calls and branches. Preserve backwards compatibility when reading legacy inputs. Do not change unrelated statements."
+            )
+        elif line_mode:
             rows = {
                 str(i): s
                 for i, s in enumerate(w["view"].splitlines(), w["start"])
@@ -386,6 +403,12 @@ def repair(root, issue, browser=None, provider=chat, symbols=False, linked=False
             }
         )
         raw = ask(instruction, prompt, schema, 420 if native else 295)
+        if sites:
+            obj = json.loads(raw)
+            patch = previous + [compile_module(w, obj)]
+            diff, files = check_modules(browser, patch)
+            events[-1]["locations"] = len(obj["edits"])
+            return patch, diff, files
         if line_mode:
             result = json.loads(raw)
             edits = [
@@ -469,9 +492,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Explore a companion module while retaining the original top-ranked location",
     )
+    p.add_argument(
+        "--sites",
+        action="store_true",
+        help="Coordinate multiple numbered edits per module with linked navigation",
+    )
     args = p.parse_args()
     patch, recorded = repair(
-        args.root, args.issue, symbols=args.symbols, linked=args.linked
+        args.root,
+        args.issue,
+        symbols=args.symbols,
+        linked=args.linked,
+        sites=args.sites,
     )
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "proposal.patch").write_bytes(patch.encode())

@@ -1,6 +1,11 @@
 name: Cross-module Verified cohort
 on:
   workflow_dispatch:
+    inputs:
+      sites:
+        type: boolean
+        description: Allow multiple edits per file
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -50,7 +55,9 @@ jobs:
           done
           curl -fs http://127.0.0.1:8089/health
           echo
-          python verified_pairs.py --part "$SHARD"
+          flags=()
+          if [[ "${{ inputs.sites }}" = "true" ]]; then flags+=(--sites); fi
+          python verified_pairs.py --part "$SHARD" "${flags[@]}"
           sha256sum runs/batch/repo.jsonl
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,33 @@
+{
+  "policy": "Reuse every prior nonempty prediction. Only fill previous abstentions. Hash-matched verdicts, no new harness run.",
+  "tasks": 300,
+  "counts": {
+    "cached": 138,
+    "staged": 82,
+    "abstain": 80
+  },
+  "resolved_by_source": {
+    "cached": [
+      "django__django-11179",
+      "django__django-13658",
+      "django__django-14382",
+      "django__django-14855",
+      "django__django-15347",
+      "django__django-15814",
+      "django__django-16139",
+      "django__django-16255",
+      "pytest-dev__pytest-5227",
+      "sphinx-doc__sphinx-8595",
+      "sphinx-doc__sphinx-8713",
+      "sympy__sympy-22714"
+    ],
+    "staged": [
+      "django__django-11039",
+      "django__django-12983",
+      "django__django-15498",
+      "pytest-dev__pytest-7373"
+    ]
+  },
+  "resolved": 16,
+  "rate": 0.053333
+}

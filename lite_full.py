@@ -95,7 +95,15 @@ def checkout(folder, repo, sha, root, download):
 
 
 def generate(
-    folder, out, shard, download, limit=None, guided=False, staged=False, cohort=None
+    folder,
+    out,
+    shard,
+    download,
+    limit=None,
+    guided=False,
+    staged=False,
+    cohort=None,
+    sites=False,
 ):
     if not 0 <= shard < SHARDS:
         raise ValueError("bad shard")
@@ -126,9 +134,13 @@ def generate(
 
                     rec["engine"] = ENGINE
                     if cohort is not None:
-                        rec["mode"] = "linked"
+                        rec["mode"] = "sites" if sites else "linked"
                     diff, report = repair(
-                        root, issue, browser=browser, linked=cohort is not None
+                        root,
+                        issue,
+                        browser=browser,
+                        linked=cohort is not None,
+                        sites=sites,
                     )
                     rec["reads"] = [e for e in report["events"] if e["tool"] == "read"]
                     rec["trace"] = report["events"]
