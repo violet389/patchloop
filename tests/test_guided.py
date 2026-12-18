@@ -19,10 +19,12 @@ def program(tmp_path):
 def scripted(*items):
     def call(prompt, content, schema, cap):
         call.inputs.append(content)
+        call.schemas.append(schema)
         action = items[len(call.inputs) - 1]
         return json.dumps(action), {"completion_tokens": 20, "prompt_tokens": 50}
 
     call.inputs = []
+    call.schemas = []
     return call
 
 
@@ -87,6 +89,8 @@ def test_planner_can_follow_two_hops_before_transaction(tmp_path):
         "rules.py",
     ]
     assert diff.count("+++ b/") == 2 and "callee rate" in model.inputs[1]
+    assert all("inspect" in schema["properties"] for schema in model.schemas[:2])
+    assert "edits" in model.schemas[-1]["properties"]
 
 
 def test_search_and_retry_without_accepting_partial_fix(tmp_path):
