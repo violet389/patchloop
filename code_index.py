@@ -5,6 +5,8 @@ from dataclasses import asdict
 import ast
 import hashlib
 import re
+from collections import Counter
+from math import log
 
 from engine import Span
 
@@ -135,6 +137,15 @@ class Index:
         self.costs = [encoder.count(s.path + "\n" + s.code) for s in self.spans]
         self.keys = [words(s.name + " " + s.path + " " + s.code) for s in self.spans]
         self.vectors = None
+        self.df = Counter(k for keys in self.keys for k in keys)
+        self.owners = {}
+        for path in {s.path for s in self.spans}:
+            module = ast.parse((root / path).read_text(encoding="utf8"))
+            for cls in ast.walk(module):
+                if isinstance(cls, ast.ClassDef):
+                    for fn in cls.body:
+                        if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            self.owners[path, fn.lineno - 1] = cls.name
         names = {}
         for i, s in enumerate(self.spans):
             names.setdefault(s.name, []).append(i)
@@ -162,6 +173,15 @@ class Index:
         else:
             sims = [0] * len(self.spans)
 
+        mentions = set(re.findall(r"[A-Za-z_]\w*", signal))
+        qualified = set(re.findall(r"([A-Za-z_]\w*)\.([A-Za-z_]\w*)", signal))
+        paths = set(re.findall(r"[\w./-]+\.py\b", signal.replace("\\", "/")))
+        snippets = {
+            re.sub(r"\s+", "", line)
+            for line in signal.splitlines()
+            if 8 <= len(line.strip()) <= 190 and any(c in line for c in "(=.[")
+        }
+
         def score(i):
             s = self.spans[i]
             stack = any(
@@ -169,12 +189,35 @@ class Index:
                 and s.start < int(line) <= s.stop
                 for path, line in frames
             )
+            if not hybrid:
+                return (
+                    100 * (symbol == s.name)
+                    + 8 * (s.name in signal)
+                    + len(self.keys[i] & terms) / max(len(self.keys[i]), 1) ** 0.5
+                )
+            body = re.sub(r"\s+", "", s.code)
+            exact = any(line in body for line in snippets)
+            owner = self.owners.get((s.path, s.start))
+            filename = any(
+                p == s.path or p.endswith("/" + s.path) or p == Path(s.path).name
+                for p in paths
+            )
+            coverage = sum(
+                log((1 + len(self.spans)) / (1 + self.df[w]))
+                for w in self.keys[i] & terms
+            )
             return (
-                100 * (symbol == s.name)
-                + 40 * (stack and hybrid)
-                + 8 * (s.name in signal)
-                + len(self.keys[i] & terms) / max(len(self.keys[i]), 1) ** 0.5
+                250 * (symbol == s.name)
+                + 75 * stack
+                + 36 * exact
+                + 18 * filename
+                + 32 * ((owner, s.name) in qualified)
+                + 16 * (s.name in mentions)
+                + 6 * (owner in mentions)
                 + 8 * float(sims[i])
+                + coverage / (max(len(self.keys[i]), 1) ** 0.38)
+                + 18 * any(name == s.name for _, name in qualified)
+                + 12 * any(n.endswith("Error") and n in s.code for n in mentions)
             )
 
         ordered = sorted(range(len(self.spans)), key=score, reverse=True)
@@ -185,7 +228,8 @@ class Index:
                 for i, j in sorted(self.edges)
                 if i in roots or j in roots
             ]
-            ordered = list(dict.fromkeys(roots + near + ordered))
+            # Keep three direct matches before following one-hop neighbors.
+            ordered = list(dict.fromkeys(ordered[:3] + near + ordered))
         chosen = {}
         used = 0
         for i in ordered:

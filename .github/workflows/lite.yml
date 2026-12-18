@@ -1,0 +1,63 @@
+name: SWE-bench Lite public evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Public development slice
+        type: choice
+        options: [requests]
+        default: requests
+permissions:
+  contents: read
+concurrency:
+  group: lite-evaluation
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Generate offline candidates from pinned public sources
+        run: |
+          python -m pip install -r requirements.txt -r requirements-bench.txt
+          python code_index.py runs/bge
+          python repository.py --download
+          sha256sum runs/repo/repo.jsonl
+      - name: Run official isolated harness
+        run: |
+          df -h /
+          python -m venv .venv-eval
+          .venv-eval/bin/python -m pip install swebench==5.0.2
+          .venv-eval/bin/python official.py --run "lite-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Collect aggregate results
+        if: always()
+        run: |
+          df -h /
+          if test -f runs/repo/official.json; then
+            echo '### SWE-bench Lite · Requests' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat runs/repo/official.json >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-public-evidence
+          retention-days: 14
+          path: |
+            runs/repo/generation.json
+            runs/repo/official.json
+            patchloop-repo.*.json
+            logs/run_evaluation/*/results.json
