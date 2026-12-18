@@ -1,10 +1,44 @@
 # PatchLoop
 
+[自主修复与复现](AUTONOMOUS.md) · [模型工具循环](autonomous.py) · [运行轨迹](results/docker-demo.json) · [全量逐题报告](results/second-pass.json)
+
+给定 Python 项目和缺陷描述，PatchLoop 可以查找源文件、沿调用关系定位实现、在多个窗口暂存修改，并在隔离副本中复测。默认不改源仓库。模型连接到本机 llama.cpp，SWE-bench 实验使用开源 Qwen2.5-Coder-1.5B-Instruct Q4_K_M。
+
+## SWE-bench Lite 全量尝试
+
+[首轮生成](https://github.com/violet389/patchloop/actions/runs/50221767866) · [首轮复评](https://github.com/violet389/patchloop/actions/runs/50223205611) · [第二轮生成和评分](https://github.com/violet389/patchloop/actions/runs/50223368723)
+
+| 指标 | [首轮](results/first-pass.json) | [第二轮](results/second-pass.json) |
+| --- | ---: | ---: |
+| 完成索引与模型推理 | 300 | 300 |
+| 首文件命中 / 前三文件命中 | 150 / 201 | 150 / 201 |
+| 实际读取过参考修改涉及的文件 | 150 | 170 |
+| 换文件补查 | 0 | 200 |
+| 合格非空预测 | 8 | 102 |
+| 修改文件与参考文件重合 | 6 | 45 |
+| 无合格补丁 | 292 | 198 |
+| 官方工具给出判定 | 8 | 101 |
+| 官方工具判定解决 | 0 | 3 |
+
+两轮均使用 SWE-bench Harness 5.0.2 在 GitHub Actions 上评分。只对非空候选启动官方容器。其中 `sympy__sympy-11870` 在 420 秒时超时，[单题复评](https://github.com/violet389/patchloop/actions/runs/50226221466) 使用已冻结的同一补丁。当前 98 份未解决，1 份未评分，因此全量成功率留空。 结果未提交排行榜。
+
+第二轮通过可见行号约束、改进源码展示、语法反馈和连续失败后换文件补查，提高了补丁生成覆盖率。两个版本的定位初始排序相同。第二轮的 200 次补查由程序触发，未观察到模型主动发起搜索或跨文件导航。全部合格候选都只修改了一个文件。两轮均关闭手写修复模板、运算符替换和独立验收反馈。第二轮参考过首轮结果，不能当作独立盲测。
+
+通过的任务包括 Django 管理命令的程序名传递、startapp 目录末尾分隔符处理和 pytest 默认日志格式调整。复核时可在逐题报告检索 `django__django-13658`、`django__django-14382` 和 `pytest-dev__pytest-5227`。
+
+## 组合多文件修复
+
+[真实模型和 Docker 演示](https://github.com/violet389/patchloop/actions/runs/50225768802) · [订单补丁](results/orders.diff.txt) · [独立验收](validation/orders/test_acceptance.py)
+
+本机模式可单独启用依赖规划、测试反馈、局部运算符候选和部分修复组合。库存示例中模型选择追踪 can_reserve，定位到另一个文件。订单示例先保留减少失败的库存修复，再修正计价，最后一起通过公开回归和独立验收。示例使用小型合成数据与模型选择的运算符修改，未计入上表。
+
+## 早期定位与修复实验
+
 [从定位到回滚的复现指南](REPRODUCE.md) · [Tree-sitter / AST 索引](code_index.py) · [失败反思](reflection.py) · [六例配对实验](paired-results.json) · [SWE-bench Lite 生成数据](lite-generation.json)
 
 新路径用 Tree-sitter 与 AST 交叉检查 Python 定义，结合堆栈、调用图和 BGE 向量，在给定 Token 预算内挑选完整函数。每轮根据观察结果选择策略。计费案例展示了公开回归通过但独立验收失败后的还原、重规划和复测。仓库模式支持多文件编辑、失败回退与独立的 Docker 回归检查。
 
-## 真实仓库实验
+### 早期离线规则开发子集
 
 [定位与补丁复现](REPOSITORY.md) · [跨仓库文件定位](transfer-results.json) · [只读评分工作流](.github/workflows/lite.yml)
 

@@ -1,0 +1,12 @@
+--- a/price.py
++++ b/price.py
+@@ -1,2 +1,2 @@
+ def line_total(unit_price, units):
+-    return unit_price + units
++    return unit_price * units
+--- a/stock.py
++++ b/stock.py
+@@ -1,2 +1,2 @@
+ def enough(stock, units):
+-    return stock > units
++    return stock >= units

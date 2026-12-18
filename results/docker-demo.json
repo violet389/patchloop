@@ -1,0 +1,624 @@
+{
+  "50224297988": {
+    "run": "https://github.com/violet389/patchloop/actions/runs/50224297988",
+    "alternatives": false,
+    "scenarios": {
+      "inventory": {
+        "status": "abstained",
+        "ranked": [
+          "ledger.py",
+          "availability.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "ledger.py",
+            "line": 11
+          },
+          {
+            "tool": "plan",
+            "selected": "can_reserve"
+          },
+          {
+            "tool": "read",
+            "file": "availability.py",
+            "line": 1
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          }
+        ],
+        "completion_tokens": 300,
+        "prompt_tokens": 3097
+      },
+      "billing": {
+        "status": "abstained",
+        "ranked": [
+          "billing.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "billing.py",
+            "line": 2
+          },
+          {
+            "tool": "edit",
+            "hash": "28f8bc3be61f5b19f3b04f5c69afd1cc9bec35dc1d7cffaa64b4ab1dc2b68e6e",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "reject",
+            "reason": "duplicate patch"
+          },
+          {
+            "tool": "reject",
+            "reason": "duplicate patch"
+          },
+          {
+            "tool": "reject",
+            "reason": "duplicate patch"
+          },
+          {
+            "tool": "reject",
+            "reason": "duplicate patch"
+          },
+          {
+            "tool": "reject",
+            "reason": "duplicate patch"
+          }
+        ],
+        "completion_tokens": 387,
+        "prompt_tokens": 2495
+      }
+    }
+  },
+  "50224729434": {
+    "run": "https://github.com/violet389/patchloop/actions/runs/50224729434",
+    "alternatives": true,
+    "scenarios": {
+      "inventory": {
+        "status": "regression_passed",
+        "ranked": [
+          "ledger.py",
+          "availability.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "ledger.py",
+            "line": 11
+          },
+          {
+            "tool": "plan",
+            "selected": "can_reserve"
+          },
+          {
+            "tool": "read",
+            "file": "availability.py",
+            "line": 1
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          },
+          {
+            "tool": "alternative",
+            "count": 6,
+            "choice": 5
+          },
+          {
+            "tool": "edit",
+            "hash": "45152b871b9b30890b69f18eb2a3f9cb9166f52667fa8644a6a17b66be03b132",
+            "files": [
+              "ledger.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 5,
+            "choice": 2
+          },
+          {
+            "tool": "edit",
+            "hash": "7e8d5709a0f2b0fa790422a46cfc8cf6b4d9e268f6f4f24bf7803388548d76d0",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 4,
+            "choice": 2
+          },
+          {
+            "tool": "edit",
+            "hash": "dab27726fb5906e45e7b5d8167934bf652e97417fb31990013daeaee290bb90c",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 3,
+            "choice": 1
+          },
+          {
+            "tool": "edit",
+            "hash": "428a806561bca91fbd0652b011e8a889008e27466f9bdedd82f92143e8e0a522",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 2,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "dee68d985bd634fd9a707ad8f41fb2a851fe0353d73dc2caa2a18360b317a011",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 1,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "c78115f0dd11a9ed609f8d25b6a242884e290836579ed421724a276d6d8b7542",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": true
+          }
+        ],
+        "completion_tokens": 114,
+        "prompt_tokens": 4174,
+        "files": [
+          "availability.py"
+        ],
+        "edits": 1
+      },
+      "billing": {
+        "status": "regression_passed",
+        "ranked": [
+          "billing.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "billing.py",
+            "line": 2
+          },
+          {
+            "tool": "edit",
+            "hash": "28f8bc3be61f5b19f3b04f5c69afd1cc9bec35dc1d7cffaa64b4ab1dc2b68e6e",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "reject",
+            "reason": "duplicate patch"
+          },
+          {
+            "tool": "alternative",
+            "count": 4,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "37dafb204323da37df5cebe763da00766ac9e6efd143dec25b30aecd05da52be",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 3,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "b5d0d1e06bd547cac6fb502606abe91acfbc58aeed657c2fd3d69a311944fbac",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 2,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "2e6f9d99595876833a0679eca7e0e7c7907626e0c0333395036df52be3e5932c",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 1,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "12ffb2df580a53e314e0f8f6f476e35184222ffbc4602e97773e3e2e19de81e1",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": true
+          }
+        ],
+        "completion_tokens": 175,
+        "prompt_tokens": 2116,
+        "files": [
+          "billing.py"
+        ],
+        "edits": 1
+      }
+    }
+  },
+  "50225768802": {
+    "run": "https://github.com/violet389/patchloop/actions/runs/50225768802",
+    "alternatives": true,
+    "scenarios": {
+      "inventory": {
+        "status": "regression_passed",
+        "ranked": [
+          "ledger.py",
+          "availability.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "ledger.py",
+            "line": 11
+          },
+          {
+            "tool": "plan",
+            "selected": "can_reserve"
+          },
+          {
+            "tool": "read",
+            "file": "availability.py",
+            "line": 1
+          },
+          {
+            "tool": "reject",
+            "reason": "unchanged replacement"
+          },
+          {
+            "tool": "alternative",
+            "count": 6,
+            "choice": 5
+          },
+          {
+            "tool": "edit",
+            "hash": "45152b871b9b30890b69f18eb2a3f9cb9166f52667fa8644a6a17b66be03b132",
+            "files": [
+              "ledger.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 5,
+            "choice": 2
+          },
+          {
+            "tool": "edit",
+            "hash": "7e8d5709a0f2b0fa790422a46cfc8cf6b4d9e268f6f4f24bf7803388548d76d0",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 4,
+            "choice": 2
+          },
+          {
+            "tool": "edit",
+            "hash": "dab27726fb5906e45e7b5d8167934bf652e97417fb31990013daeaee290bb90c",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 3,
+            "choice": 1
+          },
+          {
+            "tool": "edit",
+            "hash": "428a806561bca91fbd0652b011e8a889008e27466f9bdedd82f92143e8e0a522",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 2,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "dee68d985bd634fd9a707ad8f41fb2a851fe0353d73dc2caa2a18360b317a011",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 1,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "c78115f0dd11a9ed609f8d25b6a242884e290836579ed421724a276d6d8b7542",
+            "files": [
+              "availability.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": true
+          }
+        ],
+        "completion_tokens": 114,
+        "prompt_tokens": 4174,
+        "files": [
+          "availability.py"
+        ],
+        "edits": 1
+      },
+      "billing": {
+        "status": "regression_passed",
+        "ranked": [
+          "billing.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "billing.py",
+            "line": 2
+          },
+          {
+            "tool": "reject",
+            "reason": "unreachable statements after terminator"
+          },
+          {
+            "tool": "alternative",
+            "count": 4,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "37dafb204323da37df5cebe763da00766ac9e6efd143dec25b30aecd05da52be",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 3,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "b5d0d1e06bd547cac6fb502606abe91acfbc58aeed657c2fd3d69a311944fbac",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 2,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "2e6f9d99595876833a0679eca7e0e7c7907626e0c0333395036df52be3e5932c",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "alternative",
+            "count": 1,
+            "choice": 0
+          },
+          {
+            "tool": "edit",
+            "hash": "12ffb2df580a53e314e0f8f6f476e35184222ffbc4602e97773e3e2e19de81e1",
+            "files": [
+              "billing.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": true
+          }
+        ],
+        "completion_tokens": 88,
+        "prompt_tokens": 1605,
+        "files": [
+          "billing.py"
+        ],
+        "edits": 1
+      },
+      "orders": {
+        "status": "regression_passed",
+        "ranked": [
+          "stock.py",
+          "price.py"
+        ],
+        "events": [
+          {
+            "tool": "read",
+            "file": "stock.py",
+            "line": 1
+          },
+          {
+            "tool": "reject",
+            "reason": "unreachable statements after terminator"
+          },
+          {
+            "tool": "alternative",
+            "count": 2,
+            "choice": 1
+          },
+          {
+            "tool": "edit",
+            "hash": "c79aacf49a86f14a990203a47f4e8fbf9d4a57d6b6a85507b368fccf5ea0d371",
+            "files": [
+              "stock.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": false
+          },
+          {
+            "tool": "retain",
+            "fixed_count": 1,
+            "files": [
+              "stock.py"
+            ]
+          },
+          {
+            "tool": "read",
+            "file": "price.py",
+            "line": 1
+          },
+          {
+            "tool": "alternative",
+            "count": 2,
+            "choice": 1
+          },
+          {
+            "tool": "edit",
+            "hash": "dbc8cf156942574207a4004a00eefff00981d740fa3f118651473c0aed58c7f7",
+            "files": [
+              "price.py",
+              "stock.py"
+            ]
+          },
+          {
+            "tool": "test",
+            "passed": true
+          }
+        ],
+        "completion_tokens": 52,
+        "prompt_tokens": 966,
+        "files": [
+          "price.py",
+          "stock.py"
+        ],
+        "edits": 2
+      }
+    }
+  }
+}

@@ -120,7 +120,7 @@ def metrics(rows):
     }
 
 
-def audit(root, data, run):
+def audit(root, data, run, replay=None):
     import duckdb
 
     tasks = population(data)
@@ -130,6 +130,35 @@ def audit(root, data, run):
         expected = [(k, sha) for k, _, sha, _ in tasks[i::SHARDS]]
         frozen = root / f"frozen-predictions-{i}"
         results = list((root / f"autonomous-evidence-{i}").rglob("official.json"))
+        if replay:
+            overlays = list(
+                (replay / f"autonomous-evidence-{i}").rglob("official.json")
+            )
+            if overlays:
+                if len(results) != 1 or len(overlays) != 1:
+                    raise ValueError("missing original or ambiguous replay")
+                prior = read_json(results[0])
+                latest = read_json(overlays[0])
+                sub = b"".join(
+                    line
+                    for line in (frozen / "repo.jsonl")
+                    .read_bytes()
+                    .splitlines(keepends=True)
+                    if json.loads(line)["instance_id"] in prior["unscored"]
+                )
+                if (
+                    latest.get("previous") != prior["run"]
+                    or not sub
+                    or latest.get("retried") != sorted(prior["unscored"])
+                    or latest.get("retry_sha256") != hashlib.sha256(sub).hexdigest()
+                    or latest["sha256"] != prior["sha256"]
+                    or any(
+                        set(prior[k]) - set(latest[k])
+                        for k in ("resolved", "unresolved")
+                    )
+                ):
+                    raise ValueError("invalid replay chain")
+                results = overlays
         if len(results) > 1:
             raise ValueError("ambiguous grading")
         if results and not read_json(results[0])["run"].startswith(f"agent-{run}-{i}-"):
@@ -190,8 +219,11 @@ if __name__ == "__main__":
     p.add_argument("--data", type=Path, default=Path("runs/data"))
     p.add_argument("--run", required=True, type=int)
     p.add_argument("--out", type=Path, default=Path("runs/full-report.json"))
+    p.add_argument(
+        "--replay", type=Path, help="Supplemental artifacts for a timed-out subset"
+    )
     args = p.parse_args()
-    result = audit(args.root, args.data, args.run)
+    result = audit(args.root, args.data, args.run, args.replay)
     print(result["overall"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
