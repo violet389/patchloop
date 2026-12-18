@@ -18,6 +18,8 @@ def render(payload):
     for i, view in payload["windows"].items():
         parts.append(f"File {i} ({payload['files'][i]})")
         parts.append(view)
+    if payload.get("dependencies"):
+        parts.append("Dependency choices: " + json.dumps(payload["dependencies"]))
     if payload.get("staged"):
         parts.append("Staged: " + json.dumps(payload["staged"]))
     parts.append("Observation: " + str(payload["observation"]))
@@ -26,6 +28,13 @@ def render(payload):
 
 
 def action_schema(payload):
+    if payload.get("dependencies"):
+        return record(
+            inspect={
+                "type": "string",
+                "enum": [x["symbol"] for x in payload["dependencies"]] + ["ready"],
+            }
+        )
     visible = payload["windows"]
     ids = list(payload["files"])
     choices = []

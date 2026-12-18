@@ -24,6 +24,15 @@ def verify_batch(folder, expected, report=None):
         raise ValueError("mismatched prediction archive")
     if [(r["id"], r["base"]) for r in records] != expected:
         raise ValueError("different instances or revisions")
+    allowed = {
+        "applicable",
+        "abstained",
+        "checkout_error",
+        "index_error",
+        "inference_error",
+    }
+    if any(r["status"] not in allowed for r in records):
+        raise ValueError("unexpected generation status")
     proposed = [r for r in records if r["status"] == "applicable"]
     if manifest["tasks"] != proposed:
         raise ValueError("manifest differs from coverage")
@@ -78,6 +87,22 @@ def metrics(rows):
             any(x in ("search", "follow") for x in r.get("actions", []))
             or r.get("actions", []).count("read") > 1
             for r in rows
+        ),
+        "model_requested_navigation": sum(
+            any(
+                a in ("search", "follow")
+                or (
+                    a == "read" and actions[i - 1] not in ("search", "follow", "replan")
+                )
+                for i, a in enumerate(actions)
+                if i > 0
+            )
+            for r in rows
+            if (actions := r.get("actions", []))
+        ),
+        "automatic_replan": sum("replan" in r.get("actions", []) for r in rows),
+        "inspected_multiple_files": sum(
+            len(set(r.get("inspected", []))) > 1 for r in rows
         ),
         "multi_file": sum(len(r.get("files", [])) > 1 for r in rows),
         "input_tokens_reported": sum(r.get("input_tokens", 0) for r in rows),

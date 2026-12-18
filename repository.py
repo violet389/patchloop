@@ -84,6 +84,8 @@ def docker_gate(base, diagnostics=False, validation=None):
                 }
             return passed
 
+    if diagnostics:
+        validate.public_log = baseline["log"]
     return validate
 
 

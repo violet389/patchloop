@@ -95,6 +95,32 @@ def test_search_cannot_choose_arbitrary_paths(tmp_path):
         Browser(tmp_path).read("../module.py", 1)
 
 
+def test_public_trace_reopens_original_location(tmp_path):
+    original = (
+        "def total(x):\n    return x+3\n"
+        + ("# detail\n" * 45)
+        + "def fee(x):\n    return x-2\n"
+    )
+    (tmp_path / "calc.py").write_bytes(original.encode())
+    model = scripted(
+        patch((0, 2, 2, "v = x\nreturn v")), patch((0, 49, 49, "return x"))
+    )
+
+    def check(updated):
+        if "return v" in updated["calc.py"]:
+            return {
+                "passed": False,
+                "failure": {"tail": "test_private.py:1\n/work/calc.py:50: failure"},
+            }
+        return True
+
+    check.public_log = "hidden_debug_info\n/work/calc.py:2: failure"
+    diff, r = solve(tmp_path, "wrong result", provider=model, validator=check)
+    assert "return x-2" in diff
+    assert "hidden_debug_info" not in str(model.seen)
+    assert any(e.get("line") == 49 for e in r["events"])
+
+
 def test_checkout_rejects_noncommit(tmp_path):
     with pytest.raises(ValueError):
         checkout(tmp_path, "owner/name", "../bad", tmp_path, False)

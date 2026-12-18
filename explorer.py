@@ -89,6 +89,32 @@ class Browser:
             self.keys[name] = keys
             self.df.update(keys)
 
+    def frames(self, log, trial=None):
+        """Map public traceback frames back to clean sources after a rejected edit."""
+        from difflib import SequenceMatcher
+
+        found = []
+        for raw, number in frame_hints(log):
+            path = raw.removeprefix("/work/").removeprefix("./")
+            if path not in self.texts:
+                continue
+            before = self.texts[path].splitlines()
+            after = (trial or {}).get(path, self.texts[path]).splitlines()
+            if not 1 <= number <= len(after):
+                continue
+            if before != after:
+                for op, i, j, a, b in SequenceMatcher(
+                    None, before, after
+                ).get_opcodes():
+                    if a <= number - 1 < b:
+                        number = (
+                            i + number - a if op == "equal" else min(i + 1, len(before))
+                        )
+                        break
+            if (path, number) not in found:
+                found.append((path, number))
+        return found[-5:]
+
     def search(self, query, limit=6):
         q = terms(query)
         title = terms(query.strip().split("\n", 1)[0][:260])
@@ -182,6 +208,50 @@ class Browser:
                 f"{i}|{rows[i - 1].rstrip()}" for i in range(start, end + 1)
             ),
         }
+
+    def dependencies(self, window):
+        """Give the planner a bounded menu of actual project callees."""
+        path = window["path"]
+        try:
+            tree = ast.parse(self.texts[path])
+        except (SyntaxError, RecursionError):
+            return []
+        found = []
+        tried = set()
+        for node in ast.walk(tree):
+            if (
+                not isinstance(node, ast.Call)
+                or not window["start"] <= node.lineno <= window["end"]
+            ):
+                continue
+            call = node.func
+            symbol = (
+                call.id
+                if isinstance(call, ast.Name)
+                else call.attr
+                if isinstance(call, ast.Attribute)
+                else ""
+            )
+            if not symbol or symbol in tried or len(tried) >= 20:
+                continue
+            tried.add(symbol)
+            try:
+                target, line = self.follow(path, symbol)
+            except ValueError:
+                continue
+            if target == path and window["start"] <= line <= window["end"]:
+                continue
+            found.append(
+                {
+                    "symbol": symbol,
+                    "path": target,
+                    "line": line,
+                    "call_line": node.lineno,
+                }
+            )
+            if len(found) >= 6:
+                break
+        return found
 
     def follow(self, path, name):
         if path not in self.texts or not WORD.fullmatch(name):
