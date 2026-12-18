@@ -58,10 +58,11 @@ def chat(prompt, content, schema, budget, *, temperature=0, seed=42):
                     "temperature": temperature,
                     "seed": seed,
                     "max_tokens": budget,
-                    "response_format": {
-                        "type": "json_object",
-                        "schema": schema,
-                    },
+                    **(
+                        {"response_format": {"type": "json_object", "schema": schema}}
+                        if schema is not None
+                        else {}
+                    ),
                 },
             )
             .raise_for_status()

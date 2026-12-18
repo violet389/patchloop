@@ -5,7 +5,7 @@ import json
 import pytest
 
 from explorer import Browser
-from guided import functions, locate, repair, rewrites
+from guided import functions, locate, python_update, repair, rewrites
 from lite_report import frozen_folder, guided_counts
 
 
@@ -70,6 +70,30 @@ def test_retaining_partial_fix_hides_it_and_rechecks_both(tmp_path):
     assert any(e["tool"] == "retain" for e in r["events"])
     assert "return calc" not in model.inputs[-1] and "return x*3" in model.inputs[-1]
     assert diff.count("+++ b/") == 2 and r["edits"] == 2
+
+
+def test_native_rejects_unscoped_python_and_binds_across_files(tmp_path):
+    browser = Browser(program(tmp_path))
+    targets = functions(browser, [browser.read(p, 1) for p in browser.texts])
+    good = "def fee(x): return 2*x\ndef price(x): return calc(x)"
+    assert len(rewrites(targets, python_update(good, targets)["updates"])) == 2
+    for invalid in [
+        "import os\n" + good,
+        "@decorate\n" + good,
+        "def injected(): pass",
+        good + "\nprint(1)",
+    ]:
+        with pytest.raises(ValueError):
+            python_update(invalid, targets)
+
+    def provider(prompt, content, schema, cap):
+        return (json.dumps({"inspect": "tax.py:1"}) if schema else good), {
+            "completion_tokens": 24,
+            "prompt_tokens": 40,
+        }
+
+    diff, r = repair(tmp_path, "api.py:3 price", provider=provider, native=True)
+    assert r["status"] == "applicable" and diff.count("+++ b/") == 2
 
 
 def test_visible_body_anchors_protect_signature_and_docstring(tmp_path):

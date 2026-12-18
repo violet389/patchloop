@@ -60,7 +60,7 @@ jobs:
           if [[ "$SCOPE" != full ]]; then
             docker build -t patchloop-test .
             if [[ "$SCOPE" = catalog ]]; then
-              python guided.py --functions --hops 3 --steps 7 --budget 1800 --validation validation/catalog --root examples/catalog --issue 'In catalog.py both export_record and import_record must normalize the SKU by stripping surrounding whitespace and applying Unicode case folding. The wire format is SKU:name. A name may contain any number of colons, spaces, or be empty. Preserve it verbatim. Reject rows lacking the separator with ValueError.' --output runs/catalog
+              python guided.py --native --hops 3 --steps 7 --budget 1800 --validation validation/catalog --root examples/catalog --issue 'In catalog.py both export_record and import_record must normalize the SKU by stripping surrounding whitespace and applying Unicode case folding. The wire format is SKU:name. A name may contain any number of colons, spaces, or be empty. Preserve it verbatim. Reject rows lacking the separator with ValueError.' --output runs/catalog
               cat runs/catalog/proposal.patch
               exit 0
             fi
