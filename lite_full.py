@@ -94,7 +94,7 @@ def checkout(folder, repo, sha, root, download):
             target.write_bytes(z.read(item))
 
 
-def generate(folder, out, shard, download, limit=None):
+def generate(folder, out, shard, download, limit=None, guided=False):
     if not 0 <= shard < SHARDS:
         raise ValueError("bad shard")
     tasks = population(folder, download)[shard::SHARDS][:limit]
@@ -115,7 +115,16 @@ def generate(folder, out, shard, download, limit=None):
                     raise ValueError("empty index")
                 rec.update(paths=[p for p, _ in ranked])
                 stage = "inference"
-                diff, report = solve(root, issue, steps=3, budget=600, browser=browser)
+                if guided:
+                    from guided import repair
+
+                    rec["engine"] = "guided-7b"
+                    diff, report = repair(root, issue, browser=browser)
+                    rec["reads"] = [e for e in report["events"] if e["tool"] == "read"]
+                else:
+                    diff, report = solve(
+                        root, issue, steps=3, budget=600, browser=browser
+                    )
                 rec.update(
                     status=report["status"],
                     actions=[e["tool"] for e in report["events"]],
@@ -177,5 +186,6 @@ if __name__ == "__main__":
     p.add_argument("--shard", required=True, type=int)
     p.add_argument("--limit", type=int)
     p.add_argument("--download", action="store_true")
+    p.add_argument("--guided", action="store_true")
     args = p.parse_args()
-    generate(args.data, args.output, args.shard, args.download, args.limit)
+    generate(args.data, args.output, args.shard, args.download, args.limit, args.guided)

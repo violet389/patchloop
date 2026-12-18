@@ -138,8 +138,9 @@ if __name__ == "__main__":
     parser.add_argument("--run", required=True)
     parser.add_argument("--workers", type=int, choices=[1, 2], default=1)
     parser.add_argument("--retry-missing", type=Path)
+    parser.add_argument("--timeout", type=int, choices=[420, 1200, 1500], default=420)
     args = parser.parse_args()
     if args.retry_missing:
         retry_missing(args.folder, args.retry_missing, args.run)
     else:
-        grade(args.folder, args.run, args.workers)
+        grade(args.folder, args.run, args.workers, args.timeout)
